@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_tools as BT  # noqa: E402
 import seo_engine as E  # noqa: E402
+from urls import normalize_urls  # noqa: E402
 
 GLO = E.PUBLIC / "tools" / "glossary"
 
@@ -161,7 +162,7 @@ def build_index():
 </body>
 </html>
 """
-    (GLO / "index.html").write_text(html, encoding="utf-8")
+    (GLO / "index.html").write_text(normalize_urls(html), encoding="utf-8")
     return len(built)
 
 
@@ -169,7 +170,7 @@ def publish_next_term() -> str | None:
     for item in TERMS:
         path = GLO / f"{item[0]}.html"
         if not path.exists():
-            path.write_text(term_page(item), encoding="utf-8")
+            path.write_text(normalize_urls(term_page(item)), encoding="utf-8")
             build_index()
             return item[0]
     build_index()

@@ -27,6 +27,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from urls import normalize_urls
+
 ROOT = Path(__file__).resolve().parent.parent          # harmony-site/
 PUBLIC = ROOT / "public"
 BLOG = PUBLIC / "blog"
@@ -423,11 +425,11 @@ def add_index_card(slug: str, title: str, tag: str, blurb: str, img: str = "/ass
 
 def publish(slug: str, art: dict, tag: str, blurb: str, img: str = "/assets/office.png") -> Path:
     path = BLOG / f"{slug}.html"
-    path.write_text(render_article(slug, art), encoding="utf-8")
+    path.write_text(normalize_urls(render_article(slug, art)), encoding="utf-8")
     add_index_card(slug, art["title"], tag, blurb, img)
     site, blog = build_sitemaps()
-    (PUBLIC / "sitemap.xml").write_text(site, encoding="utf-8")
-    (BLOG / "sitemap.xml").write_text(blog, encoding="utf-8")
+    (PUBLIC / "sitemap.xml").write_text(normalize_urls(site), encoding="utf-8")
+    (BLOG / "sitemap.xml").write_text(normalize_urls(blog), encoding="utf-8")
     return path
 
 

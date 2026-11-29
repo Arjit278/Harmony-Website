@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_tools as BT  # noqa: E402
 import free_pages as F  # noqa: E402
 import seo_engine as E  # noqa: E402
+from urls import normalize_urls  # noqa: E402
 
 
 def run() -> int:
@@ -46,8 +47,8 @@ def run() -> int:
 
     # 4) sitemaps + push
     site, blog = E.build_sitemaps()
-    (E.PUBLIC / "sitemap.xml").write_text(site, encoding="utf-8")
-    (E.BLOG / "sitemap.xml").write_text(blog, encoding="utf-8")
+    (E.PUBLIC / "sitemap.xml").write_text(normalize_urls(site), encoding="utf-8")
+    (E.BLOG / "sitemap.xml").write_text(normalize_urls(blog), encoding="utf-8")
     print("[4/4] sitemaps rebuilt")
     E.git_publish(f"seo: daily content {today} | " + "; ".join(log))
     return 0

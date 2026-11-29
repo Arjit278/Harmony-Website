@@ -6,6 +6,8 @@ import json
 import sys
 from pathlib import Path
 
+from urls import normalize_urls
+
 TOOLS = Path(__file__).resolve().parent.parent / "public" / "tools"
 SITE = "https://harmony-business-ai.xyz"
 OG = f"{SITE}/assets/Harmony Business Intelligence.png"
@@ -344,7 +346,7 @@ function score(){
 def build_tool(t):
     html = page(t["title"], t["desc"], f"/tools/{t['file']}", t["h1"], t["hero"],
                 t["calc"], t["js"], t["explain"], t["faqs"], t["hashtags"])
-    (TOOLS / t["file"]).write_text(html, encoding="utf-8")
+    (TOOLS / t["file"]).write_text(normalize_urls(html), encoding="utf-8")
     return t["file"]
 
 
@@ -415,7 +417,7 @@ def build_hub(entries):
 </body>
 </html>
 """)
-    (TOOLS / "index.html").write_text(html, encoding="utf-8")
+    (TOOLS / "index.html").write_text(normalize_urls(html), encoding="utf-8")
 
 
 def main():
