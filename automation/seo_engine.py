@@ -151,6 +151,19 @@ HARBOR_URL = "https://tokenharbor.ai/v1/chat/completions"
 HARBOR_MODEL = "deepseek-v4.1-flash-1017-fast"
 
 
+def _parse_json(text: str) -> dict:
+    t = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
+    candidates = [t]
+    if "{" in t and "}" in t:
+        candidates.append(t[t.find("{"): t.rfind("}") + 1])
+    for c in candidates:
+        try:
+            return json.loads(c, strict=False)  # tolerates raw newlines in strings
+        except Exception:  # noqa: BLE001
+            continue
+    raise ValueError("model did not return parseable JSON")
+
+
 def ai_write(topic: str) -> dict:
     """Ask OpenRouter, then Token Harbor (DeepSeek), for a full article.
 
@@ -161,9 +174,7 @@ def ai_write(topic: str) -> dict:
     providers: list[tuple[str, str, str, str]] = []
     if env.get("OPENROUTER_API_KEY"):
         primary = env.get("OPENROUTER_MODEL", "google/gemma-4-26b-a4b-it:free")
-        candidates = [primary, "google/gemma-4-26b-a4b-it:free",
-                      "google/gemma-4-31b-it:free", "baidu/ernie-5.5-flash-preview:free",
-                      "nvidia/nemotron-3-ultra-550b-a55b:free"]
+        candidates = [primary, "google/gemma-4-26b-a4b-it:free"]
         for m in dict.fromkeys(candidates):
             providers.append(("openrouter", OPENROUTER_URL, m, env["OPENROUTER_API_KEY"]))
     if env.get("TOKENHARBOR_KEY"):
@@ -178,7 +189,8 @@ def ai_write(topic: str) -> dict:
         "Return STRICT JSON with keys: title (<=60 chars), description (<=155 chars), "
         "body (HTML: 8-12 <h2> sections, <p>, <ul>, 1200-1800 words, no <h1>, no markdown fences), "
         "keywords (array of 8-12 search phrases), hashtags (array of 10 hashtags).\n"
-        "Audience: plant heads, COOs, CFOs in manufacturing. Be concrete, no hype, no invented statistics."
+        "Audience: plant heads, COOs, CFOs in manufacturing. Be concrete, no hype, no invented statistics. "
+        "Escape all newlines inside JSON strings and return JSON only."
     )
     errors = []
     for name, url, model, key in providers:
@@ -186,8 +198,8 @@ def ai_write(topic: str) -> dict:
             payload = {
                 "model": model,
                 "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.7,
-                "max_tokens": 4000,
+                "temperature": 0.6,
+                "max_tokens": 8000,
             }
             req = urllib.request.Request(
                 url,
@@ -196,8 +208,7 @@ def ai_write(topic: str) -> dict:
             )
             resp = json.load(urllib.request.urlopen(req, timeout=150))
             text = (resp["choices"][0]["message"].get("content") or "").strip()
-            text = re.sub(r"^```(?:json)?|```$", "", text).strip()
-            data = json.loads(text)
+            data = _parse_json(text)
             data["source"] = name
             print(f"[writer] {name}/{model} succeeded")
             return data
