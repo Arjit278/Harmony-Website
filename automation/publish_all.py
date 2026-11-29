@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_tools as BT  # noqa: E402
 import free_pages as F  # noqa: E402
+import indexnow  # noqa: E402
 import seo_engine as E  # noqa: E402
 import syndicate  # noqa: E402
 from urls import normalize_urls  # noqa: E402
@@ -26,6 +27,7 @@ def run() -> int:
     if slug in used:
         slug = f"{slug}-{today}"
     print(f"[1/4] article topic={topic!r} slice={len(trends)} trends")
+    ping_urls: list[str] = []
     art = E.write_article(topic)
     if art.get("source") == "fallback":
         log.append("article: skipped (no LLM provider; fallback text not published)")
@@ -34,6 +36,7 @@ def run() -> int:
         E.publish(slug, art, "Manufacturing AI", art["description"][:150],
                   E.CFG.get("default_image", "/assets/office.png"))
         log.append(f"article: {slug}")
+        ping_urls.append(f"{E.SITE}/blog/{slug}")
         print(f"      wrote /blog/{slug}")
         try:
             synd = syndicate.syndicate(art, slug)
@@ -58,6 +61,15 @@ def run() -> int:
     (E.BLOG / "sitemap.xml").write_text(normalize_urls(blog), encoding="utf-8")
     (E.BLOG / "feed.xml").write_text(normalize_urls(E.build_feed()), encoding="utf-8")
     print("[4/4] sitemaps + feed rebuilt")
+
+    ping_urls += [f"{E.SITE}/try-live", f"{E.SITE}/tools/", f"{E.SITE}/blog/", f"{E.SITE}/"]
+    try:
+        code, body = indexnow.ping(ping_urls)
+        log.append(f"indexnow: {code}")
+        print(f"[indexnow] {code} -> {len(ping_urls)} urls")
+    except Exception as e:  # noqa: BLE001
+        log.append(f"indexnow error: {e}")
+
     E.git_publish(f"seo: daily content {today} | " + "; ".join(log))
     return 0
 
