@@ -172,16 +172,20 @@ def ai_write(topic: str) -> dict:
     """
     env = load_env()
     providers: list[tuple[str, str, str, str]] = []
+    # Token Harbor first: cheapest DeepSeek tier, then progressively stronger.
+    if env.get("TOKENHARBOR_KEY"):
+        chain = env.get("HARBOR_MODELS", "").split(",") if env.get("HARBOR_MODELS") else [
+            "deepseek-v4.1-flash-1017-fast", "deepseek-v4.1-flash",
+            "deepseek-v4-flash", "deepseek-v4-pro"]
+        for m in [x.strip() for x in chain if x.strip()]:
+            providers.append(("harbor", HARBOR_URL, m, env["TOKENHARBOR_KEY"]))
+    # OpenRouter as secondary (only useful with a funded/valid key).
     if env.get("OPENROUTER_API_KEY"):
         primary = env.get("OPENROUTER_MODEL", "google/gemma-4-26b-a4b-it:free")
-        candidates = [primary, "google/gemma-4-26b-a4b-it:free"]
-        for m in dict.fromkeys(candidates):
+        for m in dict.fromkeys([primary, "google/gemma-4-26b-a4b-it:free"]):
             providers.append(("openrouter", OPENROUTER_URL, m, env["OPENROUTER_API_KEY"]))
-    if env.get("TOKENHARBOR_KEY"):
-        providers.append(("harbor", HARBOR_URL, env.get("HARBOR_MODEL", HARBOR_MODEL),
-                          env["TOKENHARBOR_KEY"]))
     if not providers:
-        raise RuntimeError("no LLM key configured (OPENROUTER_API_KEY / TOKENHARBOR_KEY)")
+        raise RuntimeError("no LLM key configured (TOKENHARBOR_KEY / OPENROUTER_API_KEY)")
 
     prompt = (
         "You are a senior B2B manufacturing-analytics writer for Harmony AI. "
