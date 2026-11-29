@@ -61,6 +61,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://harmony-business-ai.xyz/blog/ai-for-manufacturing-business</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://harmony-business-ai.xyz/blog/ai-for-oee-improvement-in-manufacturing</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -149,6 +155,12 @@
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://harmony-business-ai.xyz/tools/glossary/mes</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://harmony-business-ai.xyz/tools/glossary/mtbf</loc>
