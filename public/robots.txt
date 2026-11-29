@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://harmony-business-ai.xyz/sitemap.xml
+Sitemap: https://harmony-business-ai.xyz/blog/sitemap.xml

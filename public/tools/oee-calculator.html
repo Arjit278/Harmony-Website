@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free OEE Calculator for Manufacturing | Harmony AI</title>
+<meta name="description" content="Calculate Overall Equipment Effectiveness (OEE) instantly from availability, performance and quality. Free manufacturing OEE calculator with benchmarks and improvement tips.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/oee-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free OEE Calculator for Manufacturing | Harmony AI">
+<meta property="og:description" content="Calculate Overall Equipment Effectiveness (OEE) instantly from availability, performance and quality. Free manufacturing OEE calculator with benchmarks and improvement tips.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/oee-calculator.html">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free OEE Calculator for Manufacturing | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/oee-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good OEE score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "85% is the widely cited world-class benchmark, with 90% availability, 95% performance and 99% quality. Many discrete manufacturers operate between 55% and 70%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does OEE include planned downtime?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. OEE uses planned production time after subtracting planned breaks and scheduled maintenance. Only unplanned stops reduce availability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I improve OEE fastest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually by attacking micro-stops and changeover time, which are the least visible but highest-volume losses. A contribution analysis ranks them by actual impact."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support.html">Support</a>
+    <a class="cta" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Live</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free OEE Calculator</h1>
+  <p>Enter your line data to calculate OEE, availability, performance and quality, then see where the biggest improvement is hiding.</p>
+</div>
+<div class="wrap">
+
+<section class="card">
+  <h2>Enter line data</h2>
+  <div class="row">
+    <div><label>Planned production time (minutes)</label><input type="number" id="ppt" value="480"></div>
+    <div><label>Downtime (minutes)</label><input type="number" id="dt" value="48"></div>
+    <div><label>Ideal cycle time (seconds per unit)</label><input type="number" id="ct" value="30"></div>
+    <div><label>Total units produced</label><input type="number" id="total" value="760"></div>
+    <div><label>Good (first-pass) units</label><input type="number" id="good" value="722"></div>
+  </div>
+  <div class="result" id="out"></div>
+  <p class="note">World-class OEE is often cited as 85%. Most plants run between 55% and 70% &mdash; the gap is usually found in micro-stops and changeover time, not in major breakdowns.</p>
+</section>
+
+<section class="card">
+  <h2>How OEE is calculated</h2>
+  <p>OEE = Availability &times; Performance &times; Quality. Availability measures the share of planned time the line actually ran. Performance compares actual output to the ideal rate. Quality is the share of output that passed first time.</p>
+  <h2>Why your OEE stalls below 70%</h2>
+  <ul class="clean">
+    <li><strong>Micro-stops</strong> that are too short to log but add up across a shift.</li>
+    <li><strong>Changeover time</strong> consuming availability on high-mix lines.</li>
+    <li><strong>Speed loss</strong> from running below ideal cycle to protect quality.</li>
+    <li><strong>Hidden rework</strong> that quality metrics miss until month end.</li>
+  </ul>
+  <p>Traditional OEE reporting tells you the composite number fell. Multivariable AI diagnosis tells you which combination of stops, speed loss and defects caused it, and which one to fix first.</p>
+</section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>What is a good OEE score?</h3><p>85% is the widely cited world-class benchmark, with 90% availability, 95% performance and 99% quality. Many discrete manufacturers operate between 55% and 70%.</p>
+<h3>Does OEE include planned downtime?</h3><p>No. OEE uses planned production time after subtracting planned breaks and scheduled maintenance. Only unplanned stops reduce availability.</p>
+<h3>How do I improve OEE fastest?</h3><p>Usually by attacking micro-stops and changeover time, which are the least visible but highest-volume losses. A contribution analysis ranks them by actual impact.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support.html" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#OEE #Manufacturing #OverallEquipmentEffectiveness #LeanManufacturing #TPM #ManufacturingAI #IndustrialAI #FactoryEfficiency #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support.html">Support</a> | <a href="/terms.html">Terms</a> | <a href="/privacy.html">Privacy</a></p>
+</footer>
+<script>
+
+function calc(){
+  const ppt=+document.getElementById('ppt').value||0,
+        dt=+document.getElementById('dt').value||0,
+        ct=+document.getElementById('ct').value||0,
+        total=+document.getElementById('total').value||0,
+        good=+document.getElementById('good').value||0;
+  const runtime=Math.max(ppt-dt,0);
+  const a=ppt>0?runtime/ppt:0;
+  const p=runtime>0&&ct>0?Math.min((ct*total)/(runtime*60),1):0;
+  const q=total>0?good/total:0;
+  const oee=a*p*q;
+  const pct=x=>(x*100).toFixed(1)+'%';
+  document.getElementById('out').innerHTML=
+    '<div class="big">'+pct(oee)+'</div><div class="sub">Overall Equipment Effectiveness</div>'+
+    '<table><tr><th>Availability</th><td>'+pct(a)+'</td><th>Performance</th><td>'+pct(p)+'</td><th>Quality</th><td>'+pct(q)+'</td></tr></table>';
+}
+['ppt','dt','ct','total','good'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+calc();
+
+</script>
+</body>
+</html>

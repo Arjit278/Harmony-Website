@@ -1,0 +1,5 @@
+automation/logs/
+__pycache__/
+*.pyc
+.env
+.env.bak

@@ -1,0 +1,43 @@
+{
+  "site": "https://harmony-business-ai.xyz",
+  "brand": "Harmony AI",
+  "region": "IN",
+  "author": "Arjit Chand",
+  "author_role": "Founder, Harmony Systems Worldwide",
+  "og_image": "https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png",
+  "daily_schedule": "11:00",
+  "keywords": [
+    "AI for manufacturing business",
+    "manufacturing business intelligence",
+    "AI manufacturing analytics",
+    "predictive maintenance AI",
+    "smart factory AI India",
+    "industry 4.0 manufacturing",
+    "AI production planning",
+    "manufacturing cost reduction AI",
+    "AI supply chain manufacturing",
+    "AI quality control manufacturing",
+    "manufacturing profitability AI",
+    "AI OEE optimization",
+    "factory digital twin",
+    "AI for COO manufacturing",
+    "enterprise AI manufacturing"
+  ],
+  "trend_seed_terms": [
+    "manufacturing", "factory", "industrial", "supply chain", "production",
+    "predictive maintenance", "industry 4.0", "smart manufacturing", "automation",
+    "artificial intelligence", "AI business", "ERP", "OEE", "quality control"
+  ],
+  "hashtags": [
+    "#ManufacturingAI", "#IndustrialAI", "#SmartManufacturing", "#Industry40",
+    "#PredictiveMaintenance", "#BusinessIntelligence", "#EnterpriseAI",
+    "#SupplyChainAI", "#DigitalTransformation", "#ManufacturingIndia",
+    "#AIForBusiness", "#MakeInIndia", "#FactoryAutomation", "#OEE",
+    "#HarmonyAI"
+  ],
+  "related_default": [
+    "ai-solutions-manufacturing.html",
+    "predictive-maintenance-roi-manufacturing.html",
+    "ai-manufacturing-cost-reduction.html"
+  ]
+}

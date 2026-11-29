@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Daily pipeline: article -> free glossary page -> tools hub -> sitemaps -> push."""
+from __future__ import annotations
+
+import datetime as dt
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_tools as BT  # noqa: E402
+import free_pages as F  # noqa: E402
+import seo_engine as E  # noqa: E402
+
+
+def run() -> int:
+    today = dt.date.today().isoformat()
+    log = []
+
+    # 1) daily article
+    used = {p.stem for p in E.BLOG.glob("*.html")}
+    trends = E.fetch_trends(E.CFG["region"])
+    topic = E.pick_topic(trends, used)
+    slug = E.slugify(topic)[:60]
+    if slug in used:
+        slug = f"{slug}-{today}"
+    print(f"[1/4] article topic={topic!r} slice={len(trends)} trends")
+    art = E.write_article(topic)
+    if art.get("source") == "fallback":
+        log.append("article: skipped (no LLM provider; fallback text not published)")
+        print("      skipped: no LLM provider")
+    else:
+        E.publish(slug, art, "Manufacturing AI", art["description"][:150],
+                  E.CFG.get("default_image", "/assets/office.png"))
+        log.append(f"article: {slug}")
+        print(f"      wrote /blog/{slug}.html")
+
+    # 2) free glossary page
+    term = F.publish_next_term()
+    log.append(f"glossary: {term}" if term else "glossary: complete")
+    print(f"[2/4] glossary term={term}")
+
+    # 3) refresh tools hub (latest articles list)
+    BT.main()
+    log.append("tools hub refreshed")
+    print("[3/4] tools hub refreshed")
+
+    # 4) sitemaps + push
+    site, blog = E.build_sitemaps()
+    (E.PUBLIC / "sitemap.xml").write_text(site, encoding="utf-8")
+    (E.BLOG / "sitemap.xml").write_text(blog, encoding="utf-8")
+    print("[4/4] sitemaps rebuilt")
+    E.git_publish(f"seo: daily content {today} | " + "; ".join(log))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(run())
