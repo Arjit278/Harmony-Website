@@ -403,10 +403,32 @@ def build_sitemaps() -> tuple[str, str]:
     return site, blog
 
 
+def build_feed(limit: int = 30) -> str:
+    files = sorted((f for f in BLOG.glob("*.html") if f.name != "index.html"),
+                   key=lambda x: x.stat().st_mtime, reverse=True)[:limit]
+    items = []
+    for f in files:
+        t = f.read_text(encoding="utf-8")
+        tm = re.search(r"<title>(.*?)</title>", t, re.S)
+        dm = re.search(r'<meta name="description" content="(.*?)"', t, re.S)
+        title = html.unescape(tm.group(1).strip()) if tm else f.stem
+        desc = html.unescape(dm.group(1).strip()) if dm else ""
+        pub = dt.datetime.fromtimestamp(f.stat().st_mtime, dt.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+        link = f"{SITE}/blog/{f.stem}"
+        items.append(f"<item><title>{esc(title)}</title><link>{link}</link><guid>{link}</guid>"
+                     f"<pubDate>{pub}</pubDate><description>{esc(desc)}</description></item>")
+    now = dt.datetime.now(dt.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+            f"<title>Harmony AI Insights</title><link>{SITE}/blog/</link>"
+            "<description>Manufacturing AI, industrial analytics and business intelligence.</description>"
+            f"<language>en</language><lastBuildDate>{now}</lastBuildDate>" + "".join(items) +
+            "</channel></rss>")
+
+
 def add_index_card(slug: str, title: str, tag: str, blurb: str, img: str = "/assets/office.png") -> bool:
     idx = BLOG / "index.html"
     text = idx.read_text(encoding="utf-8")
-    if f'href="/blog/{slug}.html"' in text:
+    if f'href="/blog/{slug}"' in text:
         return False
     if CARD_ANCHOR not in text:
         raise SystemExit(f"missing anchor {CARD_ANCHOR} in blog/index.html")
@@ -414,7 +436,7 @@ def add_index_card(slug: str, title: str, tag: str, blurb: str, img: str = "/ass
             f'            <img src="{img}" alt="{esc(title)}">\n'
             f'            <div>\n'
             f'                <div class="card-tag">{esc(tag)}</div>\n'
-            f'                <a href="/blog/{slug}.html">{esc(title)}</a>\n'
+            f'                <a href="/blog/{slug}">{esc(title)}</a>\n'
             f'                <p>{esc(blurb)}</p>\n'
             f'            </div>\n'
             f'        </div>\n\n')
@@ -430,6 +452,7 @@ def publish(slug: str, art: dict, tag: str, blurb: str, img: str = "/assets/offi
     site, blog = build_sitemaps()
     (PUBLIC / "sitemap.xml").write_text(normalize_urls(site), encoding="utf-8")
     (BLOG / "sitemap.xml").write_text(normalize_urls(blog), encoding="utf-8")
+    (BLOG / "feed.xml").write_text(normalize_urls(build_feed()), encoding="utf-8")
     return path
 
 

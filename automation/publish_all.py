@@ -49,7 +49,8 @@ def run() -> int:
     site, blog = E.build_sitemaps()
     (E.PUBLIC / "sitemap.xml").write_text(normalize_urls(site), encoding="utf-8")
     (E.BLOG / "sitemap.xml").write_text(normalize_urls(blog), encoding="utf-8")
-    print("[4/4] sitemaps rebuilt")
+    (E.BLOG / "feed.xml").write_text(normalize_urls(E.build_feed()), encoding="utf-8")
+    print("[4/4] sitemaps + feed rebuilt")
     E.git_publish(f"seo: daily content {today} | " + "; ".join(log))
     return 0
 
