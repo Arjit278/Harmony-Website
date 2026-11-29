@@ -367,7 +367,7 @@ footer{{margin-top:60px;border-top:1px solid #ddd;padding-top:20px;font-size:14p
 <footer>
 <p>&copy; {TODAY.year} Harmony Systems Worldwide, Inc.</p>
 <p>info@harmony-business-ai.xyz<br>+91-9818368339<br>contact@harmony-business-ai.xyz<br>+91-9560300666</p>
-<p><a href="/">Home</a> | <a href="/blog/">Blog</a> | <a href="/tools/">Free Tools</a> | <a href="/tools/glossary/">Glossary</a> | <a href="/support.html">Support</a> | <a href="/terms.html">Terms</a> | <a href="/privacy.html">Privacy</a> | <a href="/refund.html">Refund</a></p>
+<p><a href="/">Home</a> | <a href="/try-live">Try Live Now</a> | <a href="/blog/">Blog</a> | <a href="/tools/">Free Tools</a> | <a href="/tools/glossary/">Glossary</a> | <a href="/support.html">Support</a> | <a href="/terms.html">Terms</a> | <a href="/privacy.html">Privacy</a> | <a href="/refund.html">Refund</a></p>
 </footer>
 </body>
 </html>
@@ -387,13 +387,16 @@ def build_sitemaps() -> tuple[str, str]:
     posts = [f for f in files if f.name != "index.html"]
     lastmod = dt.date.fromtimestamp(BLOG.stat().st_mtime).isoformat()
 
-    site_urls = [url_entry(f"{SITE}/", lastmod, "1.0", "weekly"),
-                 url_entry(f"{SITE}/blog/", lastmod, "0.9", "daily"),
-                 url_entry(f"{SITE}/healwave.html", lastmod, "0.6"),
-                 url_entry(f"{SITE}/support.html", lastmod, "0.5"),
-                 url_entry(f"{SITE}/terms.html", lastmod, "0.3"),
-                 url_entry(f"{SITE}/privacy.html", lastmod, "0.3"),
-                 url_entry(f"{SITE}/refund.html", lastmod, "0.3")]
+    prio = {"index.html": ("1.0", "weekly"), "try-live.html": ("0.9", "weekly"),
+            "healwave.html": ("0.6", "monthly"), "support.html": ("0.5", "monthly")}
+    site_urls = [url_entry(f"{SITE}/blog/", lastmod, "0.9", "daily")]
+    for f in sorted(PUBLIC.glob("*.html")):
+        lm = dt.date.fromtimestamp(f.stat().st_mtime).isoformat()
+        if f.name == "index.html":
+            site_urls.insert(0, url_entry(f"{SITE}/", lm, "1.0", "weekly"))
+            continue
+        pr, cf = prio.get(f.name, ("0.4", "monthly"))
+        site_urls.append(url_entry(f"{SITE}/{f.stem}", lm, pr, cf))
     for f in posts:
         lm = dt.date.fromtimestamp(f.stat().st_mtime).isoformat()
         site_urls.append(url_entry(f"{SITE}/blog/{f.name}", lm, "0.8", "monthly"))

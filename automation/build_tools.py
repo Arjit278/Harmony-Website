@@ -19,7 +19,7 @@ NAV = """<div class="navbar">
     <a href="/tools/">Free Tools</a>
     <a href="/blog/">Blog</a>
     <a href="/support.html">Support</a>
-    <a class="cta" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Live</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
   </div>
 </div>"""
 
@@ -420,6 +420,70 @@ def build_hub(entries):
     (TOOLS / "index.html").write_text(normalize_urls(html), encoding="utf-8")
 
 
+def build_try_live() -> None:
+    faqs = [
+        ("How do I try Harmony AI live?", "Click the Open Live App button. It launches the hosted Harmony Business Intelligence demo in a new tab; no install is required."),
+        ("Is the live demo free?", "The live system is free to explore. Full enterprise analyses, market reports and IP leasing are available from the support page."),
+        ("What can I test in the live demo?", "Manufacturing cost analysis, predictive maintenance scenarios, market and competitor intelligence, product optimisation and financial analysis."),
+        ("Does it work for manufacturing businesses?", "Yes. Harmony AI is built for manufacturing and industrial enterprises, covering OEE, downtime, yield, energy, supply chain and margin."),
+    ]
+    app_url = "https://harmony-business-intelligence.streamlit.app/"
+    extra = {
+        "@context": "https://schema.org", "@type": "SoftwareApplication",
+        "name": "Harmony Business Intelligence - Live Demo",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": f"{SITE}/try-live",
+        "potentialAction": {"@type": "ViewAction", "target": app_url},
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR", "availability": "https://schema.org/InStock"},
+        "publisher": {"@type": "Organization", "name": "Harmony AI", "url": SITE},
+    }
+    html = head("Try Harmony AI Live Now | Free Manufacturing AI Demo",
+                "Open the Harmony AI live demo now: manufacturing cost analysis, predictive maintenance, market intelligence and financial analytics. No install, free to try.",
+                "/try-live", extra, faqs) + f"""
+<div class="hero">
+  <span class="badge">Live Now &middot; Free to try</span>
+  <h1>Try Harmony AI Live Now</h1>
+  <p>Open the hosted Business Intelligence system and run a real analysis in your browser. No install, no signup to explore.</p>
+  <p style="margin-top:22px;">
+    <a class="btn btn-teal" href="{app_url}" target="_blank" rel="noopener" style="font-size:18px;padding:15px 30px;">&#9654; Try Live Now</a>
+    <a class="btn" href="/support" style="margin-left:10px;">Request a Demo</a>
+  </p>
+</div>
+<div class="wrap">
+  <section class="card">
+    <h2>What you can try in the live system</h2>
+    <div class="grid">
+      <div class="tool-card"><h3>Manufacturing cost analysis</h3><p>Break cost into downtime, scrap, energy and inventory drivers.</p></div>
+      <div class="tool-card"><h3>Predictive maintenance</h3><p>Estimate failure risk and the ROI of intervention on a critical asset.</p></div>
+      <div class="tool-card"><h3>Market intelligence</h3><p>Size markets, map competitors and compare pricing positions.</p></div>
+      <div class="tool-card"><h3>Financial analysis</h3><p>Model product profitability and working-capital impact.</p></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>How it works</h2>
+    <ul class="clean">
+      <li><strong>Open the app</strong> in a new tab - it runs in your browser.</li>
+      <li><strong>Pick a business question</strong> such as cost reduction or downtime.</li>
+      <li><strong>Review the multivariable diagnosis</strong> and the ranked contributing factors.</li>
+      <li><strong>Bring your own data</strong> when you are ready for a private analysis.</li>
+    </ul>
+    <p style="text-align:center;margin-top:22px;">
+      <a class="btn btn-teal" href="{app_url}" target="_blank" rel="noopener">Try Live Now &rarr;</a>
+    </p>
+  </section>
+  {faq_block(faqs)}
+  {cta_block()}
+  <p class="hashtags">#TryLiveNow #ManufacturingAI #BusinessIntelligence #IndustrialAI #FreeDemo #HarmonyAI</p>
+</div>
+{FOOTER}
+</body>
+</html>
+"""
+    (TOOLS.parent / "try-live.html").write_text(normalize_urls(html), encoding="utf-8")
+    print("built try-live.html")
+
+
 def main():
     entries = []
     for t in (OEE, PM, COST, AIQ):
@@ -428,6 +492,7 @@ def main():
         print("built", f)
     build_hub(entries)
     print("built index.html")
+    build_try_live()
 
 
 if __name__ == "__main__":
