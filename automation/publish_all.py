@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_tools as BT  # noqa: E402
 import free_pages as F  # noqa: E402
 import seo_engine as E  # noqa: E402
+import syndicate  # noqa: E402
 from urls import normalize_urls  # noqa: E402
 
 
@@ -33,7 +34,13 @@ def run() -> int:
         E.publish(slug, art, "Manufacturing AI", art["description"][:150],
                   E.CFG.get("default_image", "/assets/office.png"))
         log.append(f"article: {slug}")
-        print(f"      wrote /blog/{slug}.html")
+        print(f"      wrote /blog/{slug}")
+        try:
+            synd = syndicate.syndicate(art, slug)
+            posted = [k for k, v in synd.items() if v.startswith("ok")]
+            log.append("syndicated: " + (", ".join(posted) if posted else "none configured"))
+        except Exception as e:  # noqa: BLE001
+            log.append(f"syndication error: {e}")
 
     # 2) free glossary page
     term = F.publish_next_term()
