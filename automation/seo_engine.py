@@ -165,25 +165,35 @@ def _parse_json(text: str) -> dict:
 
 
 def ai_write(topic: str) -> dict:
-    """Ask OpenRouter, then Token Harbor (DeepSeek), for a full article.
+    """Ask OpenRouter, then Token Harbor free models, then Token Harbor paid,
+    for a full article.
+
+    Providers are tried in cost order: free (OpenRouter :free, Token Harbor
+    ``:free`` models) before any paid tier. Override the lists with
+    OPENROUTER_MODEL, HARBOR_FREE_MODELS and HARBOR_MODELS in .env.
 
     Raises only if every configured provider fails, so write_article() can fall
     back to the local writer.
     """
     env = load_env()
     providers: list[tuple[str, str, str, str]] = []
-    # Token Harbor first: cheapest DeepSeek tier, then progressively stronger.
+    # 1) OpenRouter (free-tier key): costs nothing, so it runs first.
+    if env.get("OPENROUTER_API_KEY"):
+        primary = env.get("OPENROUTER_MODEL", "openrouter/free")
+        for m in dict.fromkeys([primary, "openrouter/free"]):
+            providers.append(("openrouter", OPENROUTER_URL, m, env["OPENROUTER_API_KEY"]))
+    # 2) Token Harbor free models (zero USD per token), before any paid tier.
+    if env.get("TOKENHARBOR_KEY"):
+        free_chain = env.get("HARBOR_FREE_MODELS") or "mimo-v2.6-flash:free,deepseek-v4.1-flash:free"
+        for m in [x.strip() for x in free_chain.split(",") if x.strip()]:
+            providers.append(("harbor-free", HARBOR_URL, m, env["TOKENHARBOR_KEY"]))
+    # 3) Token Harbor paid: last resort once the free quotas are used up.
     if env.get("TOKENHARBOR_KEY"):
         chain = env.get("HARBOR_MODELS", "").split(",") if env.get("HARBOR_MODELS") else [
             "deepseek-v4.1-flash-1017-fast", "deepseek-v4.1-flash",
             "deepseek-v4-flash", "deepseek-v4-pro"]
         for m in [x.strip() for x in chain if x.strip()]:
-            providers.append(("harbor", HARBOR_URL, m, env["TOKENHARBOR_KEY"]))
-    # OpenRouter as secondary (only useful with a funded/valid key).
-    if env.get("OPENROUTER_API_KEY"):
-        primary = env.get("OPENROUTER_MODEL", "google/gemma-4-26b-a4b-it:free")
-        for m in dict.fromkeys([primary, "google/gemma-4-26b-a4b-it:free"]):
-            providers.append(("openrouter", OPENROUTER_URL, m, env["OPENROUTER_API_KEY"]))
+            providers.append(("harbor-paid", HARBOR_URL, m, env["TOKENHARBOR_KEY"]))
     if not providers:
         raise RuntimeError("no LLM key configured (TOKENHARBOR_KEY / OPENROUTER_API_KEY)")
 
