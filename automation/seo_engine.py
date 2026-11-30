@@ -23,6 +23,7 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -149,6 +150,17 @@ def fallback_write(topic: str) -> dict:
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 HARBOR_URL = "https://tokenharbor.ai/v1/chat/completions"
 HARBOR_MODEL = "deepseek-v4.1-flash-1017-fast"
+BYNARA_URL = "https://router.bynara.id/v1/messages"  # Anthropic-style Messages API
+
+
+def _response_text(resp: dict) -> str:
+    """Assistant text from either an OpenAI or an Anthropic response body."""
+    if "choices" in resp:
+        return resp["choices"][0]["message"].get("content") or ""
+    blocks = resp.get("content")
+    if isinstance(blocks, list):
+        return "".join(b.get("text", "") for b in blocks if isinstance(b, dict))
+    return ""
 
 
 def _parse_json(text: str) -> dict:
@@ -165,12 +177,12 @@ def _parse_json(text: str) -> dict:
 
 
 def ai_write(topic: str) -> dict:
-    """Ask OpenRouter, then Token Harbor free models, then Token Harbor paid,
-    for a full article.
+    """Ask OpenRouter, Bynara, Token Harbor free, then Token Harbor paid.
 
-    Providers are tried in cost order: free (OpenRouter :free, Token Harbor
-    ``:free`` models) before any paid tier. Override the lists with
-    OPENROUTER_MODEL, HARBOR_FREE_MODELS and HARBOR_MODELS in .env.
+    Providers are tried in cost order: OpenRouter, the Bynara router
+    (7M-token daily allowance), Token Harbor ``:free`` models, and only then
+    the paid Token Harbor tier. Override the lists with OPENROUTER_MODEL,
+    BYNARA_MODELS, HARBOR_FREE_MODELS and HARBOR_MODELS in .env.
 
     Raises only if every configured provider fails, so write_article() can fall
     back to the local writer.
@@ -182,12 +194,20 @@ def ai_write(topic: str) -> dict:
         primary = env.get("OPENROUTER_MODEL", "openrouter/free")
         for m in dict.fromkeys([primary, "openrouter/free"]):
             providers.append(("openrouter", OPENROUTER_URL, m, env["OPENROUTER_API_KEY"]))
-    # 2) Token Harbor free models (zero USD per token), before any paid tier.
+    # 2) Bynara router (Anthropic-style /v1/messages, 7M tokens/day).
+    if env.get("BYNARA_API_KEY"):
+        base = env.get("BYNARA_BASE_URL", BYNARA_URL)
+        chain = env.get("BYNARA_MODELS") or (
+            "qwen3.8-flash-abliterated,glm-5.3-flash-abliterated,gpt-5.6-luna,"
+            "mimo-v2.6-flash,muse-spark-1.3-contributor,deepseek-v4-flash")
+        for m in [x.strip() for x in chain.split(",") if x.strip()]:
+            providers.append(("bynara", base, m, env["BYNARA_API_KEY"]))
+    # 3) Token Harbor free models (zero USD per token), before any paid tier.
     if env.get("TOKENHARBOR_KEY"):
         free_chain = env.get("HARBOR_FREE_MODELS") or "mimo-v2.6-flash:free,deepseek-v4.1-flash:free"
         for m in [x.strip() for x in free_chain.split(",") if x.strip()]:
             providers.append(("harbor-free", HARBOR_URL, m, env["TOKENHARBOR_KEY"]))
-    # 3) Token Harbor paid: last resort once the free quotas are used up.
+    # 4) Token Harbor paid: last resort once the free quotas are used up.
     if env.get("TOKENHARBOR_KEY"):
         chain = env.get("HARBOR_MODELS", "").split(",") if env.get("HARBOR_MODELS") else [
             "deepseek-v4.1-flash-1017-fast", "deepseek-v4.1-flash",
@@ -195,7 +215,7 @@ def ai_write(topic: str) -> dict:
         for m in [x.strip() for x in chain if x.strip()]:
             providers.append(("harbor-paid", HARBOR_URL, m, env["TOKENHARBOR_KEY"]))
     if not providers:
-        raise RuntimeError("no LLM key configured (TOKENHARBOR_KEY / OPENROUTER_API_KEY)")
+        raise RuntimeError("no LLM key configured (OPENROUTER_API_KEY / BYNARA_API_KEY / TOKENHARBOR_KEY)")
 
     prompt = (
         "You are a senior B2B manufacturing-analytics writer for Harmony AI. "
@@ -215,20 +235,33 @@ def ai_write(topic: str) -> dict:
                 "temperature": 0.6,
                 "max_tokens": 8000,
             }
+            headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+            if url.rstrip("/").endswith("/messages"):  # Anthropic-style router
+                headers["x-api-key"] = key
+                headers["anthropic-version"] = "2023-06-01"
+                # Cloudflare fronts the Bynara router and rejects the default
+                # Python-urllib UA with "error code: 1010".
+                headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36"
             req = urllib.request.Request(
                 url,
                 data=json.dumps(payload).encode(),
-                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                headers=headers,
             )
             resp = json.load(urllib.request.urlopen(req, timeout=150))
-            text = (resp["choices"][0]["message"].get("content") or "").strip()
+            text = _response_text(resp).strip()
             data = _parse_json(text)
             data["source"] = name
             print(f"[writer] {name}/{model} succeeded")
             return data
+        except urllib.error.HTTPError as e:  # noqa: PERF203
+            detail = e.read().decode("utf-8", "ignore").strip()[:200]
+            errors.append(f"{name}/{model}: HTTP {e.code} {detail}")
+            print(f"[writer] {name}/{model} failed (HTTP {e.code} {detail}); "
+                  "trying next provider", file=sys.stderr)
         except Exception as e:  # noqa: BLE001
-            errors.append(f"{name}: {e}")
-            print(f"[writer] {name} failed ({e}); trying next provider", file=sys.stderr)
+            errors.append(f"{name}/{model}: {e}")
+            print(f"[writer] {name}/{model} failed ({e}); trying next provider",
+                  file=sys.stderr)
     raise RuntimeError("all providers failed -> " + " | ".join(errors))
 
 
