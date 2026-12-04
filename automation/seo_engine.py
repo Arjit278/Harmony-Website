@@ -408,6 +408,7 @@ footer{{margin-top:60px;border-top:1px solid #ddd;padding-top:20px;font-size:14p
 </article>
 
 <footer>
+<p><a href="/">Harmony AI</a> is the business-intelligence platform from Harmony Systems Worldwide. <a href="/about">About Harmony AI</a>.</p>
 <p>&copy; {TODAY.year} Harmony Systems Worldwide, Inc.</p>
 <p>info@harmony-business-ai.xyz<br>+91-9818368339<br>contact@harmony-business-ai.xyz<br>+91-9560300666</p>
 <p><a href="/">Home</a> | <a href="/try-live">Try Live Now</a> | <a href="/blog/">Blog</a> | <a href="/tools/">Free Tools</a> | <a href="/tools/glossary/">Glossary</a> | <a href="/support.html">Support</a> | <a href="/terms.html">Terms</a> | <a href="/privacy.html">Privacy</a> | <a href="/refund.html">Refund</a></p>
@@ -430,7 +431,8 @@ def build_sitemaps() -> tuple[str, str]:
     posts = [f for f in files if f.name != "index.html"]
     lastmod = dt.date.fromtimestamp(BLOG.stat().st_mtime).isoformat()
 
-    prio = {"index.html": ("1.0", "weekly"), "try-live.html": ("0.9", "weekly"),
+    prio = {"index.html": ("1.0", "weekly"), "about.html": ("0.8", "monthly"),
+            "try-live.html": ("0.9", "weekly"),
             "healwave.html": ("0.6", "monthly"), "support.html": ("0.5", "monthly")}
     site_urls = [url_entry(f"{SITE}/blog/", lastmod, "0.9", "daily")]
     for f in sorted(PUBLIC.glob("*.html")):

@@ -21,19 +21,35 @@
     "AI OEE optimization",
     "factory digital twin",
     "AI for COO manufacturing",
-    "enterprise AI manufacturing"
+    "enterprise AI manufacturing",
+    "agentic AI manufacturing",
+    "business intelligence AI agent",
+    "industry 5.0 manufacturing",
+    "generative AI in manufacturing",
+    "AI agents for business decisions",
+    "digital twin manufacturing",
+    "predictive vs preventive maintenance",
+    "AI defect detection manufacturing",
+    "lean six sigma AI",
+    "AI copilot for manufacturing",
+    "smart manufacturing 2026",
+    "AI in supply chain 2026"
   ],
   "trend_seed_terms": [
     "manufacturing", "factory", "industrial", "supply chain", "production",
     "predictive maintenance", "industry 4.0", "smart manufacturing", "automation",
-    "artificial intelligence", "AI business", "ERP", "OEE", "quality control"
+    "artificial intelligence", "AI business", "ERP", "OEE", "quality control",
+    "agentic", "AI agent", "industry 5.0", "digital twin", "generative AI",
+    "lean six sigma", "copilot", "defect detection", "resilience"
   ],
   "hashtags": [
     "#ManufacturingAI", "#IndustrialAI", "#SmartManufacturing", "#Industry40",
     "#PredictiveMaintenance", "#BusinessIntelligence", "#EnterpriseAI",
     "#SupplyChainAI", "#DigitalTransformation", "#ManufacturingIndia",
     "#AIForBusiness", "#MakeInIndia", "#FactoryAutomation", "#OEE",
-    "#HarmonyAI"
+    "#HarmonyAI", "#AgenticAI", "#AIAgents", "#Industry50", "#DigitalTwin",
+    "#GenerativeAI", "#AIQualityControl", "#LeanSixSigma", "#AICopilot",
+    "#FutureOfManufacturing", "#DecisionIntelligence", "#ReliabilityEngineering"
   ],
   "related_default": [
     "ai-solutions-manufacturing.html",
