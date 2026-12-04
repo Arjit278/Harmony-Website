@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free CAGR Calculator (Compound Annual Growth Rate) | Harmony AI</title>
+<meta name="description" content="Calculate compound annual growth rate from start value, end value and years. Free CAGR calculator for business and investment analysis.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/cagr-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free CAGR Calculator (Compound Annual Growth Rate) | Harmony AI">
+<meta property="og:description" content="Calculate compound annual growth rate from start value, end value and years. Free CAGR calculator for business and investment analysis.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/cagr-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free CAGR Calculator (Compound Annual Growth Rate) | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/cagr-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why not average the yearly rates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Arithmetic mean of yearly growth overstates compound results; CAGR is geometric by construction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can CAGR be negative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes \u2014 when the ending value is below the start."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free CAGR Calculator</h1>
+  <p>Smooth any bumpy growth story into one comparable annual rate.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="start">Starting value</label><input type="number" id="start" step="any" value="1000000"><label for="end">Ending value</label><input type="number" id="end" step="any" value="2500000"><label for="years">Years</label><input type="number" id="years" step="any" value="4"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>The comparable growth number</h2>
+<p>CAGR answers: what constant annual rate turns start into end over the period? It strips out year-to-year volatility so two very different journeys can be compared honestly. It also ignores path risk — a -40% year inside a positive CAGR still happened — so pair it with the actual series when making decisions.</p>
+<p>Use CAGR to benchmark product lines, markets and improvement programmes against each other.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>Why not average the yearly rates?</h3><p>Arithmetic mean of yearly growth overstates compound results; CAGR is geometric by construction.</p>
+<h3>Can CAGR be negative?</h3><p>Yes — when the ending value is below the start.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#CAGR #GrowthRate #BusinessFinance #FinancialAnalysis #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const start = parseFloat(document.getElementById("start").value)||0;
+  const end = parseFloat(document.getElementById("end").value)||0;
+  const years = parseFloat(document.getElementById("years").value)||0;
+  const rows = (function(){
+    const cagr = (start > 0 && end > 0 && years > 0) ? (Math.pow(end / start, 1 / years) - 1) * 100 : 0;
+return [['CAGR', fmt(cagr)+'%'], ['Total growth', start > 0 ? fmt((end/start - 1)*100)+'%' : '&mdash;'], ['Doubling time (rule of 72)', cagr > 0 ? fmt(72 / cagr) + ' years' : '&mdash;'], ['Value at same rate in ' + (years+2) + ' yrs', fmt(end * Math.pow(1 + cagr/100, 2))]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

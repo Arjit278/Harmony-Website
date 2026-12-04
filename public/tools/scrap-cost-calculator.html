@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Scrap Cost Calculator for Manufacturers | Harmony AI</title>
+<meta name="description" content="Calculate monthly and annual scrap cost from production volume, scrap rate and unit cost. Free manufacturing scrap and yield loss calculator.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/scrap-cost-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Scrap Cost Calculator for Manufacturers | Harmony AI">
+<meta property="og:description" content="Calculate monthly and annual scrap cost from production volume, scrap rate and unit cost. Free manufacturing scrap and yield loss calculator.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/scrap-cost-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Scrap Cost Calculator for Manufacturers | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/scrap-cost-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is scrap the same as rework?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Scrap is lost value; rework is recoverable at a cost. Price them separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good scrap rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It varies hugely by industry. What matters is the trend and the rupee value of moving it, not a generic benchmark."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free Scrap Cost Calculator</h1>
+  <p>Turn your scrap percentage into an annual rupee figure — the input every quality-improvement business case needs.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="units">Units produced / month</label><input type="number" id="units" step="any" value="10000"><label for="pct">Scrap rate (%)</label><input type="number" id="pct" step="any" value="3"><label for="unitCost">Cost per unit</label><input type="number" id="unitCost" step="any" value="150"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>From percentage to P&amp;L</h2>
+<p>A 3% scrap rate sounds manageable until it is priced: 10,000 units at ₹150 with 3% scrap is ₹4.5 lakh a month — ₹54 lakh a year of pure material and conversion loss. The last row of the calculator shows what a one-point improvement is worth, which is usually the strongest argument for a defect-elimination project.</p>
+<p>Harmony AI pairs this sizing with multivariable diagnosis: which combination of machine condition, batch quality and shift pattern actually drives the scrap, so the fix removes the cost instead of relocating it.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>Is scrap the same as rework?</h3><p>No. Scrap is lost value; rework is recoverable at a cost. Price them separately.</p>
+<h3>What is a good scrap rate?</h3><p>It varies hugely by industry. What matters is the trend and the rupee value of moving it, not a generic benchmark.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#ScrapCost #QualityAnalytics #YieldImprovement #ManufacturingAI #CostReduction #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const units = parseFloat(document.getElementById("units").value)||0;
+  const pct = parseFloat(document.getElementById("pct").value)||0;
+  const unitCost = parseFloat(document.getElementById("unitCost").value)||0;
+  const rows = (function(){
+    const scrapUnits = units * pct / 100;
+const cost = scrapUnits * unitCost;
+return [['Scrap cost / month', fmt(cost)], ['Scrap units / month', fmt(scrapUnits)], ['Scrap cost / year', fmt(cost*12)], ['Cost at 1% scrap', fmt(units*0.01*unitCost)]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

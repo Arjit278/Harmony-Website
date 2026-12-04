@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Economic Order Quantity (EOQ) Calculator | Harmony AI</title>
+<meta name="description" content="Calculate the economic order quantity that balances ordering and holding costs. Free EOQ calculator with annual ordering cost.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/economic-order-quantity-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Economic Order Quantity (EOQ) Calculator | Harmony AI">
+<meta property="og:description" content="Calculate the economic order quantity that balances ordering and holding costs. Free EOQ calculator with annual ordering cost.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/economic-order-quantity-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Economic Order Quantity (EOQ) Calculator | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/economic-order-quantity-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What counts as ordering cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Everything incurred to place an order: PO processing, receiving, inspection \u2014 not the unit price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a realistic holding cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually 15\u201330% of unit value per year: capital, storage, insurance, obsolescence."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free Economic Order Quantity Calculator</h1>
+  <p>Find the order size that minimises total ordering and holding cost — the classic inventory formula, ready to use.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="demand">Annual demand (units)</label><input type="number" id="demand" step="any" value="50000"><label for="orderCost">Cost per order</label><input type="number" id="orderCost" step="any" value="250"><label for="holding">Holding cost per unit / year</label><input type="number" id="holding" step="any" value="3"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>Where EOQ helps — and where it does not</h2>
+<p>EOQ is the square root of 2×demand×ordering cost÷ holding cost. It is the cheapest first cut at order sizing when demand is steady and costs are known. It ignores quantity discounts, supplier reliability and seasonality — real factors that AI-assisted planning handles by simulating them instead of assuming them away.</p>
+<p>Use EOQ to challenge current order patterns; then let a multivariable model test it against lead-time variability and service targets.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>What counts as ordering cost?</h3><p>Everything incurred to place an order: PO processing, receiving, inspection — not the unit price.</p>
+<h3>What is a realistic holding cost?</h3><p>Usually 15–30% of unit value per year: capital, storage, insurance, obsolescence.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#EOQ #InventoryManagement #SupplyChainAI #LeanManufacturing #WorkingCapital #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const demand = parseFloat(document.getElementById("demand").value)||0;
+  const orderCost = parseFloat(document.getElementById("orderCost").value)||0;
+  const holding = parseFloat(document.getElementById("holding").value)||0;
+  const rows = (function(){
+    const eoq = (demand > 0 && holding > 0) ? Math.sqrt(2 * demand * orderCost / holding) : 0;
+const orders = eoq > 0 ? demand / eoq : 0;
+return [['EOQ (units/order)', fmt(eoq)], ['Orders per year', fmt(orders)], ['Average inventory (EOQ/2)', fmt(eoq/2)], ['Total annual cost (approx)', fmt(Math.sqrt(2*demand*orderCost*holding) + demand*holding)]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

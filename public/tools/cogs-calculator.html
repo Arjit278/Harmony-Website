@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Cost of Goods Sold (COGS) Calculator | Harmony AI</title>
+<meta name="description" content="Calculate COGS from opening inventory, purchases and closing inventory. Free COGS calculator with gross profit.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/cogs-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Cost of Goods Sold (COGS) Calculator | Harmony AI">
+<meta property="og:description" content="Calculate COGS from opening inventory, purchases and closing inventory. Free COGS calculator with gross profit.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/cogs-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Cost of Goods Sold (COGS) Calculator | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/cogs-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does COGS include overhead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In absorption costing yes; in variable costing only direct costs. State your convention."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does closing inventory matter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It defers cost into the next period \u2014 a small count error flips margin this period."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free Cost of Goods Sold Calculator</h1>
+  <p>The inventory equation every accountant knows — and every operator should be able to run.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="begin">Opening inventory</label><input type="number" id="begin" step="any" value="2000000"><label for="purchases">Purchases during period</label><input type="number" id="purchases" step="any" value="9000000"><label for="end">Closing inventory</label><input type="number" id="end" step="any" value="1800000"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>COGS drives everything downstream</h2>
+<p>Opening inventory plus purchases minus closing inventory equals COGS. From it flow gross margin, pricing power and inventory turnover — which makes inventory accuracy a financial control, not just a warehouse concern. Unexplained COGS movement is often the first visible symptom of scrap, shrinkage or miscounted WIP.</p>
+<p>Harmony AI reconciles COGS movement to operating causes: which lines, batches and losses moved the number.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>Does COGS include overhead?</h3><p>In absorption costing yes; in variable costing only direct costs. State your convention.</p>
+<h3>Why does closing inventory matter?</h3><p>It defers cost into the next period — a small count error flips margin this period.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#COGS #BusinessFinance #InventoryAccounting #GrossProfit #ManufacturingFinance #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const begin = parseFloat(document.getElementById("begin").value)||0;
+  const purchases = parseFloat(document.getElementById("purchases").value)||0;
+  const end = parseFloat(document.getElementById("end").value)||0;
+  const rows = (function(){
+    const cogs = begin + purchases - end;
+const goods = begin + purchases;
+return [['COGS', fmt(cogs)], ['Cost of goods available', fmt(goods)], ['Closing as % of available', goods > 0 ? fmt(end/goods*100)+'%' : '&mdash;'], ['Gross profit at ₹15L revenue', fmt(1500000 - cogs)]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

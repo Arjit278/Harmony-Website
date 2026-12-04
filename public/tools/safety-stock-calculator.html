@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Safety Stock Calculator for Inventory Planning | Harmony AI</title>
+<meta name="description" content="Calculate safety stock from demand and lead-time variability. Free safety stock calculator for supply chain and planning teams.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/safety-stock-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Safety Stock Calculator for Inventory Planning | Harmony AI">
+<meta property="og:description" content="Calculate safety stock from demand and lead-time variability. Free safety stock calculator for supply chain and planning teams.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/safety-stock-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Safety Stock Calculator for Inventory Planning | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/safety-stock-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which method is right?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Average method for a quick bound; demand and lead-time standard deviation with a z-score for a service-level target."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does safety stock include cycle stock?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No \u2014 cycle stock covers demand between orders; safety stock covers uncertainty only."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free Safety Stock Calculator</h1>
+  <p>Size the buffer that protects service level without burying working capital in the warehouse.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="maxD">Maximum daily demand</label><input type="number" id="maxD" step="any" value="120"><label for="maxL">Maximum lead time (days)</label><input type="number" id="maxL" step="any" value="10"><label for="avgD">Average daily demand</label><input type="number" id="avgD" step="any" value="90"><label for="avgL">Average lead time (days)</label><input type="number" id="avgL" step="any" value="7"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>Buffer against what, exactly</h2>
+<p>The average-method safety stock above uses worst-case minus expected demand and lead time — a practical first pass. Statistical methods using standard deviations and a service-level factor give a tighter number. Either way the trade-off is the same: every unit of buffer is working capital bought to survive variability you have not yet reduced.</p>
+<p>Harmony AI attacks the variability itself: forecasting the drivers of demand and lead-time swings so the buffer can shrink without service dropping.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>Which method is right?</h3><p>Average method for a quick bound; demand and lead-time standard deviation with a z-score for a service-level target.</p>
+<h3>Does safety stock include cycle stock?</h3><p>No — cycle stock covers demand between orders; safety stock covers uncertainty only.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#SafetyStock #SupplyChainAI #InventoryPlanning #DemandForecasting #LeanManufacturing #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const maxD = parseFloat(document.getElementById("maxD").value)||0;
+  const maxL = parseFloat(document.getElementById("maxL").value)||0;
+  const avgD = parseFloat(document.getElementById("avgD").value)||0;
+  const avgL = parseFloat(document.getElementById("avgL").value)||0;
+  const rows = (function(){
+    const ss = Math.max(0, maxD * maxL - avgD * avgL);
+return [['Safety stock (units)', fmt(ss)], ['Cover vs average demand (days)', fmt(ss / (avgD || 1))], ['Buffer value at ₹200/unit', fmt(ss * 200)]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

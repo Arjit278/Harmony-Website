@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Overall Labor Effectiveness (OLE) Calculator | Harmony AI</title>
+<meta name="description" content="Calculate Overall Labor Effectiveness from availability, performance and quality of the workforce. Free OLE calculator.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/ole-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Overall Labor Effectiveness (OLE) Calculator | Harmony AI">
+<meta property="og:description" content="Calculate Overall Labor Effectiveness from availability, performance and quality of the workforce. Free OLE calculator.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/ole-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Overall Labor Effectiveness (OLE) Calculator | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/ole-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is OLE different from OEE?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OLE measures labour contribution; OEE measures asset output. Running both exposes where the true constraint sits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is performance here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Actual units per labour hour versus standard, adjusted for authorised downtime."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free Overall Labor Effectiveness Calculator</h1>
+  <p>Apply the OEE structure to your people: availability × performance × quality, in one number.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="a">Availability (%)</label><input type="number" id="a" step="any" value="85"><label for="p">Performance (%)</label><input type="number" id="p" step="any" value="90"><label for="q">Quality (%)</label><input type="number" id="q" step="any" value="95"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>People metrics with the OEE discipline</h2>
+<p>OLE applies the OEE multiplication to labour: are people available when scheduled, working at standard pace, and producing good output? The decomposition matters more than the single number — it separates training and scheduling losses from pace and quality losses, so interventions target the real constraint.</p>
+<p>Paired with machine OEE, OLE shows whether the line is limited by assets or by the workforce system around them — a classic multivariable question.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>How is OLE different from OEE?</h3><p>OLE measures labour contribution; OEE measures asset output. Running both exposes where the true constraint sits.</p>
+<h3>What is performance here?</h3><p>Actual units per labour hour versus standard, adjusted for authorised downtime.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#OLE #LaborProductivity #ManufacturingAI #WorkforceAnalytics #OEE #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const a = parseFloat(document.getElementById("a").value)||0;
+  const p = parseFloat(document.getElementById("p").value)||0;
+  const q = parseFloat(document.getElementById("q").value)||0;
+  const rows = (function(){
+    const ole = (a/100) * (p/100) * (q/100) * 100;
+return [['Overall Labor Effectiveness', fmt(ole)+'%'], ['Largest loss: ' + (a<=p&&a<=q?'Availability':(p<=q?'Performance':'Quality')), fmt(Math.min(a,p,q))+'%'], ['Output if all factors = 95%', fmt(95*95*95/10000)+'%']];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

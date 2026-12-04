@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free ROI Calculator for Business Projects | Harmony AI</title>
+<meta name="description" content="Calculate return on investment from gains and cost. Free ROI calculator for capital projects, AI initiatives and improvement programmes.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/roi-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free ROI Calculator for Business Projects | Harmony AI">
+<meta property="og:description" content="Calculate return on investment from gains and cost. Free ROI calculator for capital projects, AI initiatives and improvement programmes.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/roi-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free ROI Calculator for Business Projects | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/roi-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What counts as a benefit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Measured cost reduction or incremental contribution \u2014 cash effects, not slideware."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should benefits be discounted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For multi-year projects, yes \u2014 use the NPV calculator for that."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free ROI Calculator</h1>
+  <p>The universal scorecard: gain against cost, for any project from a robot to an AI platform.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="gain">Total gain / benefit</label><input type="number" id="gain" step="any" value="1500000"><label for="invest">Total investment / cost</label><input type="number" id="invest" step="any" value="1000000"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>ROI in context</h2>
+<p>ROI is net gain over investment. It ranks projects but never decides alone: a 200% ROI on ₹10,000 matters less than 40% on ₹1 crore, and timing, risk and strategic fit change the verdict. Pair it with payback and NPV for a complete picture.</p>
+<p>Harmony AI's improvement cases always show ROI against a measured baseline — not a vendor projection — so the number survives scrutiny.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>What counts as a benefit?</h3><p>Measured cost reduction or incremental contribution — cash effects, not slideware.</p>
+<h3>Should benefits be discounted?</h3><p>For multi-year projects, yes — use the NPV calculator for that.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#ROI #BusinessCase #CapitalProjects #AIForBusiness #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const gain = parseFloat(document.getElementById("gain").value)||0;
+  const invest = parseFloat(document.getElementById("invest").value)||0;
+  const rows = (function(){
+    const net = gain - invest;
+const roi = invest > 0 ? (net / invest) * 100 : 0;
+return [['ROI', fmt(roi)+'%'], ['Net gain', fmt(net)], ['Benefit : cost ratio', invest > 0 ? fmt(gain/invest)+'×' : '&mdash;'], ['Payback factor', invest > 0 ? fmt(gain/invest) : '&mdash;']];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

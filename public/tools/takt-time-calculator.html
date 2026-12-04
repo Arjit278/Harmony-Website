@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Takt Time Calculator for Production Planning | Harmony AI</title>
+<meta name="description" content="Calculate takt time from available production time and customer demand. Free takt time calculator for lean manufacturing and planning.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/takt-time-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Takt Time Calculator for Production Planning | Harmony AI">
+<meta property="og:description" content="Calculate takt time from available production time and customer demand. Free takt time calculator for lean manufacturing and planning.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/takt-time-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Takt Time Calculator for Production Planning | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/takt-time-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What time should I enter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Shift time minus breaks, planned maintenance and meetings \u2014 the time you can genuinely build."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if takt changes daily?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Recalculate per order mix; mixed-model lines often use a weighted average takt."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free Takt Time Calculator</h1>
+  <p>Match the line to the customer's drumbeat — enter available time and demand to get takt in seconds.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="availSec">Available production time (seconds)</label><input type="number" id="availSec" step="any" value="27000"><label for="demand">Customer demand (units)</label><input type="number" id="demand" step="any" value="600"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>Takt: the customer's clock</h2>
+<p>Takt time is available time divided by demand. It is not what the machine can do — it is what the order book requires. When actual cycle time runs below takt you have slack; above it, you have a promise you cannot keep without overtime or inventory.</p>
+<p>The gap between takt and your measured cycle time is where capacity planning, balancing and AI-assisted scheduling earn their keep.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>What time should I enter?</h3><p>Shift time minus breaks, planned maintenance and meetings — the time you can genuinely build.</p>
+<h3>What if takt changes daily?</h3><p>Recalculate per order mix; mixed-model lines often use a weighted average takt.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#TaktTime #LeanManufacturing #ProductionPlanning #ManufacturingAI #SmartFactory #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const availSec = parseFloat(document.getElementById("availSec").value)||0;
+  const demand = parseFloat(document.getElementById("demand").value)||0;
+  const rows = (function(){
+    const takt = demand > 0 ? availSec / demand : 0;
+return [['Takt time (seconds/unit)', fmt(takt)], ['Required units / hour', demand > 0 ? fmt(3600 / takt) : '&mdash;'], ['Required units / shift', fmt(demand)]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

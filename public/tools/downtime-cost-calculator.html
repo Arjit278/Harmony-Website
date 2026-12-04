@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Downtime Cost Calculator for Manufacturing | Harmony AI</title>
+<meta name="description" content="Calculate the hourly and monthly cost of unplanned downtime from lost hours and operating rate. Free manufacturing downtime cost calculator.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/downtime-cost-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Downtime Cost Calculator for Manufacturing | Harmony AI">
+<meta property="og:description" content="Calculate the hourly and monthly cost of unplanned downtime from lost hours and operating rate. Free manufacturing downtime cost calculator.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/downtime-cost-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Downtime Cost Calculator for Manufacturing | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/downtime-cost-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What rate should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Include lost contribution margin per hour, not just energy. If finance will not give you one, use conservative output value and note the assumption."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this include quality losses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No \u2014 downtime and scrap are separate. Use the scrap cost calculator for defect losses."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free Downtime Cost Calculator</h1>
+  <p>Put a rupee figure on lost production hours — the number that decides whether a maintenance or AI project gets funded.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="hours">Unplanned downtime hours / month</label><input type="number" id="hours" step="any" value="40"><label for="rate">Cost of downtime per hour</label><input type="number" id="rate" step="any" value="5000"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>Why price downtime first</h2>
+<p>Most plants underestimate downtime because the number is split across lost output, idle labour, late penalties and recovery overtime. Assigning one credible hourly rate — even a conservative one — changes the conversation: a ₹5,000/hour line losing 40 hours a month is a ₹24 lakh annual problem before any quality fallout.</p>
+<p>Harmony AI uses this figure as the anchor for predictive-maintenance and multivariable diagnosis engagements: the first step is always sizing the loss honestly.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>What rate should I use?</h3><p>Include lost contribution margin per hour, not just energy. If finance will not give you one, use conservative output value and note the assumption.</p>
+<h3>Does this include quality losses?</h3><p>No — downtime and scrap are separate. Use the scrap cost calculator for defect losses.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#DowntimeCost #ManufacturingAI #OEE #PredictiveMaintenance #PlantOperations #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const hours = parseFloat(document.getElementById("hours").value)||0;
+  const rate = parseFloat(document.getElementById("rate").value)||0;
+  const rows = (function(){
+    const total = hours * rate;
+return [['Cost per month', fmt(total)], ['Cost per year', fmt(total*12)], ['Cost per working day (÷22)', fmt(total/22)]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free First Pass Yield (FPY) Calculator | Harmony AI</title>
+<meta name="description" content="Calculate first pass yield and defect rate from units produced and units passing first time. Free FPY calculator for quality teams.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/first-pass-yield-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free First Pass Yield (FPY) Calculator | Harmony AI">
+<meta property="og:description" content="Calculate first pass yield and defect rate from units produced and units passing first time. Free FPY calculator for quality teams.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/first-pass-yield-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free First Pass Yield (FPY) Calculator | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/first-pass-yield-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is FPY different from OEE quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They measure similar ideas; FPY is process-level and counts rework explicitly, OEE quality folds it into the line metric."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is RTY?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rolled throughput yield: multiply the FPY of each step to get the yield of the whole route."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free First Pass Yield Calculator</h1>
+  <p>Measure the share of units that pass without rework — the truest quality number on the floor.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="produced">Units entering the process</label><input type="number" id="produced" step="any" value="5000"><label for="passed">Units passing first time</label><input type="number" id="passed" step="any" value="4750"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>Why FPY beats final yield</h2>
+<p>Final yield hides rework loops. First pass yield counts only what passed without touch — so it exposes the real cost of poor quality: the labour, capacity and risk buried in second chances. Rolled across several processes it becomes RTY, the number Six Sigma teams trust.</p>
+<p>When FPY moves, you need the cause, not the number: Harmony AI's contribution scoring ranks the variables — batch, machine, shift, program version — behind the escapes.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>How is FPY different from OEE quality?</h3><p>They measure similar ideas; FPY is process-level and counts rework explicitly, OEE quality folds it into the line metric.</p>
+<h3>What is RTY?</h3><p>Rolled throughput yield: multiply the FPY of each step to get the yield of the whole route.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#FirstPassYield #QualityAnalytics #SixSigma #ManufacturingAI #DefectReduction #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const produced = parseFloat(document.getElementById("produced").value)||0;
+  const passed = parseFloat(document.getElementById("passed").value)||0;
+  const rows = (function(){
+    const fpy = produced > 0 ? (passed / produced) * 100 : 0;
+const defects = produced - passed;
+return [['First pass yield', fmt(fpy)+'%'], ['Defect units', fmt(defects)], ['Defect rate', fmt(100-fpy)+'%'], ['Cost of defects at ₹150/unit', fmt(defects*150)]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Supplier Scorecard Calculator | Harmony AI</title>
+<meta name="description" content="Score suppliers on quality, delivery, price and service with weighted criteria. Free supplier scorecard template calculator.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/supplier-scorecard-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Supplier Scorecard Calculator | Harmony AI">
+<meta property="og:description" content="Score suppliers on quality, delivery, price and service with weighted criteria. Free supplier scorecard template calculator.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/supplier-scorecard-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Supplier Scorecard Calculator | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/supplier-scorecard-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who assigns the 1-5 scores?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Incoming quality, on-time delivery records and buyer judgement \u2014 publish the rubric so scores are consistent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often to rescore?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monthly for critical suppliers, quarterly for the rest."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free Supplier Scorecard Calculator</h1>
+  <p>Score each supplier 1–5 on quality, delivery, price and service — weighted into one comparable number.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="quality">Quality score (1-5)</label><input type="number" id="quality" step="any" value="4"><label for="delivery">Delivery score (1-5)</label><input type="number" id="delivery" step="any" value="3"><label for="price">Price score (1-5)</label><input type="number" id="price" step="any" value="4"><label for="service">Service score (1-5)</label><input type="number" id="service" step="any" value="4"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>Weighting is the strategy</h2>
+<p>The weights (30/30/25/15 quality-delivery-price-service) encode what you value; change them to match your risk profile — safety-critical parts deserve heavier quality weight, commodity inputs heavier price. The weakest-dimension row tells each supplier conversation where to start.</p>
+<p>Harmony AI feeds these scores into multivariable risk analysis: how supplier performance interacts with downtime, yield and schedule adherence on your lines.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>Who assigns the 1-5 scores?</h3><p>Incoming quality, on-time delivery records and buyer judgement — publish the rubric so scores are consistent.</p>
+<h3>How often to rescore?</h3><p>Monthly for critical suppliers, quarterly for the rest.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#SupplierScorecard #ProcurementAI #SupplyChainAI #QualityManagement #VendorManagement #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const quality = parseFloat(document.getElementById("quality").value)||0;
+  const delivery = parseFloat(document.getElementById("delivery").value)||0;
+  const price = parseFloat(document.getElementById("price").value)||0;
+  const service = parseFloat(document.getElementById("service").value)||0;
+  const rows = (function(){
+    const score = quality * 0.30 + delivery * 0.30 + price * 0.25 + service * 0.15;
+let band = score >= 4.5 ? 'Preferred' : score >= 3.5 ? 'Approved' : score >= 2.5 ? 'Conditional' : 'At risk';
+return [['Weighted score', fmt(score) + ' / 5'], ['Rating band', band], ['Weakest dimension', (quality<=delivery&&quality<=price&&quality<=service)?'Quality':(delivery<=price&&delivery<=service)?'Delivery':(price<=service?'Price':'Service')], ['Score if all 4s', '4.00 / 5']];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

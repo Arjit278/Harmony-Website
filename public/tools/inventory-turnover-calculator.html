@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Inventory Turnover Calculator | Harmony AI</title>
+<meta name="description" content="Calculate inventory turnover ratio and days of inventory from COGS and average inventory. Free inventory turnover calculator for finance teams.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/inventory-turnover-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Inventory Turnover Calculator | Harmony AI">
+<meta property="og:description" content="Calculate inventory turnover ratio and days of inventory from COGS and average inventory. Free inventory turnover calculator for finance teams.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/inventory-turnover-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Inventory Turnover Calculator | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/inventory-turnover-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which inventory value do I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Average of opening and closing inventory for the period, ideally at cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is higher always better?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not beyond a point \u2014 too few turns can mean stockouts. Compare within your industry and service model."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free Inventory Turnover Calculator</h1>
+  <p>See how many times inventory cycles per year and how many days of stock it ties up.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="cogs">Cost of goods sold (annual)</label><input type="number" id="cogs" step="any" value="12000000"><label for="avgInv">Average inventory value</label><input type="number" id="avgInv" step="any" value="2000000"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>Turns as a working-capital lever</h2>
+<p>Inventory turnover divides COGS by average inventory. Slow turns mean capital sitting on racks, storage cost accruing and obsolescence risk growing. A one-turn improvement on ₹2 crore average inventory can release significant working capital without a single price change.</p>
+<p>Harmony AI links turns to the operating causes — forecast error, supplier lead time, excessive batch sizes — rather than treating it as a finance-only metric.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>Which inventory value do I use?</h3><p>Average of opening and closing inventory for the period, ideally at cost.</p>
+<h3>Is higher always better?</h3><p>Not beyond a point — too few turns can mean stockouts. Compare within your industry and service model.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#InventoryTurnover #WorkingCapital #SupplyChainAI #ManufacturingFinance #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const cogs = parseFloat(document.getElementById("cogs").value)||0;
+  const avgInv = parseFloat(document.getElementById("avgInv").value)||0;
+  const rows = (function(){
+    const turns = avgInv > 0 ? cogs / avgInv : 0;
+const days = turns > 0 ? 365 / turns : 0;
+return [['Inventory turnover (×/year)', fmt(turns)], ['Days of inventory', fmt(days)], ['Working capital if turns +0.5', fmt(cogs / ((turns||1) + 0.5))], ['Capital released vs now', fmt(avgInv - cogs / ((turns||1) + 0.5))]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

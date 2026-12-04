@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Cycle Time Calculator for Production Lines | Harmony AI</title>
+<meta name="description" content="Calculate cycle time, units per hour and units per shift from total run time and output. Free production cycle time calculator.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/cycle-time-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Cycle Time Calculator for Production Lines | Harmony AI">
+<meta property="og:description" content="Calculate cycle time, units per hour and units per shift from total run time and output. Free production cycle time calculator.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/cycle-time-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Cycle Time Calculator for Production Lines | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/cycle-time-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should I include changeovers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a true picture, yes \u2014 or measure run-mode cycle separately and track changeover as its own loss."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does this relate to OEE?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cycle time feeds the performance factor of OEE: actual versus theoretical output."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free Cycle Time Calculator</h1>
+  <p>Measure true cycle time against takt and see how much capacity is hiding in the gap.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="totalMin">Total run time (minutes)</label><input type="number" id="totalMin" step="any" value="480"><label for="units">Units completed</label><input type="number" id="units" step="any" value="400"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>Why cycle time decides everything</h2>
+<p>Cycle time is the heartbeat of a line. It sets takt compliance, determines how much a downtime hour costs, and exposes micro-stops that never show up in an OEE report alone. Measuring it honestly — including changeovers and short stops — is the first step of any capacity programme.</p>
+<p>Compare the result with your takt time calculator. If cycle time exceeds takt, the order book is already telling you where investment belongs.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>Should I include changeovers?</h3><p>For a true picture, yes — or measure run-mode cycle separately and track changeover as its own loss.</p>
+<h3>How does this relate to OEE?</h3><p>Cycle time feeds the performance factor of OEE: actual versus theoretical output.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#CycleTime #TaktTime #ManufacturingAI #LeanManufacturing #OEE #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const totalMin = parseFloat(document.getElementById("totalMin").value)||0;
+  const units = parseFloat(document.getElementById("units").value)||0;
+  const rows = (function(){
+    const cycleSec = units > 0 ? (totalMin * 60) / units : 0;
+const uph = cycleSec > 0 ? 3600 / cycleSec : 0;
+return [['Cycle time (seconds/unit)', fmt(cycleSec)], ['Units per hour', fmt(uph)], ['Units per 8-hour shift', fmt(uph*8)]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

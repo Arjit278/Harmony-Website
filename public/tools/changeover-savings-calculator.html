@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Changeover Time Savings Calculator (SMED) | Harmony AI</title>
+<meta name="description" content="Calculate time and cost saved by reducing changeover time. Free SMED changeover reduction savings calculator for manufacturers.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/changeover-savings-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Changeover Time Savings Calculator (SMED) | Harmony AI">
+<meta property="og:description" content="Calculate time and cost saved by reducing changeover time. Free SMED changeover reduction savings calculator for manufacturers.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/changeover-savings-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Changeover Time Savings Calculator (SMED) | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/changeover-savings-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this include lost output during changeover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The hourly line cost should already reflect lost contribution; use your own rate for honesty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is SMED only for factories?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any repeated setup \u2014 packaging lines, moulding, print runs \u2014 follows the same economics."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free Changeover Savings Calculator</h1>
+  <p>Price a SMED project in seconds: fewer changeover minutes multiplied by frequency and hourly rate.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="oldMin">Current changeover time (minutes)</label><input type="number" id="oldMin" step="any" value="90"><label for="newMin">Target changeover time (minutes)</label><input type="number" id="newMin" step="any" value="30"><label for="perWeek">Changeovers per week</label><input type="number" id="perWeek" step="any" value="10"><label for="hourRate">Line cost per hour</label><input type="number" id="hourRate" step="any" value="5000"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>The quiet capacity goldmine</h2>
+<p>Changeovers consume capacity that nobody budgets: 90-minute changeovers ten times a week is 15 hours — almost two shifts — gone. Halving the time returns capacity without capital expenditure, which is why SMED remains the highest-ROI lean method in most plants.</p>
+<p>Harmony AI adds sequencing intelligence on top: not just faster changeovers, but fewer of them, ordered by cost and constraint — a multivariable scheduling problem the calculator alone cannot solve.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>Does this include lost output during changeover?</h3><p>The hourly line cost should already reflect lost contribution; use your own rate for honesty.</p>
+<h3>Is SMED only for factories?</h3><p>Any repeated setup — packaging lines, moulding, print runs — follows the same economics.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#SMED #ChangeoverReduction #LeanManufacturing #OEE #ManufacturingAI #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const oldMin = parseFloat(document.getElementById("oldMin").value)||0;
+  const newMin = parseFloat(document.getElementById("newMin").value)||0;
+  const perWeek = parseFloat(document.getElementById("perWeek").value)||0;
+  const hourRate = parseFloat(document.getElementById("hourRate").value)||0;
+  const rows = (function(){
+    const savedMin = Math.max(0, oldMin - newMin) * perWeek;
+const savedHours = savedMin / 60;
+const cost = savedHours * hourRate;
+return [['Time saved / week (hours)', fmt(savedHours)], ['Line cost saved / week', fmt(cost)], ['Saved / year (52 weeks)', fmt(cost*52)], ['Extra units possible / year (at 20/hr)', fmt(savedHours*52*20)]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

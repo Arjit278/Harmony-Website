@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free MTBF and MTTR Calculator for Maintenance Teams | Harmony AI</title>
+<meta name="description" content="Calculate MTBF, MTTR and machine availability from operating hours, failures and repair time. Free reliability calculator.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/mtbf-mttr-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free MTBF and MTTR Calculator for Maintenance Teams | Harmony AI">
+<meta property="og:description" content="Calculate MTBF, MTTR and machine availability from operating hours, failures and repair time. Free reliability calculator.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/mtbf-mttr-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free MTBF and MTTR Calculator for Maintenance Teams | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/mtbf-mttr-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What period should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A full maintenance cycle \u2014 typically 3\u201312 months \u2014 so early-life and random failures average out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should planned maintenance count as failure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. MTBF counts functional failures only; planned stops belong in availability separately."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free MTBF &amp; MTTR Calculator</h1>
+  <p>Get mean time between failures, mean time to repair and availability — the three numbers reliability engineering runs on.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="opHours">Operating hours in period</label><input type="number" id="opHours" step="any" value="720"><label for="failures">Number of failures</label><input type="number" id="failures" step="any" value="6"><label for="repairHours">Total repair hours</label><input type="number" id="repairHours" step="any" value="24"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>Reliability's core trio</h2>
+<p>MTBF tells you how long the asset runs before failing; MTTR how long recovery takes; availability combines them. Together they size the prize for predictive maintenance: cutting MTTR through better diagnosis or extending MTBF through condition-based action both move availability directly into output.</p>
+<p>Harmony AI reads the same failure history to rank contributing factors — lubrication, alignment, supplier batch, operating regime — before the next failure, not after.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>What period should I use?</h3><p>A full maintenance cycle — typically 3–12 months — so early-life and random failures average out.</p>
+<h3>Should planned maintenance count as failure?</h3><p>No. MTBF counts functional failures only; planned stops belong in availability separately.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#MTBF #MTTR #ReliabilityEngineering #PredictiveMaintenance #MaintenanceAI #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const opHours = parseFloat(document.getElementById("opHours").value)||0;
+  const failures = parseFloat(document.getElementById("failures").value)||0;
+  const repairHours = parseFloat(document.getElementById("repairHours").value)||0;
+  const rows = (function(){
+    const mtbf = failures > 0 ? opHours / failures : 0;
+const mttr = failures > 0 ? repairHours / failures : 0;
+const avail = (mtbf + mttr) > 0 ? (mtbf / (mtbf + mttr)) * 100 : 0;
+return [['MTBF (hours)', fmt(mtbf)], ['MTTR (hours)', fmt(mttr)], ['Availability', fmt(avail)+'%'], ['Failure rate / 1000h', fmt(failures/opHours*1000)]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

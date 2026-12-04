@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Cost of Poor Quality (COPQ) Calculator | Harmony AI</title>
+<meta name="description" content="Calculate cost of poor quality from internal failure, external failure and appraisal costs. Free COPQ calculator with percent of revenue.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/copq-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Cost of Poor Quality (COPQ) Calculator | Harmony AI">
+<meta property="og:description" content="Calculate cost of poor quality from internal failure, external failure and appraisal costs. Free COPQ calculator with percent of revenue.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/copq-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Cost of Poor Quality (COPQ) Calculator | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/copq-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should prevention cost be in COPQ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Traditional COPQ counts the three failure/appraisal categories; prevention is the investment that reduces them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is external failure hard to price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Include returns, warranty and service visits; goodwill effects are real but usually excluded from the arithmetic."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free Cost of Poor Quality Calculator</h1>
+  <p>Add up the money poor quality already costs you — most estimates surprise the people who sign the budget.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="internal">Internal failure cost (scrap, rework)</label><input type="number" id="internal" step="any" value="800000"><label for="external">External failure cost (returns, warranty)</label><input type="number" id="external" step="any" value="400000"><label for="appraisal">Appraisal cost (inspection, testing)</label><input type="number" id="appraisal" step="any" value="300000"><label for="revenue">Annual revenue</label><input type="number" id="revenue" step="any" value="50000000"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>The classic quality economics</h2>
+<p>COPQ aggregates internal failures (scrap, rework), external failures (returns, warranty, reputation) and appraisal (inspection, testing). Studies often place it at 15–25% of revenue — money already lost, sitting in plain sight. Prevention costs less than any of the three categories it replaces.</p>
+<p>Harmony AI's diagnosis layer moves spend from appraisal to prevention by finding the interacting causes of failure instead of inspecting them out at the end.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>Should prevention cost be in COPQ?</h3><p>Traditional COPQ counts the three failure/appraisal categories; prevention is the investment that reduces them.</p>
+<h3>Why is external failure hard to price?</h3><p>Include returns, warranty and service visits; goodwill effects are real but usually excluded from the arithmetic.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#COPQ #QualityAnalytics #CostOfPoorQuality #SixSigma #ManufacturingAI #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const internal = parseFloat(document.getElementById("internal").value)||0;
+  const external = parseFloat(document.getElementById("external").value)||0;
+  const appraisal = parseFloat(document.getElementById("appraisal").value)||0;
+  const revenue = parseFloat(document.getElementById("revenue").value)||0;
+  const rows = (function(){
+    const copq = internal + external + appraisal;
+const pct = revenue > 0 ? (copq / revenue) * 100 : 0;
+return [['Total COPQ (annual)', fmt(copq)], ['COPQ as % of revenue', fmt(pct)+'%'], ['COPQ / month', fmt(copq/12)], ['Value at 25% reduction', fmt(copq*0.25)]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Days Sales Outstanding (DSO) Calculator | Harmony AI</title>
+<meta name="description" content="Calculate DSO from accounts receivable and credit sales. Free days sales outstanding calculator for finance teams.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/dso-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Days Sales Outstanding (DSO) Calculator | Harmony AI">
+<meta property="og:description" content="Calculate DSO from accounts receivable and credit sales. Free days sales outstanding calculator for finance teams.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/dso-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Days Sales Outstanding (DSO) Calculator | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/dso-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which sales figure do I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Credit sales for the same period as the receivables balance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I exclude disputed invoices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Track them separately \u2014 they distort DSO while remaining real cash risk."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free DSO Calculator</h1>
+  <p>How many days your customers take to pay — and what speeding them up is worth in cash.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="ar">Accounts receivable</label><input type="number" id="ar" step="any" value="3000000"><label for="creditSales">Credit sales (period)</label><input type="number" id="creditSales" step="any" value="36000000"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>Receivables are a loan to your customer</h2>
+<p>DSO measures how long invoices outstanding sit before cash arrives. Every day cut frees working capital outright — the calculator shows the rupee value of a five-day improvement and the financing cost it removes. In B2B manufacturing, DSO often exceeds inventory days as a cash drain.</p>
+<p>Harmony AI links DSO to its causes: dispute patterns, billing errors, customer segments — so collections effort targets the accounts that actually move the number.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>Which sales figure do I use?</h3><p>Credit sales for the same period as the receivables balance.</p>
+<h3>Should I exclude disputed invoices?</h3><p>Track them separately — they distort DSO while remaining real cash risk.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#DSO #AccountsReceivable #WorkingCapital #CashFlow #BusinessFinance #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const ar = parseFloat(document.getElementById("ar").value)||0;
+  const creditSales = parseFloat(document.getElementById("creditSales").value)||0;
+  const rows = (function(){
+    const dso = creditSales > 0 ? (ar / creditSales) * 365 : 0;
+const daily = creditSales / 365;
+return [['DSO (days)', fmt(dso)], ['Daily credit sales', fmt(daily)], ['Cash if DSO cut by 5 days', fmt(daily * 5)], ['Annual financing cost saved @10% on that', fmt(daily * 5 * 0.10)]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Profit Margin Calculator | Harmony AI</title>
+<meta name="description" content="Calculate profit margin percentage from revenue and cost. Free profit margin calculator with absolute profit and target price.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/profit-margin-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Profit Margin Calculator | Harmony AI">
+<meta property="og:description" content="Calculate profit margin percentage from revenue and cost. Free profit margin calculator with absolute profit and target price.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/profit-margin-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Profit Margin Calculator | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/profit-margin-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Gross or net margin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This calculator takes any consistent pair \u2014 label your inputs. Gross uses production cost; net uses all costs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does margin fall when revenue rises?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually mix shift or discounting \u2014 exactly the multivariable pattern AI diagnosis is built for."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free Profit Margin Calculator</h1>
+  <p>Revenue minus cost, as a percentage and a rupee figure — with the price needed for your target margin.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="revenue">Revenue</label><input type="number" id="revenue" step="any" value="5000000"><label for="cost">Total cost</label><input type="number" id="cost" step="any" value="3800000"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>Margin is the health check</h2>
+<p>Profit margin converts the bottom line into a comparable rate. It survives volume comparisons, exposes pricing erosion and sets the target for every cost programme. The last row inverts it: the revenue needed to hit a profit goal at the current margin — useful for setting targets that are actually reachable.</p>
+<p>Harmony AI decomposes margin movements into volume, mix, price and the plant cost drivers behind them, so a falling margin comes with a cause list attached.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>Gross or net margin?</h3><p>This calculator takes any consistent pair — label your inputs. Gross uses production cost; net uses all costs.</p>
+<h3>Why does margin fall when revenue rises?</h3><p>Usually mix shift or discounting — exactly the multivariable pattern AI diagnosis is built for.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#ProfitMargin #BusinessFinance #Profitability #PricingStrategy #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const revenue = parseFloat(document.getElementById("revenue").value)||0;
+  const cost = parseFloat(document.getElementById("cost").value)||0;
+  const rows = (function(){
+    const profit = revenue - cost;
+const margin = revenue > 0 ? (profit / revenue) * 100 : 0;
+return [['Profit', fmt(profit)], ['Profit margin', fmt(margin)+'%'], ['Cost ratio', revenue > 0 ? fmt(cost/revenue*100)+'%' : '&mdash;'], ['Revenue for ₹10L profit at this margin', margin > 0 ? fmt(1000000 / (margin/100)) : '&mdash;']];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

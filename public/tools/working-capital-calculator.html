@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Working Capital Calculator | Harmony AI</title>
+<meta name="description" content="Calculate net working capital and current ratio from current assets and current liabilities. Free working capital calculator.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/working-capital-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Working Capital Calculator | Harmony AI">
+<meta property="og:description" content="Calculate net working capital and current ratio from current assets and current liabilities. Free working capital calculator.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/working-capital-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Working Capital Calculator | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/working-capital-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a healthy current ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Often 1.2\u20132.0 depending on industry; below 1.0 signals short-term pressure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can working capital be too high?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes \u2014 excess inventory and slow receivables inflate it while cash sits idle."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free Working Capital Calculator</h1>
+  <p>The fuel in the tank: how much short-term cash the business actually has to run.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="ca">Current assets</label><input type="number" id="ca" step="any" value="4000000"><label for="cl">Current liabilities</label><input type="number" id="cl" step="any" value="2500000"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>Liquidity in one subtraction</h2>
+<p>Current assets minus current liabilities is net working capital; the current ratio divides them. Both describe the ability to pay near-term obligations while funding operations. In manufacturing most working capital is trapped in inventory and receivables — which makes the operating levers (turns, DSO, batch size) the real liquidity strategy.</p>
+<p>Harmony AI traces which operating decisions are holding cash hostage and sizes the release from fixing them.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>What is a healthy current ratio?</h3><p>Often 1.2–2.0 depending on industry; below 1.0 signals short-term pressure.</p>
+<h3>Can working capital be too high?</h3><p>Yes — excess inventory and slow receivables inflate it while cash sits idle.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#WorkingCapital #Liquidity #BusinessFinance #CashFlow #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const ca = parseFloat(document.getElementById("ca").value)||0;
+  const cl = parseFloat(document.getElementById("cl").value)||0;
+  const rows = (function(){
+    const wc = ca - cl;
+const ratio = cl > 0 ? ca / cl : 0;
+return [['Net working capital', fmt(wc)], ['Current ratio', fmt(ratio) + '×'], ['Surplus / (gap) at 1.5× target', fmt(ca - cl * 1.5)], ['Current assets needed for 1.5×', fmt(cl * 1.5)]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>

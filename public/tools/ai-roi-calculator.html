@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free AI ROI Calculator for Enterprise Projects | Harmony AI</title>
+<meta name="description" content="Calculate AI project ROI, net benefit and payback from investment, annual savings and running cost. Free AI ROI calculator.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://harmony-business-ai.xyz/tools/ai-roi-calculator">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free AI ROI Calculator for Enterprise Projects | Harmony AI">
+<meta property="og:description" content="Calculate AI project ROI, net benefit and payback from investment, annual savings and running cost. Free AI ROI calculator.">
+<meta property="og:url" content="https://harmony-business-ai.xyz/tools/ai-roi-calculator">
+<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/tools.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GXFS7WLC4G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-GXFS7WLC4G');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free AI ROI Calculator for Enterprise Projects | Harmony AI",
+  "url": "https://harmony-business-ai.xyz/tools/ai-roi-calculator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Harmony AI",
+    "url": "https://harmony-business-ai.xyz"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What belongs in investment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Integration, data preparation, change management and licences up-front \u2014 not just the model fee."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I estimate savings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start from the sized loss (downtime, scrap, hours) using the dedicated calculators on this site."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="navbar">
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/tools/">Free Tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/support">Support</a>
+    <a class="cta" href="/try-live">Try Live Now</a>
+  </div>
+</div>
+<div class="hero">
+  <span class="badge">Free Tool &middot; No signup</span>
+  <h1>Free AI ROI Calculator</h1>
+  <p>The business case every AI initiative must survive: investment in, benefits and running cost out.</p>
+</div>
+<div class="wrap">
+<section class="card">
+  <h2>None</h2>
+  <div class="row"><label for="invest">One-time investment</label><input type="number" id="invest" step="any" value="500000"><label for="savings">Annual gross benefit</label><input type="number" id="savings" step="any" value="4000000"><label for="run">Annual running cost</label><input type="number" id="run" step="any" value="500000"></div>
+  <button class="btn btn-teal" onclick="calc()" style="margin-top:18px;">Calculate</button>
+  <div id="out" class="result" style="display:none;"></div>
+  <p class="note">Results are estimates for planning. Verify against your own records before committing budget.</p>
+</section>
+<section class="card"><h2>AI projects are ordinary investments</h2>
+<p>The same arithmetic as any capital project — investment, recurring benefit, recurring cost — plus the honest running line: licences, integration, model costs, governance. Year-1 ROI and payback answer the board; the three-year value answers the strategist. An AI project that only works on a slide deck fails this calculator first.</p>
+<p>Harmony AI cases are built to clear this bar against measured baselines: downtime, scrap and margin moved, not activity metrics.</p></section>
+<section class="card faq"><h2>Frequently asked questions</h2><h3>What belongs in investment?</h3><p>Integration, data preparation, change management and licences up-front — not just the model fee.</p>
+<h3>How do I estimate savings?</h3><p>Start from the sized loss (downtime, scrap, hours) using the dedicated calculators on this site.</p></section>
+<section class="card" style="text-align:center;"><h2>Want the full analysis, not just a number?</h2><p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; downtime, yield, energy and margin together.</p><a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> <a class="btn" href="/support" style="margin-left:8px;">Request a Demo</a></section>
+<p class="hashtags">#AIRoi #AIForBusiness #EnterpriseAI #BusinessCase #ROI #HarmonyAI</p>
+</div>
+<footer>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support">Support</a> | <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a></p>
+</footer>
+<script>
+
+function fmt(n){
+  if(!isFinite(n)) return '&mdash;';
+  return Number(n).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function calc(){
+  const invest = parseFloat(document.getElementById("invest").value)||0;
+  const savings = parseFloat(document.getElementById("savings").value)||0;
+  const run = parseFloat(document.getElementById("run").value)||0;
+  const rows = (function(){
+    const net = savings - run;
+const roi = invest > 0 ? (net / invest) * 100 : 0;
+const payback = net > 0 ? invest / net : Infinity;
+return [['Net annual benefit', fmt(net)], ['Year-1 ROI', fmt(roi) + '%'], ['Payback period', isFinite(payback) ? fmt(payback * 12) + ' months' : 'Never'], ['3-year net value', fmt(net * 3 - invest)]];
+  })();
+  const out = document.getElementById('out');
+  out.style.display='block';
+  out.innerHTML = '<div class="big">'+rows[0][1]+'</div><div class="sub">'+rows[0][0]+'</div>'+
+    rows.slice(1).map(r=>'<div style="margin-top:8px;color:#cbd5e1;"><strong>'+r[0]+':</strong> '+r[1]+'</div>').join('');
+}
+
+calc();
+
+</script>
+</body>
+</html>
