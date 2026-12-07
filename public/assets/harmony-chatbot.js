@@ -15,6 +15,8 @@
   var CONTACT_AFTER_MS = 45000;
   var DEMO_FORM =
     "https://docs.google.com/forms/d/e/1FAIpQLScDPAnafbjqIb-4659NdFbC9OBV90hA-cdjxNyNRvmEryZTQg/viewform";
+  var LIVE_FULL = "https://harmony-business-intelligence.streamlit.app/";
+  var LIVE_BASIC = "https://harmony-business-intelligence-basic.streamlit.app/";
 
   function uid() {
     try {
@@ -246,6 +248,7 @@
           links: [
             { label: "About Harmony AI", href: "/about" },
             { label: "Request Free Demo", href: DEMO_FORM, external: true },
+            { label: "Basic Live Demo", href: LIVE_BASIC, external: true },
             { label: "Try Live Now", href: "/try-live" },
             { label: "Home", href: "/" }
           ]
@@ -314,22 +317,36 @@
       }
     },
     {
+      id: "demo_basic",
+      test: /basic (live|demo|app)|lightweight demo|harmony-business-intelligence-basic|simple demo/i,
+      answer: function () {
+        return {
+          text:
+            "Open the **Basic Live Demo** (lightweight Streamlit app) or switch to the full live system.",
+          chips: ["Full live system", "Request free demo", "Free tools"],
+          links: [
+            { label: "Open Basic Live Demo", href: LIVE_BASIC, external: true },
+            { label: "Open Full Live System", href: LIVE_FULL, external: true },
+            { label: "Try Live Page", href: "/try-live" },
+            { label: "Request Free Demo", href: DEMO_FORM, external: true }
+          ]
+        };
+      }
+    },
+    {
       id: "demo",
       test: /free demo|request demo|book demo|schedule demo|demo form|google form|try|demo|live|launch|start using|open (the )?(app|system)|streamlit/i,
       answer: function () {
         return {
           text:
-            "Request a **free demo** via the form (best for follow-up), or open Try Live / the hosted system now.\n\nI'll also keep your chat answers on this device if you share contact details below.",
-          chips: ["Free tools", "Save my email", "What is Harmony?"],
+            "Request a **free demo** via the form (best for follow-up), or open the live apps now:\n\n- **Basic Live Demo** — lighter Streamlit app\n- **Full Live System** — full Business Intelligence workspace\n\nI'll also keep your chat answers on this device if you share contact details below.",
+          chips: ["Open basic demo", "Free tools", "Save my email", "What is Harmony?"],
           links: [
             { label: "Request Free Demo (Form)", href: DEMO_FORM, external: true },
-            { label: "Try Live Now", href: "/try-live" },
-            { label: "Support", href: "/support" },
-            {
-              label: "Open Live System",
-              href: "https://harmony-business-intelligence.streamlit.app/",
-              external: true
-            }
+            { label: "Open Basic Live Demo", href: LIVE_BASIC, external: true },
+            { label: "Open Full Live System", href: LIVE_FULL, external: true },
+            { label: "Try Live Page", href: "/try-live" },
+            { label: "Support", href: "/support" }
           ],
           offerCapture: !visitor.contact
         };
@@ -476,9 +493,11 @@
         return {
           text:
             "**Getting started:**\n\n1. **Request a free demo** (Google Form) — we follow up with access\n2. Open **Try Live** for the cloud demo (no install)\n3. Explore **free tools** to size savings\n\nHarmony runs 100% from a secure URL — Chrome, Edge, Safari, or Firefox.",
-          chips: ["Request free demo", "Free tools", "Save my email"],
+          chips: ["Request free demo", "Open basic demo", "Free tools", "Save my email"],
           links: [
             { label: "Request Free Demo (Form)", href: DEMO_FORM, external: true },
+            { label: "Open Basic Live Demo", href: LIVE_BASIC, external: true },
+            { label: "Open Full Live System", href: LIVE_FULL, external: true },
             { label: "Try Live Now", href: "/try-live" },
             { label: "Free Tools", href: "/tools/" },
             { label: "Support", href: "/support" }
@@ -980,6 +999,7 @@
         renderRich(greet + "\n\nYou're currently on **" + pageLabel() + "**."),
         [
           { label: "Request Free Demo", href: DEMO_FORM, external: true },
+          { label: "Basic Live Demo", href: LIVE_BASIC, external: true },
           { label: "Home", href: "/" },
           { label: "About", href: "/about" },
           { label: "Free Tools", href: "/tools/" },
