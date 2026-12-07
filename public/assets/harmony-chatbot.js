@@ -15,8 +15,9 @@
   var CONTACT_AFTER_MS = 45000;
   var DEMO_FORM =
     "https://docs.google.com/forms/d/e/1FAIpQLScDPAnafbjqIb-4659NdFbC9OBV90hA-cdjxNyNRvmEryZTQg/viewform";
-  var LIVE_FULL = "https://harmony-business-intelligence.streamlit.app/";
+  // Primary "Try Live Now" target = basic Streamlit app
   var LIVE_BASIC = "https://harmony-business-intelligence-basic.streamlit.app/";
+  var LIVE_FULL = LIVE_BASIC; // same target site-wide; full workspace retired from UI links
 
   function uid() {
     try {
@@ -322,11 +323,10 @@
       answer: function () {
         return {
           text:
-            "Open the **Basic Live Demo** (lightweight Streamlit app) or switch to the full live system.",
-          chips: ["Full live system", "Request free demo", "Free tools"],
+            "Open the **Try Live Now** basic Streamlit app — this is the live demo linked from the site.",
+          chips: ["Request free demo", "Free tools", "What is Harmony?"],
           links: [
-            { label: "Open Basic Live Demo", href: LIVE_BASIC, external: true },
-            { label: "Open Full Live System", href: LIVE_FULL, external: true },
+            { label: "Try Live Now (Basic App)", href: LIVE_BASIC, external: true },
             { label: "Try Live Page", href: "/try-live" },
             { label: "Request Free Demo", href: DEMO_FORM, external: true }
           ]
@@ -339,12 +339,11 @@
       answer: function () {
         return {
           text:
-            "Request a **free demo** via the form (best for follow-up), or open the live apps now:\n\n- **Basic Live Demo** — lighter Streamlit app\n- **Full Live System** — full Business Intelligence workspace\n\nI'll also keep your chat answers on this device if you share contact details below.",
-          chips: ["Open basic demo", "Free tools", "Save my email", "What is Harmony?"],
+            "Request a **free demo** via the form (best for follow-up), or open **Try Live Now** (basic Streamlit app) now.\n\nI'll also keep your chat answers on this device if you share contact details below.",
+          chips: ["Try live now", "Free tools", "Save my email", "What is Harmony?"],
           links: [
             { label: "Request Free Demo (Form)", href: DEMO_FORM, external: true },
-            { label: "Open Basic Live Demo", href: LIVE_BASIC, external: true },
-            { label: "Open Full Live System", href: LIVE_FULL, external: true },
+            { label: "Try Live Now (Basic App)", href: LIVE_BASIC, external: true },
             { label: "Try Live Page", href: "/try-live" },
             { label: "Support", href: "/support" }
           ],
@@ -496,9 +495,8 @@
           chips: ["Request free demo", "Open basic demo", "Free tools", "Save my email"],
           links: [
             { label: "Request Free Demo (Form)", href: DEMO_FORM, external: true },
-            { label: "Open Basic Live Demo", href: LIVE_BASIC, external: true },
-            { label: "Open Full Live System", href: LIVE_FULL, external: true },
-            { label: "Try Live Now", href: "/try-live" },
+            { label: "Try Live Now (Basic App)", href: LIVE_BASIC, external: true },
+            { label: "Try Live Page", href: "/try-live" },
             { label: "Free Tools", href: "/tools/" },
             { label: "Support", href: "/support" }
           ]
