@@ -11,7 +11,7 @@ import seo_engine as E  # noqa: E402
 ARTICLES = [
     {
         "slug": "arjits-theory-multivariable-problem-solving",
-        "tag": "Patented Methodology",
+        "tag": "Patent-Pending Methodology",
         "img": "/assets/Harmony Business Intelligence.png",
         "title": "Arjit's Theory – The Art of Problem Solving | Multivariable AI",
         "description": "How Arjit's Theory and the patent-filed multivariable matrix framework replace linear root-cause guesswork with quantified problem eradication for manufacturers and enterprises.",
@@ -22,7 +22,7 @@ ARTICLES = [
                      "#IndustrialAI", "#DecisionIntelligence", "#RootCauseAnalysis", "#PatentedAI", "#HarmonyAI"],
         "body": """
 <p>Most business problems are treated as if they have one cause. A plant misses its output target, so attention goes to machine downtime. Scrap rises, so attention goes to the newest operator. Delivery slips, so attention goes to the supplier. Each investigation is linear, each fix is local, and the same problem returns in a different costume three months later.</p>
-<p><strong>Arjit's Theory – The Art of Problem SolvingTM</strong> starts from a different premise: in a real operating system, problems are produced by several variables acting together. The patent-filed framework at Harmony AI models those variables as a matrix, scores their contribution to the outcome, and attacks the combination that actually drives the loss.</p>
+<p><strong>Arjit's Theory – The Art of Problem SolvingTM</strong> starts from a different premise: in a real operating system, problems are produced by several variables acting together. The patent-filed framework at Harmony Business Intelligence models those variables as a matrix, scores their contribution to the outcome, and attacks the combination that actually drives the loss.</p>
 
 <h2>Why linear root-cause analysis fails in manufacturing</h2>
 <p>Factories are systems of interacting constraints. Machine condition, shift rotation, supplier batch quality, changeover sequence, ambient temperature, operator skill and working-capital pressure all move at once. When you isolate one variable you hold the others constant on paper only; on the floor they keep moving. The result is a plausible story that does not survive the next production cycle.</p>
@@ -45,7 +45,7 @@ ARTICLES = [
 <p>The highest-return entry points are usually unplanned downtime, first-pass yield, schedule adherence and inventory turns. Each has a measurable baseline and a clear financial owner, which makes the improvement provable rather than rhetorical. Once the method is trusted on one line, it spreads to supplier risk, energy intensity and product-margin analysis.</p>
 
 <h2>Why this is different from prompt-only AI</h2>
-<p>A generic language model can summarise a report or suggest generic causes. It does not hold your plant's operating history, quality logs and ERP records in a structured relationship. Harmony AI combines Advanced-RAG over enterprise documents with the multivariable matrix, so the reasoning is grounded in your data rather than in statistical patterns from the public internet.</p>
+<p>A generic language model can summarise a report or suggest generic causes. It does not hold your plant's operating history, quality logs and ERP records in a structured relationship. Harmony Business Intelligence combines Advanced-RAG over enterprise documents with the multivariable matrix, so the reasoning is grounded in your data rather than in statistical patterns from the public internet.</p>
 
 <h2>What a first engagement looks like</h2>
 <p>Pick one product family or line. Establish a clean baseline. Instrument the variables that plausibly interact. Run the contribution analysis. Act on the top three factors. Re-measure. A disciplined first cycle typically completes in weeks, not quarters, because the method does not require a wholesale data-platform rebuild before it produces a decision.</p>
@@ -58,16 +58,16 @@ ARTICLES = [
         "slug": "advanced-rag-vs-generic-gpt-enterprise",
         "tag": "Enterprise Adv-RAG",
         "img": "/assets/rag.png",
-        "title": "Advanced-RAG vs Generic GPT for Enterprise Manufacturing | Harmony AI",
+        "title": "Advanced-RAG vs Generic GPT for Enterprise Manufacturing | Harmony Business Intelligence",
         "description": "Why Advanced-RAG grounded in ERP, Excel and quality records outperforms prompt-only GPT for manufacturing decisions, and how to evaluate enterprise RAG architecture.",
         "keywords": ["Advanced RAG enterprise", "RAG vs GPT", "retrieval augmented generation manufacturing",
                      "enterprise AI grounding", "AI for ERP data", "manufacturing document AI",
-                     "hallucination prevention enterprise AI", "Harmony AI RAG"],
+                     "hallucination prevention enterprise AI", "Harmony Business Intelligence RAG"],
         "hashtags": ["#AdvancedRAG", "#EnterpriseAI", "#RAG", "#ManufacturingAI", "#GenerativeAI",
                      "#DataGrounding", "#ERP", "#IndustrialAI", "#HarmonyAI"],
         "body": """
 <p>Every manufacturing leader has now seen a generic chatbot produce a confident answer that was wrong. The problem is not that large language models cannot write well. It is that a model trained on the public internet has no reliable access to your plant's operating truth: your machine history, your supplier batches, your quality non-conformances, your ERP cost structure.</p>
-<p><strong>Advanced-RAG</strong> (retrieval-augmented generation) changes the architecture. Instead of asking a model to remember your business, it retrieves the relevant enterprise records at the moment of the question and grounds the answer in them. Harmony AI builds this retrieval layer around manufacturing documents and systems, then applies a multivariable analysis on top.</p>
+<p><strong>Advanced-RAG</strong> (retrieval-augmented generation) changes the architecture. Instead of asking a model to remember your business, it retrieves the relevant enterprise records at the moment of the question and grounds the answer in them. Harmony Business Intelligence builds this retrieval layer around manufacturing documents and systems, then applies a multivariable analysis on top.</p>
 
 <h2>The core weakness of prompt-only GPT</h2>
 <p>A prompt-only approach depends on whatever the model absorbed during training. That produces three predictable failure modes in an industrial setting:</p>
@@ -80,7 +80,7 @@ ARTICLES = [
 
 <h2>How Advanced-RAG grounds the answer</h2>
 <p>Advanced-RAG indexes the enterprise corpus: SOPs, quality logs, maintenance records, ERP extracts, spreadsheets and meeting notes. When a question is asked, the system retrieves the passages and structured records that bear on it, then reasons over them. The answer can cite the source, which means a human can verify it.</p>
-<p>Harmony AI extends this with a structured matrix layer. Retrieval finds the evidence; the matrix scores which variables in that evidence actually contribute to the outcome. That combination is what turns a document assistant into a decision system.</p>
+<p>Harmony Business Intelligence extends this with a structured matrix layer. Retrieval finds the evidence; the matrix scores which variables in that evidence actually contribute to the outcome. That combination is what turns a document assistant into a decision system.</p>
 
 <h2>Where Advanced-RAG outperforms generic GPT in a factory</h2>
 <p>Consider a simple question: why did Line 3 miss its output target last month? A generic model can only offer generic causes. An Advanced-RAG system can retrieve the line's downtime logs, changeover records, material certificates and shift reports, then connect a supplier batch change to a spike in micro-stops. The answer is specific, traceable and actionable.</p>
@@ -96,14 +96,14 @@ ARTICLES = [
 </ul>
 
 <h2>Conclusion</h2>
-<p>Generic GPT is a capable writer and a poor witness. For manufacturing decisions you need an architecture that retrieves your truth and reasons over it. Harmony AI's Advanced-RAG plus multivariable matrix is designed for exactly that: grounded, traceable, quantified intelligence for enterprises that cannot afford confident guesses.</p>
+<p>Generic GPT is a capable writer and a poor witness. For manufacturing decisions you need an architecture that retrieves your truth and reasons over it. Harmony Business Intelligence's Advanced-RAG plus multivariable matrix is designed for exactly that: grounded, traceable, quantified intelligence for enterprises that cannot afford confident guesses.</p>
 """,
     },
     {
         "slug": "six-sigma-toc-fmea-vs-multivariable-ai",
         "tag": "Operational Excellence",
         "img": "/assets/finance.png",
-        "title": "Six Sigma, TOC & FMEA vs Multivariable AI | Harmony AI",
+        "title": "Six Sigma, TOC & FMEA vs Multivariable AI | Harmony Business Intelligence",
         "description": "How multivariable AI complements Six Sigma, Theory of Constraints and FMEA by adding contribution scoring and system-level diagnosis upstream of Lean optimisation.",
         "keywords": ["Six Sigma vs AI", "Theory of Constraints AI", "FMEA AI", "operational excellence AI",
                      "Lean manufacturing AI", "continuous improvement analytics",
@@ -143,7 +143,7 @@ ARTICLES = [
         "slug": "ai-manufacturing-cost-reduction",
         "tag": "Manufacturing AI",
         "img": "/assets/office.png",
-        "title": "AI for Manufacturing Cost Reduction: A Practical 2026 Guide | Harmony AI",
+        "title": "AI for Manufacturing Cost Reduction: A Practical 2026 Guide | Harmony Business Intelligence",
         "description": "How manufacturers use AI analytics to reduce energy, scrap, downtime and inventory cost, with a practical framework for measuring savings and avoiding failed pilots.",
         "keywords": ["AI manufacturing cost reduction", "reduce manufacturing costs AI", "manufacturing cost optimization",
                      "AI energy optimization factory", "scrap reduction AI", "manufacturing profitability AI",
@@ -164,7 +164,7 @@ ARTICLES = [
 <p>Each pool has a measurable baseline and a clear financial owner. That is what makes them suitable for AI-driven improvement rather than perpetual pilot status.</p>
 
 <h2>Start from the baseline, not the tool</h2>
-<p>Before any model is built, record the current number. Downtime hours per line per month. First-pass yield. Energy per unit. Inventory turns. Without a baseline, no improvement can be proven, and unproven improvement does not survive the next budget cycle. Harmony AI engagements begin with baseline capture precisely because it protects the business case.</p>
+<p>Before any model is built, record the current number. Downtime hours per line per month. First-pass yield. Energy per unit. Inventory turns. Without a baseline, no improvement can be proven, and unproven improvement does not survive the next budget cycle. Harmony Business Intelligence engagements begin with baseline capture precisely because it protects the business case.</p>
 
 <h2>Where the analysis earns its keep</h2>
 <p>Cost problems are usually multivariable. Scrap rises because a supplier batch interacts with a changeover sequence and a shift pattern. Energy spikes because scheduling clusters high-load products during peak tariffs. A contribution analysis finds the combination; a single-variable dashboard finds whichever symptom is most visible.</p>
@@ -188,7 +188,7 @@ ARTICLES = [
         "slug": "predictive-maintenance-roi-manufacturing",
         "tag": "Predictive Maintenance",
         "img": "/assets/office.png",
-        "title": "Predictive Maintenance ROI for Manufacturers: What to Measure | Harmony AI",
+        "title": "Predictive Maintenance ROI for Manufacturers: What to Measure | Harmony Business Intelligence",
         "description": "A practical framework for calculating predictive maintenance ROI in manufacturing, including downtime cost, false alarms, spare parts and implementation risks.",
         "keywords": ["predictive maintenance ROI", "predictive maintenance manufacturing", "AI predictive maintenance",
                      "equipment failure prediction", "unplanned downtime cost", "condition monitoring AI",
@@ -214,7 +214,7 @@ ARTICLES = [
 <p>Low-cost redundant assets, failures that are instantaneous rather than degrading, and lines with generous buffer capacity rarely justify sophisticated detection. Applying predictive maintenance indiscriminately is a common way to generate activity without savings.</p>
 
 <h2>Data quality beats model sophistication</h2>
-<p>The dominant factor in predictive maintenance performance is not the algorithm. It is the quality and relevance of the signals: vibration, temperature, current draw, cycle time, operator notes, maintenance history. A simple model on good data beats a sophisticated model on sparse, mislabelled data every time. Harmony AI's Advanced-RAG approach pulls maintenance logs and quality records into the same analysis, so the model sees context, not just sensor noise.</p>
+<p>The dominant factor in predictive maintenance performance is not the algorithm. It is the quality and relevance of the signals: vibration, temperature, current draw, cycle time, operator notes, maintenance history. A simple model on good data beats a sophisticated model on sparse, mislabelled data every time. Harmony Business Intelligence's Advanced-RAG approach pulls maintenance logs and quality records into the same analysis, so the model sees context, not just sensor noise.</p>
 
 <h2>How to run a defensible pilot</h2>
 <ol>
@@ -233,7 +233,7 @@ ARTICLES = [
         "slug": "ai-manufacturing-business-growth-2026",
         "tag": "Manufacturing AI",
         "img": "/assets/Front page Solution app.jpg",
-        "title": "How AI Drives Manufacturing Business Growth in 2026 | Harmony AI",
+        "title": "How AI Drives Manufacturing Business Growth in 2026 | Harmony Business Intelligence",
         "description": "How manufacturing businesses use AI to grow revenue, win contracts, price better and expand capacity without proportional cost increases in 2026.",
         "keywords": ["AI manufacturing business growth", "manufacturing growth strategy AI", "AI for manufacturing companies",
                      "manufacturing revenue growth", "AI pricing manufacturing", "capacity expansion AI",
@@ -253,7 +253,7 @@ ARTICLES = [
 <p>Before building a new line, it is worth knowing how much hidden capacity already exists. Reducing changeover time, micro-stops and rework frees output from assets already paid for. AI-driven diagnosis often finds double-digit effective capacity that was invisible in aggregate OEE reporting. That is growth at a fraction of the cost of expansion.</p>
 
 <h2>Growth lever 4: product and market intelligence</h2>
-<p>AI can analyse market size, competitor pricing, customer concentration and product profitability together. That combination supports better decisions about which products to push, which to retire and where to invest. Harmony AI's market and financial intelligence modules are built for exactly this multi-variable commercial question.</p>
+<p>AI can analyse market size, competitor pricing, customer concentration and product profitability together. That combination supports better decisions about which products to push, which to retire and where to invest. Harmony Business Intelligence's market and financial intelligence modules are built for exactly this multi-variable commercial question.</p>
 
 <h2>Growth lever 5: faster, better decisions</h2>
 <p>Growth decisions are usually made under uncertainty with incomplete information. An Advanced-RAG system that retrieves the relevant internal evidence and scores the variables shortens the path from question to defensible decision. Speed of good decisions is itself a competitive advantage.</p>
@@ -269,7 +269,7 @@ ARTICLES = [
         "slug": "smart-factory-ai-india-guide",
         "tag": "Smart Manufacturing",
         "img": "/assets/office.png",
-        "title": "Smart Factory AI in India: A Practical Adoption Guide | Harmony AI",
+        "title": "Smart Factory AI in India: A Practical Adoption Guide | Harmony Business Intelligence",
         "description": "A practical guide to smart factory and Industry 4.0 AI adoption for Indian manufacturers, covering priorities, data readiness, ROI and common pitfalls.",
         "keywords": ["smart factory India", "Industry 4.0 India", "AI manufacturing India", "factory automation India",
                      "digital transformation manufacturing", "Industry 4.0 implementation", "smart manufacturing guide",
@@ -283,7 +283,7 @@ ARTICLES = [
 <p>A smart factory connects production assets, systems and people so that operating decisions are made on current evidence rather than on last month's report. Sensors and PLCs supply the signals, ERP and MES supply the context, and analytics turns the combination into a decision. AI is the layer that finds the multivariable pattern a human cannot hold in their head.</p>
 
 <h2>Assess data readiness honestly</h2>
-<p>Most Indian manufacturers have more usable data than they believe. Machine logs, quality registers, maintenance records and ERP extracts usually exist; they are simply disconnected. The first task is not to buy sensors but to map what already exists and which decisions it could support. Harmony AI's Advanced-RAG approach is designed to work with documents and spreadsheets as they are, rather than waiting for a perfect data lake.</p>
+<p>Most Indian manufacturers have more usable data than they believe. Machine logs, quality registers, maintenance records and ERP extracts usually exist; they are simply disconnected. The first task is not to buy sensors but to map what already exists and which decisions it could support. Harmony Business Intelligence's Advanced-RAG approach is designed to work with documents and spreadsheets as they are, rather than waiting for a perfect data lake.</p>
 
 <h2>Prioritise by value, not by novelty</h2>
 <p>The highest-return first projects are usually unglamorous: unplanned downtime, first-pass yield, schedule adherence and inventory turns. Each has a baseline, an owner and a currency value. Digital-twin showpieces and fully autonomous lines are impressive but rarely the right first investment for a plant still establishing basic measurement discipline.</p>
