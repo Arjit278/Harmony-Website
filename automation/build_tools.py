@@ -13,7 +13,7 @@ SITE = "https://harmony-business-ai.xyz"
 OG = f"{SITE}/assets/Harmony Business Intelligence.png"
 
 NAV = """<div class="navbar">
-  <a href="/"><img src="/assets/Harmony.png" alt="Harmony AI"></a>
+  <a href="/"><img src="/assets/Harmony.png" alt="Harmony Business Intelligence"></a>
   <div class="nav-links">
     <a href="/">Home</a>
     <a href="/tools/">Free Tools</a>
@@ -24,7 +24,7 @@ NAV = """<div class="navbar">
 </div>"""
 
 FOOTER = """<footer>
-  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patented IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
+  <p>&copy; 2026 Harmony Systems Worldwide, Inc. &middot; Patent-Pending IP: Arjit&rsquo;s Theory &ndash; The Art of Problem Solving&trade;</p>
   <p><a href="/">Home</a> | <a href="/tools/">Free Tools</a> | <a href="/blog/">Blog</a> | <a href="/support.html">Support</a> | <a href="/terms.html">Terms</a> | <a href="/privacy.html">Privacy</a></p>
 </footer>"""
 
@@ -34,7 +34,7 @@ def head(title: str, desc: str, path: str, extra_ld: dict | None = None, faq: li
     app = {"@context": "https://schema.org", "@type": "WebApplication",
            "name": title, "url": f"{SITE}{path}", "applicationCategory": "BusinessApplication",
            "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"},
-           "publisher": {"@type": "Organization", "name": "Harmony AI", "url": SITE}}
+           "publisher": {"@type": "Organization", "name": "Harmony Business Intelligence", "url": SITE}}
     ld.append(json.dumps(app, indent=2))
     if extra_ld:
         ld.append(json.dumps(extra_ld, indent=2))
@@ -78,7 +78,7 @@ def faq_block(faq: list) -> str:
 def cta_block() -> str:
     return ('<section class="card" style="text-align:center;">'
             '<h2>Want the full analysis, not just a number?</h2>'
-            '<p>Harmony AI turns these estimates into a multivariable diagnosis of your plant &mdash; '
+            '<p>Harmony Business Intelligence turns these estimates into a multivariable diagnosis of your plant &mdash; '
             'downtime, yield, energy and margin together.</p>'
             '<a class="btn btn-teal" href="https://harmony-business-intelligence.streamlit.app/" target="_blank" rel="noopener">Try Harmony Live</a> '
             '<a class="btn" href="/support.html" style="margin-left:8px;">Request a Demo</a></section>')
@@ -110,7 +110,7 @@ def page(title, desc, path, hero_h1, hero_p, calculator_html, js, explain_html,
 
 OEE = {
     "file": "oee-calculator.html",
-    "title": "Free OEE Calculator for Manufacturing | Harmony AI",
+    "title": "Free OEE Calculator for Manufacturing | Harmony Business Intelligence",
     "desc": "Calculate Overall Equipment Effectiveness (OEE) instantly from availability, performance and quality. Free manufacturing OEE calculator with benchmarks and improvement tips.",
     "h1": "Free OEE Calculator",
     "hero": "Enter your line data to calculate OEE, availability, performance and quality, then see where the biggest improvement is hiding.",
@@ -170,7 +170,7 @@ calc();
 
 PM = {
     "file": "predictive-maintenance-roi-calculator.html",
-    "title": "Predictive Maintenance ROI Calculator | Harmony AI",
+    "title": "Predictive Maintenance ROI Calculator | Harmony Business Intelligence",
     "desc": "Estimate the ROI, payback period and annual savings of a predictive maintenance programme from your downtime cost and expected failure reduction.",
     "h1": "Predictive Maintenance ROI Calculator",
     "hero": "Estimate whether predictive maintenance pays for your plant, using your own downtime cost and expected failure reduction.",
@@ -229,7 +229,7 @@ calc();
 
 COST = {
     "file": "manufacturing-cost-savings-calculator.html",
-    "title": "Manufacturing Cost Savings Calculator | Harmony AI",
+    "title": "Manufacturing Cost Savings Calculator | Harmony Business Intelligence",
     "desc": "Estimate annual savings from reducing scrap, energy use and inventory carrying cost in manufacturing, with a free interactive calculator.",
     "h1": "Manufacturing Cost Savings Calculator",
     "hero": "Estimate the annual savings available from scrap, energy and inventory improvements across your plant.",
@@ -281,7 +281,7 @@ calc();
 
 AIQ = {
     "file": "ai-readiness-assessment.html",
-    "title": "Free AI Readiness Assessment for Manufacturers | Harmony AI",
+    "title": "Free AI Readiness Assessment for Manufacturers | Harmony Business Intelligence",
     "desc": "Score your manufacturing plant's AI readiness across data, process, people and leadership, and get prioritised next steps. Free, no signup.",
     "h1": "Manufacturing AI Readiness Assessment",
     "hero": "Eight questions, two minutes. Find out where your plant stands and what to fix first before investing in industrial AI.",
@@ -394,9 +394,9 @@ def build_hub(entries):
     faqs = [
         ("Are these tools really free?", "Yes. Every calculator on this page is free to use with no signup and no email required."),
         ("How accurate are the estimates?", "They are sizing tools based on standard formulas. For a decision, establish a baseline in your own plant and verify the result."),
-        ("Can Harmony AI do this analysis automatically?", "Yes. Harmony AI connects your machine, quality and ERP data and runs the multivariable analysis behind these calculators automatically."),
+        ("Can Harmony Business Intelligence do this analysis automatically?", "Yes. Harmony Business Intelligence connects your machine, quality and ERP data and runs the multivariable analysis behind these calculators automatically."),
     ]
-    html = (head("Free Manufacturing AI Tools & Calculators | Harmony AI",
+    html = (head("Free Manufacturing AI Tools & Calculators | Harmony Business Intelligence",
                  "Free calculators for OEE, predictive maintenance ROI, manufacturing cost savings and AI readiness. No signup required.",
                  "/tools/", None, faqs) + f"""
 <div class="hero">
@@ -422,10 +422,10 @@ def build_hub(entries):
 
 def build_try_live() -> None:
     faqs = [
-        ("How do I try Harmony AI live?", "Click the Open Live App button. It launches the hosted Harmony Business Intelligence demo in a new tab; no install is required."),
+        ("How do I try Harmony Business Intelligence live?", "Click the Open Live App button. It launches the hosted Harmony Business Intelligence demo in a new tab; no install is required."),
         ("Is the live demo free?", "The live system is free to explore. Full enterprise analyses, market reports and IP leasing are available from the support page."),
         ("What can I test in the live demo?", "Manufacturing cost analysis, predictive maintenance scenarios, market and competitor intelligence, product optimisation and financial analysis."),
-        ("Does it work for manufacturing businesses?", "Yes. Harmony AI is built for manufacturing and industrial enterprises, covering OEE, downtime, yield, energy, supply chain and margin."),
+        ("Does it work for manufacturing businesses?", "Yes. Harmony Business Intelligence is built for manufacturing and industrial enterprises, covering OEE, downtime, yield, energy, supply chain and margin."),
     ]
     app_url = "https://harmony-business-intelligence.streamlit.app/"
     extra = {
@@ -436,14 +436,14 @@ def build_try_live() -> None:
         "url": f"{SITE}/try-live",
         "potentialAction": {"@type": "ViewAction", "target": app_url},
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR", "availability": "https://schema.org/InStock"},
-        "publisher": {"@type": "Organization", "name": "Harmony AI", "url": SITE},
+        "publisher": {"@type": "Organization", "name": "Harmony Business Intelligence", "url": SITE},
     }
-    html = head("Try Harmony AI Live Now | Free Manufacturing AI Demo",
-                "Open the Harmony AI live demo now: manufacturing cost analysis, predictive maintenance, market intelligence and financial analytics. No install, free to try.",
+    html = head("Try Harmony Business Intelligence Live Now | Free Manufacturing AI Demo",
+                "Open the Harmony Business Intelligence live demo now: manufacturing cost analysis, predictive maintenance, market intelligence and financial analytics. No install, free to try.",
                 "/try-live", extra, faqs) + f"""
 <div class="hero">
   <span class="badge">Live Now &middot; Free to try</span>
-  <h1>Try Harmony AI Live Now</h1>
+  <h1>Try Harmony Business Intelligence Live Now</h1>
   <p>Open the hosted Business Intelligence system and run a real analysis in your browser. No install, no signup to explore.</p>
   <p style="margin-top:22px;">
     <a class="btn btn-teal" href="{app_url}" target="_blank" rel="noopener" style="font-size:18px;padding:15px 30px;">&#9654; Try Live Now</a>
