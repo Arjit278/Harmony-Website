@@ -203,9 +203,12 @@ def ai_write(topic: str) -> dict:
         for m in [x.strip() for x in chain.split(",") if x.strip()]:
             providers.append(("bynara", base, m, env["BYNARA_API_KEY"]))
     # 3) Token Harbor free models (zero USD per token), before any paid tier.
+    #    mimo-v2.6-flash:free is reserved for CRM internal working (crm/llm.py).
     if env.get("TOKENHARBOR_KEY"):
         free_chain = env.get("HARBOR_FREE_MODELS") or "mimo-v2.6-flash:free,deepseek-v4.1-flash:free"
         for m in [x.strip() for x in free_chain.split(",") if x.strip()]:
+            if m == "mimo-v2.6-flash:free":
+                continue  # reserved for CRM internal working (crm/llm.py)
             providers.append(("harbor-free", HARBOR_URL, m, env["TOKENHARBOR_KEY"]))
     # 4) Token Harbor paid: last resort once the free quotas are used up.
     if env.get("TOKENHARBOR_KEY"):
