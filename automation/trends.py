@@ -93,18 +93,39 @@ def acceptable(term: str, seeds: list[str]) -> bool:
 # --------------------------------------------------------------------------- #
 # signal collection
 # --------------------------------------------------------------------------- #
+SUGGEST_CACHE = C.DATA / "suggest_cache.json"
+_SUGGEST: dict | None = None
+
+
 def google_suggest(q: str, geo: str = "IN") -> list[str]:
-    """Public autocomplete endpoint (no key). Returns suggestion strings."""
+    """Public autocomplete endpoint (no key), cached for the day.
+
+    Without the cache every plan run spent minutes on one HTTP call per
+    unmatched keyword. The cache makes a daily run finish in seconds.
+    """
+    global _SUGGEST
+    if _SUGGEST is None:
+        _SUGGEST = C.load_json(SUGGEST_CACHE, {})
+        if not isinstance(_SUGGEST, dict):
+            _SUGGEST = {}
+    key = f"{geo.lower()}:{q.lower()}"
+    today = dt.date.today().isoformat()
+    hit = _SUGGEST.get(key)
+    if isinstance(hit, dict) and hit.get("date") == today:
+        return hit.get("s", [])
     url = ("https://suggestqueries.google.com/complete/search?client=firefox"
            f"&hl=en&gl={geo.lower()}&q={urllib.parse.quote(q)}")
-    code, body = C.http_get(url, timeout=12)
-    if code != 200:
-        return []
-    try:
-        data = json.loads(body)
-        return [s for s in data[1] if isinstance(s, str)][:12]
-    except Exception:  # noqa: BLE001
-        return []
+    code, body = C.http_get(url, timeout=8)
+    out: list[str] = []
+    if code == 200:
+        try:
+            data = json.loads(body)
+            out = [s for s in data[1] if isinstance(s, str)][:12]
+        except Exception:  # noqa: BLE001
+            out = []
+    _SUGGEST[key] = {"date": today, "s": out}
+    C.save_json(SUGGEST_CACHE, _SUGGEST)
+    return out
 
 
 def trending_now(geo: str) -> list[str]:

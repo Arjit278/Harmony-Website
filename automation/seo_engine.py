@@ -164,15 +164,24 @@ def _response_text(resp: dict) -> str:
 
 
 def _parse_json(text: str) -> dict:
-    t = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
+    t = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
     candidates = [t]
     if "{" in t and "}" in t:
         candidates.append(t[t.find("{"): t.rfind("}") + 1])
+    # Models occasionally emit a Python-style dict (single quotes) - rescue it.
+    candidates.append(t.replace("'", '"'))
     for c in candidates:
         try:
             return json.loads(c, strict=False)  # tolerates raw newlines in strings
         except Exception:  # noqa: BLE001
-            continue
+            pass
+        try:
+            import ast
+            obj = ast.literal_eval(c)
+            if isinstance(obj, dict):
+                return obj
+        except Exception:  # noqa: BLE001
+            pass
     raise ValueError("model did not return parseable JSON")
 
 
@@ -210,25 +219,71 @@ def _provider_chain(env: dict) -> list[tuple[str, str, str, str]]:
     return providers
 
 
+HEALTH_FILE = Path(__file__).resolve().parent / "data" / "provider_health.json"
+_DEAD_THIS_RUN: set[str] = set()
+
+
+def _health_load() -> dict:
+    try:
+        return json.loads(HEALTH_FILE.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _health_save(h: dict) -> None:
+    try:
+        HEALTH_FILE.parent.mkdir(parents=True, exist_ok=True)
+        HEALTH_FILE.write_text(json.dumps(h, indent=2), encoding="utf-8")
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _provider_key(name: str, model: str) -> str:
+    return f"{name}/{model}"
+
+
 def ai_json(prompt: str, *, max_tokens: int = 8000, temperature: float = 0.6,
             label: str = "writer", retries: int = 1) -> dict:
     """Ask each configured provider in cost order until one returns valid JSON.
 
-    Raises only when every provider fails, so callers can decide whether to
-    fall back (article writer) or skip (refresh/enrichment).
+    Providers that returned 401/403/429 recently are skipped for a few hours,
+    and the last successful provider is tried first. Without this a daily run
+    spent 20+ minutes re-testing dead keys before reaching a working model.
+    Raises only when every provider fails.
     """
     env = load_env()
     providers = _provider_chain(env)
     if not providers:
         raise RuntimeError("no LLM key configured (OPENROUTER_API_KEY / BYNARA_API_KEY / TOKENHARBOR_KEY)")
 
+    health = _health_load()
+    now = dt.datetime.now()
+    alive: list[tuple[str, str, str, str]] = []
+    for p in providers:
+        k = _provider_key(p[0], p[2])
+        if k in _DEAD_THIS_RUN:
+            continue
+        until = health.get(k, {}).get("skip_until", "")
+        if until and until > now.isoformat():
+            continue
+        alive.append(p)
+    # Last known-good provider first, then the normal cost order.
+    alive.sort(key=lambda p: 0 if health.get(_provider_key(p[0], p[2]), {}).get("ok") else 1)
+    providers = alive
+    if not providers:
+        raise RuntimeError("all configured providers are cooling down (see data/provider_health.json)")
+
     errors: list[str] = []
     for attempt in range(max(1, retries)):
         for name, url, model, key in providers:
+            pkey = _provider_key(name, model)
             try:
                 payload = {"model": model,
                            "messages": [{"role": "user", "content": prompt}],
                            "temperature": temperature, "max_tokens": max_tokens}
+                if name == "openrouter":
+                    # Forces valid JSON; the free router otherwise wraps it in prose.
+                    payload["response_format"] = {"type": "json_object"}
                 headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
                 if url.rstrip("/").endswith("/messages"):  # Anthropic-style router
                     headers["x-api-key"] = key
@@ -239,15 +294,24 @@ def ai_json(prompt: str, *, max_tokens: int = 8000, temperature: float = 0.6,
                                              "Chrome/131.0.0.0 Safari/537.36")
                 req = urllib.request.Request(url, data=json.dumps(payload).encode(),
                                              headers=headers)
-                resp = json.load(urllib.request.urlopen(req, timeout=150))
+                resp = json.load(urllib.request.urlopen(req, timeout=90))
                 text = _response_text(resp).strip()
                 data = _parse_json(text)
                 data["source"] = name
+                health[pkey] = {"ok": dt.datetime.now().isoformat(timespec="seconds")}
+                _health_save(health)
                 print(f"[{label}] {name}/{model} succeeded")
                 return data
             except urllib.error.HTTPError as e:  # noqa: PERF203
                 detail = e.read().decode("utf-8", "ignore").strip()[:200]
                 errors.append(f"{name}/{model}: HTTP {e.code} {detail}")
+                if e.code in (401, 403, 429):
+                    hours = 24 if e.code in (401, 403) else 6
+                    health[pkey] = {"skip_until": (dt.datetime.now()
+                                                   + dt.timedelta(hours=hours)).isoformat(timespec="seconds"),
+                                    "error": f"HTTP {e.code}"}
+                    _DEAD_THIS_RUN.add(pkey)
+                    _health_save(health)
                 print(f"[{label}] {name}/{model} failed (HTTP {e.code} {detail}); "
                       "trying next provider", file=sys.stderr)
             except Exception as e:  # noqa: BLE001

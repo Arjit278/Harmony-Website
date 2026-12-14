@@ -28,6 +28,7 @@ set "HERE=%~dp0"
 set "ROOT=%HERE%.."
 set "PYTHONIOENCODING=utf-8"
 set "PYTHONUTF8=1"
+set "PYTHONUNBUFFERED=1"
 
 REM Prefer the project virtualenv, fall back to whatever "python" is on PATH.
 set "PY=%ROOT%\..\.venv\Scripts\python.exe"

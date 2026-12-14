@@ -11,7 +11,7 @@ set "HERE=%~dp0"
 set "PYW=%HERE%..\..\.venv\Scripts\pythonw.exe"
 if not exist "%PYW%" set "PYW=pythonw"
 
-start "Harmony SEO Autopilot" /b "%PYW%" -X utf8 "%HERE%autopilot.py"
+start "Harmony SEO Autopilot" "%PYW%" -X utf8 "%HERE%autopilot.py"
 echo.
 echo Harmony SEO autopilot started in the background.
 echo   daily at 11:00 · weekly on Monday · catch-up if stale

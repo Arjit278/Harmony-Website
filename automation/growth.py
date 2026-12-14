@@ -163,19 +163,24 @@ def _tokens(text: str) -> set[str]:
             if len(t) > 2 and t not in STOP}
 
 
-def article_index() -> list[dict]:
+def article_index(include_tools: bool = True) -> list[dict]:
+    """Everything that can satisfy a query, so a tool page is not a 'gap'."""
     out = []
-    for p in sorted(C.BLOG.glob("*.html")):
-        if p.name == "index.html":
+    groups = [(C.BLOG, "blog"), (C.TOOLS, "tool")]
+    for folder, kind in groups:
+        if not include_tools and kind == "tool":
             continue
-        info = C.parse_page(p)
-        if not info["h1"]:
-            continue
-        out.append({"slug": p.stem, "path": p,
-                    "title": info["title"],
-                    "words": info["words"],
-                    "tokens": _tokens(p.stem.replace("-", " ") + " " + info["title"]
-                                      + " " + " ".join(info["keywords"]))})
+        for p in sorted(folder.glob("*.html")):
+            if p.name == "index.html":
+                continue
+            info = C.parse_page(p)
+            if not info["h1"]:
+                continue
+            out.append({"slug": p.stem, "path": p, "kind": kind,
+                        "title": info["title"],
+                        "words": info["words"],
+                        "tokens": _tokens(p.stem.replace("-", " ") + " " + info["title"]
+                                          + " " + " ".join(info["keywords"]))})
     return out
 
 
@@ -185,15 +190,26 @@ def match_page(url_or_slug: str, articles: list[dict]) -> dict | None:
     for a in articles:
         if a["slug"] == slug:
             return a
+    # Prefer a page whose slug is contained in the query (or vice versa) before
+    # falling back to token overlap - otherwise "ai quality control" matched
+    # the OEE article simply because it came first alphabetically at 1.0.
+    for a in articles:
+        if slug.startswith(a["slug"]) or a["slug"].startswith(slug):
+            return a
     toks = _tokens(slug.replace("-", " "))
     best, score = None, 0.0
     for a in articles:
         if not toks:
             break
-        overlap = len(toks & a["tokens"]) / len(toks)
-        if overlap > score:
-            best, score = a, overlap
-    return best if score >= 0.55 else None
+        common = toks & a["tokens"]
+        if not common:
+            continue
+        recall = len(common) / len(toks)
+        precision = len(common) / max(1, len(a["tokens"]))
+        s = recall * 0.7 + precision * 0.3
+        if s > score:
+            best, score = a, s
+    return best if score >= 0.5 else None
 
 
 # --------------------------------------------------------------------------- #
@@ -227,7 +243,7 @@ def opportunities(export: dict) -> dict:
         hit = match_page(q["key"], articles)
         if hit is None and q["impressions"] >= 20:
             gaps.append(q)
-        elif hit is not None:
+        elif hit is not None and hit.get("kind") == "blog":
             if q["impressions"] >= 100 and q["ctr"] < 0.02 and q["position"] <= 20:
                 ctr_fixes.append({**q, "slug": hit["slug"], "title": hit["title"]})
             if 3.5 <= q["position"] <= 15 and q["impressions"] >= 50:
@@ -235,7 +251,8 @@ def opportunities(export: dict) -> dict:
     for p in export.get("pages", []):
         if p["impressions"] >= 200 and p["ctr"] < 0.02 and p["position"] <= 20:
             hit = match_page(p["key"], articles)
-            if hit and not any(x["slug"] == hit["slug"] for x in ctr_fixes):
+            if hit and hit.get("kind") == "blog" and not any(
+                    x["slug"] == hit["slug"] for x in ctr_fixes):
                 ctr_fixes.append({**p, "slug": hit["slug"], "title": hit["title"]})
     return {
         "content_gaps": sorted(gaps, key=lambda r: -r["impressions"])[:12],

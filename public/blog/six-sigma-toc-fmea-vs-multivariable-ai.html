@@ -39,7 +39,7 @@ gtag('config','G-GXFS7WLC4G');
   "description": "How multivariable AI complements Six Sigma, Theory of Constraints and FMEA by adding contribution scoring and system-level diagnosis upstream of Lean optimisation.",
   "image": "https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png",
   "datePublished": "2026-11-29",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-14",
   "author": {
     "@type": "Person",
     "name": "Arjit Chand"
@@ -100,6 +100,38 @@ a{color:#2563eb;}
 .related{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:18px 22px;margin-top:30px;}
 footer{margin-top:60px;border-top:1px solid #ddd;padding-top:20px;font-size:14px;color:#334155;}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long before the pilot pays for itself?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Typical breakeven is 4–6 months if the pilot line scrap cost exceeds $250 k/yr and the model cuts variability by ≥ 30 %. Faster payback comes from lines with existing high-frequency historian data; slower where sensor gaps require capital install."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we keep our current Minitab/JMP workflows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Export model predictions and SHAP values as CSV into the existing DOE/SPC folder structure. Black Belts continue hypothesis testing in Minitab; the AI layer simply proposes better factor settings for the next designed experiment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens when the process drifts beyond training data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The monitoring dashboard flags extrapolation risk when Mahalanobis distance of live features exceeds the 99th percentile of training data. Operators revert to SPC limits automatically; the Black Belt receives a retraining ticket with the new operating envelope."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -139,6 +171,16 @@ footer{margin-top:60px;border-top:1px solid #ddd;padding-top:20px;font-size:14px
 
 <a class="cta" href="/">Try Harmony AI</a>
 <a class="cta" href="https://harmony-business-intelligence-basic.streamlit.app/" target="_blank" rel="noopener">Try Live System</a>
+
+
+<!-- seo:expanded -->
+<h2>Phased rollout plan: pilot to plant-wide</h2>
+<p>A plant head can de-risk adoption by structuring three gates. Gate 1 (weeks 1–4): select one high-variability line, ingest historian and MES tags at 1 Hz, train a surrogate model, and run shadow predictions against the current SPC dashboard. Success metric: model RMSE ≤ 50 % of current control-limit width. Gate 2 (weeks 5–12): close the loop on one manipulated variable — feed rate, coolant temperature, or press force — with operator veto authority. Track mean-time-to-intervention and false-alarm rate; target < 2 false alarms per shift. Gate 3 (month 4+): replicate the pattern across sister lines using transfer learning, reusing feature engineering and only retraining the last layer. Budget 15 % of annual continuous-improvement spend for the pilot; scale decision hinges on documented $/unit reduction exceeding 3× the marginal cloud-compute cost. Document every gate in the existing CAPA system so auditors see traceability from Six Sigma DMAIC records to AI model cards.</p><ul><li>Gate 1: shadow mode, RMSE ≤ 50 % control-limit width</li><li>Gate 2: closed-loop on one MV, < 2 false alarms/shift</li><li>Gate 3: transfer learning to sister lines, 3× compute cost hurdle</li><li>Log gates in CAPA for audit traceability</li></ul>
+<h2>Data infrastructure checklist for AI readiness</h2>
+<p>Before any model trains, the CFO should verify five measurable conditions to avoid sunk cost on data janitor work. First, tag completeness: ≥ 95 % of critical-to-quality (CTQ) sensors streaming at ≥ 1 Hz with < 0.5 % missing samples over the last 90 days. Second, event labeling: every scrap, rework, and unplanned stop coded in the MES with a reason tree depth ≥ 3 (e.g., Mechanical → Bearing → Outer-race spall). Third, time synchronization: PLC, historian, and ERP clocks within ± 200 ms verified by NTP audit logs. Fourth, data lineage: automated ETL that tags each column with source, transform hash, and owner — queryable in the data catalog. Fifth, storage economics: hot tier (last 13 months) on SSD object store at < $0.02/GB/month; cold tier on S3 Glacier for regulatory retention. If any check fails, allocate a sprint to fix it before model spend; the cost of remediation is typically 0.3× the cost of a failed pilot.</p><ul><li>Tag completeness ≥ 95 % at 1 Hz, < 0.5 % gaps</li><li>MES reason-tree depth ≥ 3 for every defect/stop</li><li>Clock sync ± 200 ms with NTP audit trail</li><li>Automated column-level lineage in data catalog</li><li>Hot storage < $0.02/GB/mo, cold on Glacier</li></ul>
+<h2>Governance model: who owns the AI–Six Sigma interface</h2>
+<p>Ambiguous ownership stalls scale. Define a RACI that maps to existing quality org charts. Process Engineer (R) curates feature lists and validates counterfactual explanations against FMEA failure modes. Black Belt (A) signs off model deployment gates, treating model version as a controlled document under ISO 9001 §8.5.6. Data Engineer (C) maintains feature-store SLAs: freshness < 5 min, schema-change notice 2 sprints. Plant Manager (I) reviews monthly the "AI contribution" KPI — percentage of CTQ variance explained by model-driven setpoints versus traditional SPC. Escalation path: if model drift > 10 % RMSE increase in 30 days, Black Belt triggers a DMAIC cycle with the Data Engineer as core team member. Compensation tie-in: 10 % of Black Belt variable pay linked to sustained AI-contribution KPI > 15 %. This keeps improvement rigor inside the proven Six Sigma bureaucracy while giving AI a clear, auditable lane.</p><ul><li>Process Engineer owns features & FMEA alignment</li><li>Black Belt approves gates, model = controlled doc</li><li>Data Engineer SLA: freshness < 5 min, 2-sprint schema notice</li><li>Plant Manager tracks "AI contribution" KPI monthly</li><li>Drift > 10 % RMSE triggers DMAIC with Data Engineer</li></ul>
+<p class="meta">Expanded 14 December 2026 with practical guidance.</p>
 
 <section class="hashtags" aria-label="Topics">
 #SixSigma #TheoryOfConstraints #FMEA #LeanManufacturing #OperationalExcellence #ManufacturingAI #ContinuousImprovement #QualityAnalytics #HarmonyAI

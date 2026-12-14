@@ -84,6 +84,8 @@ def run_cycle(mode: str, extra: list[str] | None = None) -> int:
     if extra:
         cmd += extra
     log(f"starting {mode} cycle: {' '.join(cmd[1:])}")
+    C.save_json(HEART, {"alive": True, "pid": os.getpid(),
+                        "cycle_started": dt.datetime.now().isoformat(timespec="seconds")})
     if not acquire_lock():
         log("another run is active (pipeline.lock) - skipping this slot")
         return 0

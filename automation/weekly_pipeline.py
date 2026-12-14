@@ -199,6 +199,10 @@ def step_growth(plan: dict, run: Run) -> dict:
         plan["new"].sort(key=lambda x: -x["score"])
         plan["refresh"].sort(key=lambda x: -x["score"])
         plan["title_fixes"] = feed["title_fixes"]
+        try:
+            trends.write_plan(plan)   # rewrite the plan with GSC priorities merged
+        except Exception:  # noqa: BLE001
+            pass
         monthly = growth.monthly_clicks(export)
         run.step("growth / GSC", True,
                  f"{monthly:,.0f} clicks/mo · {len(feed['new'])} gaps · "
