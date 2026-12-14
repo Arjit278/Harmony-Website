@@ -176,18 +176,8 @@ def _parse_json(text: str) -> dict:
     raise ValueError("model did not return parseable JSON")
 
 
-def ai_write(topic: str) -> dict:
-    """Ask OpenRouter, Bynara, Token Harbor free, then Token Harbor paid.
-
-    Providers are tried in cost order: OpenRouter, the Bynara router
-    (7M-token daily allowance), Token Harbor ``:free`` models, and only then
-    the paid Token Harbor tier. Override the lists with OPENROUTER_MODEL,
-    BYNARA_MODELS, HARBOR_FREE_MODELS and HARBOR_MODELS in .env.
-
-    Raises only if every configured provider fails, so write_article() can fall
-    back to the local writer.
-    """
-    env = load_env()
+def _provider_chain(env: dict) -> list[tuple[str, str, str, str]]:
+    """Providers in cost order: OpenRouter, Bynara, Harbor free, Harbor paid."""
     providers: list[tuple[str, str, str, str]] = []
     # 1) OpenRouter (free-tier key): costs nothing, so it runs first.
     if env.get("OPENROUTER_API_KEY"):
@@ -217,9 +207,58 @@ def ai_write(topic: str) -> dict:
             "deepseek-v4-flash", "deepseek-v4-pro"]
         for m in [x.strip() for x in chain if x.strip()]:
             providers.append(("harbor-paid", HARBOR_URL, m, env["TOKENHARBOR_KEY"]))
+    return providers
+
+
+def ai_json(prompt: str, *, max_tokens: int = 8000, temperature: float = 0.6,
+            label: str = "writer", retries: int = 1) -> dict:
+    """Ask each configured provider in cost order until one returns valid JSON.
+
+    Raises only when every provider fails, so callers can decide whether to
+    fall back (article writer) or skip (refresh/enrichment).
+    """
+    env = load_env()
+    providers = _provider_chain(env)
     if not providers:
         raise RuntimeError("no LLM key configured (OPENROUTER_API_KEY / BYNARA_API_KEY / TOKENHARBOR_KEY)")
 
+    errors: list[str] = []
+    for attempt in range(max(1, retries)):
+        for name, url, model, key in providers:
+            try:
+                payload = {"model": model,
+                           "messages": [{"role": "user", "content": prompt}],
+                           "temperature": temperature, "max_tokens": max_tokens}
+                headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+                if url.rstrip("/").endswith("/messages"):  # Anthropic-style router
+                    headers["x-api-key"] = key
+                    headers["anthropic-version"] = "2023-06-01"
+                    # Cloudflare fronts the Bynara router and rejects the default
+                    # Python-urllib UA with "error code: 1010".
+                    headers["User-Agent"] = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                                             "Chrome/131.0.0.0 Safari/537.36")
+                req = urllib.request.Request(url, data=json.dumps(payload).encode(),
+                                             headers=headers)
+                resp = json.load(urllib.request.urlopen(req, timeout=150))
+                text = _response_text(resp).strip()
+                data = _parse_json(text)
+                data["source"] = name
+                print(f"[{label}] {name}/{model} succeeded")
+                return data
+            except urllib.error.HTTPError as e:  # noqa: PERF203
+                detail = e.read().decode("utf-8", "ignore").strip()[:200]
+                errors.append(f"{name}/{model}: HTTP {e.code} {detail}")
+                print(f"[{label}] {name}/{model} failed (HTTP {e.code} {detail}); "
+                      "trying next provider", file=sys.stderr)
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"{name}/{model}: {e}")
+                print(f"[{label}] {name}/{model} failed ({e}); trying next provider",
+                      file=sys.stderr)
+    raise RuntimeError(f"all providers failed -> " + " | ".join(errors))
+
+
+def ai_write(topic: str) -> dict:
+    """Write a full article. Providers are tried in cost order."""
     prompt = (
         "You are a senior B2B manufacturing-analytics writer for Harmony AI. "
         f"Write a substantive, original SEO article about: {topic}.\n"
@@ -229,43 +268,7 @@ def ai_write(topic: str) -> dict:
         "Audience: plant heads, COOs, CFOs in manufacturing. Be concrete, no hype, no invented statistics. "
         "Escape all newlines inside JSON strings and return JSON only."
     )
-    errors = []
-    for name, url, model, key in providers:
-        try:
-            payload = {
-                "model": model,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.6,
-                "max_tokens": 8000,
-            }
-            headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
-            if url.rstrip("/").endswith("/messages"):  # Anthropic-style router
-                headers["x-api-key"] = key
-                headers["anthropic-version"] = "2023-06-01"
-                # Cloudflare fronts the Bynara router and rejects the default
-                # Python-urllib UA with "error code: 1010".
-                headers["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0 Safari/537.36"
-            req = urllib.request.Request(
-                url,
-                data=json.dumps(payload).encode(),
-                headers=headers,
-            )
-            resp = json.load(urllib.request.urlopen(req, timeout=150))
-            text = _response_text(resp).strip()
-            data = _parse_json(text)
-            data["source"] = name
-            print(f"[writer] {name}/{model} succeeded")
-            return data
-        except urllib.error.HTTPError as e:  # noqa: PERF203
-            detail = e.read().decode("utf-8", "ignore").strip()[:200]
-            errors.append(f"{name}/{model}: HTTP {e.code} {detail}")
-            print(f"[writer] {name}/{model} failed (HTTP {e.code} {detail}); "
-                  "trying next provider", file=sys.stderr)
-        except Exception as e:  # noqa: BLE001
-            errors.append(f"{name}/{model}: {e}")
-            print(f"[writer] {name}/{model} failed ({e}); trying next provider",
-                  file=sys.stderr)
-    raise RuntimeError("all providers failed -> " + " | ".join(errors))
+    return ai_json(prompt, max_tokens=8000, label="writer")
 
 
 def write_article(topic: str) -> dict:
@@ -439,6 +442,8 @@ def build_sitemaps() -> tuple[str, str]:
             "healwave.html": ("0.6", "monthly"), "support.html": ("0.5", "monthly")}
     site_urls = [url_entry(f"{SITE}/blog/", lastmod, "0.9", "daily")]
     for f in sorted(PUBLIC.glob("*.html")):
+        if f.name in ("404.html",):
+            continue                     # error page - never in the sitemap
         lm = dt.date.fromtimestamp(f.stat().st_mtime).isoformat()
         if f.name == "index.html":
             site_urls.insert(0, url_entry(f"{SITE}/", lm, "1.0", "weekly"))
@@ -522,18 +527,71 @@ def publish(slug: str, art: dict, tag: str, blurb: str, img: str = "/assets/offi
     return path
 
 
-def git_publish(message: str) -> bool:
+def _git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(ROOT), *args], check=check,
+                          capture_output=True, text=True, encoding="utf-8",
+                          errors="ignore")
+
+
+def _branch() -> str:
     try:
-        subprocess.run(["git", "-C", str(ROOT), "add", "-A"], check=True)
-        if subprocess.run(["git", "-C", str(ROOT), "diff", "--cached", "--quiet"]).returncode == 0:
-            print("[git] nothing to commit")
+        return _git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() or "main"
+    except Exception:  # noqa: BLE001
+        return "main"
+
+
+def git_sync() -> bool:
+    """Fetch and rebase local work on top of the remote branch.
+
+    The old pipeline pushed straight after committing. Once the remote moved
+    (GitHub web edits), every later push was rejected with "fetch first" and
+    the site stopped receiving content - without any error the task reported.
+    """
+    branch = _branch()
+    try:
+        _git("fetch", "origin", "--prune", check=False)
+        r = _git("rebase", "--autostash", f"origin/{branch}", check=False)
+        if r.returncode != 0:
+            _git("rebase", "--abort", check=False)
+            print("[git] rebase failed (conflict?): "
+                  + (r.stderr or r.stdout).strip()[:400], file=sys.stderr)
             return False
-        subprocess.run(["git", "-C", str(ROOT), "commit", "-m", message], check=True)
-        subprocess.run(["git", "-C", str(ROOT), "push", "origin", "main"], check=True)
-        print("[git] pushed; Cloudflare Pages will deploy")
+        print(f"[git] synced with origin/{branch}")
         return True
+    except Exception as e:  # noqa: BLE001
+        print(f"[git] sync error: {e}", file=sys.stderr)
+        return False
+
+
+def git_publish(message: str) -> bool:
+    branch = _branch()
+    try:
+        _git("add", "-A")
+        staged = _git("diff", "--cached", "--quiet", check=False).returncode != 0
+        if staged:
+            _git("commit", "-m", message)
+            print("[git] committed")
+        else:
+            print("[git] nothing to commit")
+
+        # Anything to push? Covers commits left behind by an earlier failed run.
+        if _git("rev-list", f"origin/{branch}..HEAD", "--count", check=False).stdout.strip() in ("", "0"):
+            if not staged:
+                return False
+
+        for attempt in (1, 2):
+            r = _git("push", "origin", f"HEAD:{branch}", check=False)
+            if r.returncode == 0:
+                print("[git] pushed; Cloudflare Pages will deploy")
+                return True
+            print(f"[git] push attempt {attempt} failed: "
+                  + (r.stderr or r.stdout).strip()[:300], file=sys.stderr)
+            if attempt == 1:
+                if not git_sync():
+                    break
+        return False
     except subprocess.CalledProcessError as e:
-        print(f"[git] failed: {e}", file=sys.stderr)
+        print(f"[git] failed: {e} {(e.stderr or '')[:300]}", file=sys.stderr)
         return False
 
 

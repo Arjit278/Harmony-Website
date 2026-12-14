@@ -121,5 +121,61 @@
     "ai-solutions-manufacturing.html",
     "predictive-maintenance-roi-manufacturing.html",
     "ai-manufacturing-cost-reduction.html"
-  ]
+  ],
+  "traffic_goal_monthly": 6000,
+  "priority_keywords": {
+    "oee": 22,
+    "predictive maintenance": 22,
+    "cost reduction": 20,
+    "quality control": 18,
+    "defect": 18,
+    "supply chain": 18,
+    "agentic": 20,
+    "ai agent": 18,
+    "business intelligence": 18,
+    "digital twin": 16,
+    "industry 5": 14,
+    "industry 4": 14,
+    "roi": 20,
+    "calculator": 22,
+    "india": 16,
+    "six sigma": 14,
+    "lean": 12,
+    "sme": 14,
+    "msme": 14,
+    "erp": 12,
+    "energy": 12,
+    "safety": 10,
+    "chatgpt": 12,
+    "gemini": 10,
+    "claude": 10,
+    "ai tools": 10
+  },
+  "cadence": {
+    "weekly_articles": 3,
+    "weekly_refreshes": 6,
+    "daily_articles": 1,
+    "daily_refreshes": 1,
+    "weekly_backlink_targets": 4
+  },
+  "backlink": {
+    "verify_weekly": true,
+    "min_new_targets_per_week": 2,
+    "priority_channels": ["devto", "mastodon", "telegram", "hashnode", "linkedin", "blogger"]
+  },
+  "quality": {
+    "min_words": 700,
+    "warn_words": 900,
+    "title_max": 60,
+    "desc_max": 155,
+    "min_h2": 5,
+    "min_internal_links": 3
+  },
+  "growth": {
+    "baseline_monthly_clicks": 1500,
+    "baseline_articles": 26,
+    "clicks_per_article_month": 58,
+    "target_months": 3,
+    "title_fixes_per_week": 2
+  }
 }

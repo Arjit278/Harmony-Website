@@ -1,0 +1,289 @@
+{
+  "assets": {
+    "name": "Harmony AI",
+    "tagline": "Multivariable AI for manufacturing profitability",
+    "short": "Harmony AI turns machine, ERP and quality data into decisions plant leaders can defend - downtime, scrap and margin, quantified.",
+    "long": "Harmony Business Intelligence is an AI-native manufacturing analytics platform from Harmony Systems Worldwide. It combines Advanced-RAG over documents, ERP and quality logs with a patent-filed multivariable matrix framework, so plant heads, COOs and CFOs can see which combination of variables is driving a loss and what to change. Built for factories in India and worldwide: predictive maintenance, OEE improvement, defect elimination, supply-chain risk and energy optimisation. Free calculators and assessments are available on the site.",
+    "categories": ["Manufacturing", "Business Intelligence", "Artificial Intelligence", "Analytics", "SaaS", "Operations"],
+    "tags": ["manufacturing ai", "predictive maintenance", "oee", "business intelligence", "industry 4.0", "supply chain"],
+    "key_urls": {
+      "home": "https://harmony-business-ai.xyz/",
+      "tools": "https://harmony-business-ai.xyz/tools/",
+      "blog": "https://harmony-business-ai.xyz/blog/",
+      "about": "https://harmony-business-ai.xyz/about",
+      "oee_calculator": "https://harmony-business-ai.xyz/tools/oee-calculator"
+    }
+  },
+  "targets": [
+    {
+      "id": "producthunt",
+      "name": "Product Hunt",
+      "submit_url": "https://www.producthunt.com/posts/new",
+      "quality": "high",
+      "effort": "medium",
+      "requires": "account, logo 240x240, 3 screenshots, 60-char tagline",
+      "notes": "Launch on a Tue-Thu morning IST. One launch only - make it count. Links are nofollow but drive real traffic."
+    },
+    {
+      "id": "alternativeto",
+      "name": "AlternativeTo",
+      "submit_url": "https://alternativeto.net/manage/add-software/",
+      "quality": "high",
+      "effort": "low",
+      "requires": "account, logo, short description",
+      "notes": "List as an alternative to Power BI, Tableau, Siemens Opcenter. Each 'alternative to' relation is an extra indexed page."
+    },
+    {
+      "id": "saashub",
+      "name": "SaaSHub",
+      "submit_url": "https://www.saashub.com/submit",
+      "quality": "medium",
+      "effort": "low",
+      "requires": "account",
+      "notes": "Free listing. Also list the free calculators as separate entries."
+    },
+    {
+      "id": "betalist",
+      "name": "BetaList",
+      "submit_url": "https://betalist.com/submit",
+      "quality": "medium",
+      "effort": "low",
+      "requires": "account, short pitch",
+      "notes": "Free queue can take weeks; paid skip-the-line is optional."
+    },
+    {
+      "id": "indiehackers",
+      "name": "Indie Hackers products",
+      "submit_url": "https://www.indiehackers.com/products",
+      "quality": "medium",
+      "effort": "low",
+      "requires": "account",
+      "notes": "Add product, then post a build story in the forum for a second link."
+    },
+    {
+      "id": "crunchbase",
+      "name": "Crunchbase company profile",
+      "submit_url": "https://www.crunchbase.com/",
+      "quality": "high",
+      "effort": "medium",
+      "requires": "account, company details, logo",
+      "notes": "Entity signal Google uses for brand knowledge panels. Include the LinkedIn company page in the profile."
+    },
+    {
+      "id": "g2",
+      "name": "G2",
+      "submit_url": "https://www.g2.com/products/new",
+      "quality": "high",
+      "effort": "medium",
+      "requires": "work email, screenshots",
+      "notes": "Category: Manufacturing Analytics / BI. Reviews unlock more visibility later."
+    },
+    {
+      "id": "capterra",
+      "name": "Capterra / GetApp",
+      "submit_url": "https://www.capterra.com/vendors/",
+      "quality": "high",
+      "effort": "medium",
+      "requires": "work email, product details",
+      "notes": "Gartner network; listing is free, lead-gen is paid."
+    },
+    {
+      "id": "goodfirms",
+      "name": "GoodFirms",
+      "submit_url": "https://www.goodfirms.co/join-us",
+      "quality": "medium",
+      "effort": "medium",
+      "requires": "company profile",
+      "notes": "Good for India-based B2B software discovery."
+    },
+    {
+      "id": "clutch",
+      "name": "Clutch",
+      "submit_url": "https://clutch.co/get-listed",
+      "quality": "high",
+      "effort": "high",
+      "requires": "company profile, verification call",
+      "notes": "Strong domain; needs a verification interview."
+    },
+    {
+      "id": "softpedia",
+      "name": "Softpedia",
+      "submit_url": "https://www.softpedia.com/submit-software/",
+      "quality": "medium",
+      "effort": "medium",
+      "requires": "product details, download or web app link",
+      "notes": "Accepts web apps. Old but well-crawled domain."
+    },
+    {
+      "id": "futurepedia",
+      "name": "Futurepedia",
+      "submit_url": "https://www.futurepedia.io/submit-tool",
+      "quality": "high",
+      "effort": "low",
+      "requires": "account, logo, pricing model",
+      "notes": "AI directory with strong discovery traffic. Free tier is queued."
+    },
+    {
+      "id": "theresanaiforthat",
+      "name": "There's An AI For That",
+      "submit_url": "https://theresanaiforthat.com/submit/",
+      "quality": "high",
+      "effort": "low",
+      "requires": "account, short description",
+      "notes": "Submit each free calculator separately where allowed - they are genuine tools."
+    },
+    {
+      "id": "topaitools",
+      "name": "TopAI.tools",
+      "submit_url": "https://topai.tools/submit",
+      "quality": "medium",
+      "effort": "low",
+      "requires": "account",
+      "notes": "Fast approval, dofollow on some plans."
+    },
+    {
+      "id": "toolify",
+      "name": "Toolify.ai",
+      "submit_url": "https://www.toolify.ai/submit",
+      "quality": "medium",
+      "effort": "low",
+      "requires": "account",
+      "notes": "Large AI tool index; free listing."
+    },
+    {
+      "id": "aivalley",
+      "name": "AI Valley",
+      "submit_url": "https://aivalley.ai/submit",
+      "quality": "low",
+      "effort": "low",
+      "requires": "account",
+      "notes": "Low effort, low authority. Do it once, do not pay."
+    },
+    {
+      "id": "devto",
+      "name": "DEV Community",
+      "submit_url": "https://dev.to/new",
+      "quality": "high",
+      "effort": "low",
+      "requires": "DEVTO_API_KEY in .env",
+      "notes": "Fully automated by syndicate.py once the key exists. Always set canonical_url."
+    },
+    {
+      "id": "hashnode",
+      "name": "Hashnode",
+      "submit_url": "https://hashnode.com/",
+      "quality": "high",
+      "effort": "low",
+      "requires": "HASHNODE_TOKEN + HASHNODE_PUBLICATION_ID in .env",
+      "notes": "Automated by syndicate.py. Custom domain on the free plan if possible."
+    },
+    {
+      "id": "medium",
+      "name": "Medium",
+      "submit_url": "https://medium.com/new-story",
+      "quality": "high",
+      "effort": "low",
+      "requires": "account",
+      "notes": "Not in the API chain; copy the article, set canonical to the site URL."
+    },
+    {
+      "id": "linkedin_company",
+      "name": "LinkedIn company page",
+      "submit_url": "https://www.linkedin.com/company/setup/new/",
+      "quality": "high",
+      "effort": "low",
+      "requires": "company page admin",
+      "notes": "Needed for the Organization sameAs entry and for daily article shares. Create first."
+    },
+    {
+      "id": "linkedin_article",
+      "name": "LinkedIn articles / posts",
+      "submit_url": "https://www.linkedin.com/feed/",
+      "quality": "medium",
+      "effort": "low",
+      "requires": "LINKEDIN_ACCESS_TOKEN + LINKEDIN_AUTHOR_URN in .env",
+      "notes": "Automated by syndicate.py after linkedin_auth.py consent."
+    },
+    {
+      "id": "quora",
+      "name": "Quora answers",
+      "submit_url": "https://www.quora.com/",
+      "quality": "medium",
+      "effort": "high",
+      "requires": "account",
+      "notes": "Answer 2-3 real manufacturing-AI questions per week and link only where it genuinely helps."
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit (r/manufacturing, r/AskEngineers)",
+      "submit_url": "https://www.reddit.com/",
+      "quality": "medium",
+      "effort": "high",
+      "requires": "aged account",
+      "notes": "Self-promo is heavily policed. Participate first; link the free calculators, not the sales page."
+    },
+    {
+      "id": "startup_india",
+      "name": "Startup India",
+      "submit_url": "https://www.startupindia.gov.in/",
+      "quality": "medium",
+      "effort": "medium",
+      "requires": "DIPP recognition",
+      "notes": "Government directory; strong trust signal for Indian B2B buyers."
+    },
+    {
+      "id": "msme_udyam",
+      "name": "Udyam / MSME listings",
+      "submit_url": "https://udyamregistration.gov.in/",
+      "quality": "low",
+      "effort": "low",
+      "requires": "business registration",
+      "notes": "Trust signal, not a link play."
+    },
+    {
+      "id": "github_readme",
+      "name": "GitHub (open-sample project)",
+      "submit_url": "https://github.com/new",
+      "quality": "high",
+      "effort": "medium",
+      "requires": "repo with a real README",
+      "notes": "Publish a small OEE/COPQ sample dataset or notebook with a link back. Do not spam."
+    },
+    {
+      "id": "kaggle",
+      "name": "Kaggle dataset / notebook",
+      "submit_url": "https://www.kaggle.com/datasets",
+      "quality": "high",
+      "effort": "medium",
+      "requires": "dataset",
+      "notes": "Open a manufacturing dataset with a write-up linking the calculators."
+    },
+    {
+      "id": "wikipedia_refs",
+      "name": "Wikipedia citations",
+      "submit_url": "https://en.wikipedia.org/",
+      "quality": "high",
+      "effort": "high",
+      "requires": "notability, reliable-source policy",
+      "notes": "Only after publishing original data that a Wikipedia article can cite. Do not self-cite."
+    },
+    {
+      "id": "industry_guest_post",
+      "name": "Industry publications (guest posts)",
+      "submit_url": "https://www.industryweek.com/",
+      "quality": "high",
+      "effort": "high",
+      "requires": "pitch, 1000+ word original",
+      "notes": "Target 1 per month: IndustryWeek, Manufacturing.net, Plant Engineering, Efficient Plant."
+    },
+    {
+      "id": "haro",
+      "name": "Journalist requests (Connectively/HARO)",
+      "submit_url": "https://www.connectively.us/",
+      "quality": "high",
+      "effort": "medium",
+      "requires": "expert bio",
+      "notes": "Answer 3 queries/week as a manufacturing-AI expert; earned links in real publications."
+    }
+  ]
+}

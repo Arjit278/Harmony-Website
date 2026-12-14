@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import build_tools as BT  # noqa: E402
+import build_more_tools as BMT  # noqa: E402
 import free_pages as F  # noqa: E402
 import indexnow  # noqa: E402
 import seo_engine as E  # noqa: E402
@@ -50,10 +50,10 @@ def run() -> int:
     log.append(f"glossary: {term}" if term else "glossary: complete")
     print(f"[2/4] glossary term={term}")
 
-    # 3) refresh tools hub (latest articles list)
-    BT.main()
-    log.append("tools hub refreshed")
-    print("[3/4] tools hub refreshed")
+    # 3) refresh tools hub (latest articles list) - must include ALL calculators
+    n_tools = BMT.build_full_hub()
+    log.append(f"tools hub refreshed ({n_tools} tools)")
+    print(f"[3/4] tools hub refreshed ({n_tools} tools)")
 
     # 4) sitemaps + push
     site, blog = E.build_sitemaps()

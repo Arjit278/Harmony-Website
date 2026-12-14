@@ -752,18 +752,32 @@ TOOLS = [
 ]
 
 
-def main() -> None:
-    built = [tool_page(t) for t in TOOLS]
-
-    # rebuild hub with original four + all new tools
+def all_entries() -> list[tuple[str, str, str]]:
     entries = []
     for t in (BT.OEE, BT.PM, BT.COST, BT.AIQ):
         entries.append((t["file"], t["h1"], t["desc"]))
     for t in TOOLS:
         entries.append((t["file"], t["h1"], t["desc"]))
-    BT.build_hub(entries)
-    built.append("index.html")
+    return entries
 
+
+def build_full_hub() -> int:
+    """Rebuild ONLY /tools/index.html with every calculator linked.
+
+    The daily pipeline must call this instead of ``build_tools.main()`` -
+    build_tools only knows the original four calculators, so using it silently
+    dropped 44 tools from the hub on every run.
+    """
+    entries = all_entries()
+    BT.build_hub(entries)
+    print(f"built tools hub with {len(entries)} calculators")
+    return len(entries)
+
+
+def main() -> None:
+    built = [tool_page(t) for t in TOOLS]
+    build_full_hub()
+    built.append("index.html")
     print(f"built {len(built)} pages ({len(TOOLS)} new calculators + hub)")
 
 
