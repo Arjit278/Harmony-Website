@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -49,42 +49,55 @@
 </script>
 
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+*{box-sizing:border-box;}
 body {
-  font-family: Arial, sans-serif;
-  margin: 40px;
-  line-height: 1.6;
+  font-family: 'Inter', Arial, sans-serif;
+  margin: 0;
+  line-height: 1.7;
   color: #0f172a;
-  background: #e0f2fe;
+  background: linear-gradient(180deg, #d9f0fb 0%, #ecf8ff 100%);
 }
 
+.topbar{background:rgba(240,249,255,0.92);backdrop-filter:blur(10px);border-bottom:1px solid #bae6fd;padding:14px 24px;position:sticky;top:0;z-index:100;}
+.topbar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.topbar img{height:34px;display:block;}
+.topbar-links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600;}
+.topbar-links a{color:#0369a1;text-decoration:none;}
+.topbar-links a:hover{color:#0c4a6e;text-decoration:underline;}
+.page-wrap{max-width:1100px;margin:28px auto 40px;padding:0 20px;}
 .container {
-  max-width: 900px;
-  margin: auto;
-  background: #f0f9ff;
-  padding: 40px;
-  border-radius: 10px;
+  max-width: 980px;
+  margin: 0 auto;
+  background: rgba(240, 249, 255, 0.95);
+  padding: 44px 44px;
+  border-radius: 18px;
   border: 1px solid #bae6fd;
-  box-shadow: 0 4px 16px rgba(14, 116, 144, 0.08);
+  box-shadow: 0 18px 50px rgba(14, 116, 144, 0.10);
 }
 
-h1 { color: #0c4a6e; }
-h2 { margin-top: 30px; color: #0284c7; }
+h1 { color: #0c4a6e; font-size: clamp(30px, 4.5vw, 42px); line-height:1.2; margin:0 0 8px; letter-spacing:-0.3px; }
+h2 { margin-top: 34px; color: #0284c7; font-size: 26px; }
 
 /* ✅ UPDATED HERO ONLY */
 .hero {
   position: relative;
   height: 50vh;
-  min-height: 400px;
+  min-height: 430px;
 
-  background: url('/assets/Hand.png') center / cover no-repeat;
+  background:
+    linear-gradient(180deg, rgba(224, 242, 254, 0.30) 0%, rgba(224, 242, 254, 0.68) 60%, rgba(240,249,255,0.94) 100%),
+    url("https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1600&q=80&auto=format&fit=crop") center / cover no-repeat;
 
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  justify-content: flex-end;
+  align-items: flex-start;
 
-  text-align: center;
+  text-align: left;
   padding: 40px 20px;
   border-radius: 10px;
   margin-top: 20px;
@@ -454,6 +467,18 @@ ul { margin-top: 10px; }
 </head>
 
 <body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="/" aria-label="Harmony AI home"><img src="/assets/Harmony.png" alt="Harmony AI Logo"></a>
+    <div class="topbar-links">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/blog/">Blog</a>
+      <a href="/support">Support</a>
+    </div>
+  </div>
+</div>
+<div class="page-wrap">
 
 <div class="container">
 <iframe src="https://scistarter.org/ui/widget?widget=333631&style=header&layout=single-project&type=customized&topics=27&topics=9&topics=19&topics=14" width="202" height="306"></iframe>
@@ -1055,7 +1080,9 @@ Within the broader context of climate investments, this represents a focused and
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
+</div>
 <!-- Harmony Chatbot -->
 <script src="/assets/harmony-chatbot.js" defer></script>
 </body>
 </html>
+

@@ -56,283 +56,9 @@ f.parentNode.insertBefore(j,f);
      crossorigin="anonymous"></script>
   
 <title>Harmony AI | Intelligence for Business and Manufacturing</title>
-<meta name="description" content="Enterprise RAG-AI powered business intelligence, Arjit's Theory - The Art of Problem Solving™, financial analysis, and patented industrial analytics for manufacturing and strategy. Try Harmony AI live now.">
+<meta name="description" content="Enterprise RAG-AI powered business intelligence, Arjit's Theory - The Art of Problem SolvingT, financial analysis, and patented industrial analytics for manufacturing and strategy. Try Harmony AI live now.">
 <link rel="canonical" href="https://harmony-business-ai.xyz/">
 <meta name="keywords" content="Harmony AI, Harmony Business AI, business intelligence AI, AI for manufacturing, manufacturing analytics, predictive maintenance AI, agentic AI manufacturing, Industry 4.0, smart factory, OEE optimization, industrial AI India">
-
-<style>
-/* GLOBAL DARK THEME STYLING */
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: #060b14;
-    color: #e2e8f0;
-    overflow-x: hidden;
-    line-height: 1.6;
-}
-
-/* NAVBAR */
-.navbar {
-    background: rgba(11, 18, 32, 0.92);
-    backdrop-filter: blur(12px);
-    padding: 15px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #1e293b;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-.navbar img { height: 40px; }
-.nav-links { display: flex; align-items: center; }
-.navbar a {
-    margin-left: 18px;
-    text-decoration: none;
-    color: #93c5fd;
-    font-weight: 600;
-    font-size: 13px;
-    transition: 0.2s;
-}
-.navbar a:hover { color: #38bdf8; }
-.navbar a.cta {
-    background: linear-gradient(135deg, #0d9488, #2563eb);
-    color: #ffffff !important;
-    padding: 9px 18px;
-    border-radius: 6px;
-    box-shadow: 0 0 15px rgba(20, 184, 166, 0.35);
-}
-.navbar a.cta:hover {
-    box-shadow: 0 0 22px rgba(56, 189, 248, 0.6);
-    transform: translateY(-1px);
-}
-
-/* HERO SECTION */
-.hero {
-    min-height: 92vh;
-    background: radial-gradient(circle at top right, rgba(20, 184, 166, 0.15), transparent 45%),
-                linear-gradient(rgba(6, 11, 20, 0.82), rgba(6, 11, 20, 0.96)),
-                url("/assets/office.png") center / cover no-repeat;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 60px 20px;
-    border-bottom: 1px solid #1e293b;
-}
-.patent-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(20, 184, 166, 0.12);
-    border: 1px solid rgba(45, 212, 191, 0.4);
-    color: #5eead4;
-    padding: 7px 16px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    margin-bottom: 22px;
-}
-.hero h1 { 
-    font-size: clamp(34px, 7vw, 58px); 
-    margin: 0 0 20px 0; 
-    background: linear-gradient(to right, #ffffff, #93c5fd, #5eead4);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    line-height: 1.15;
-}
-.hero p { max-width: 880px; font-size: 18px; color: #cbd5e1; margin-bottom: 12px; }
-.hero-buttons { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
-
-.btn {
-    background: #2563eb; color: #ffffff; padding: 14px 26px;
-    border-radius: 6px; text-decoration: none; display: inline-block;
-    cursor: pointer; font-weight: 600; border: none; transition: 0.3s;
-}
-.btn:hover { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35); }
-.btn-teal {
-    background: linear-gradient(135deg, #0d9488, #0284c7);
-    color: #ffffff;
-}
-.btn-teal:hover {
-    background: linear-gradient(135deg, #0f766e, #0369a1);
-    box-shadow: 0 8px 24px rgba(20, 184, 166, 0.4);
-}
-
-/* GRID & CARD SYSTEM */
-.section { max-width: 1200px; margin: auto; padding: 80px 20px; }
-.section h2 { text-align: center; margin-bottom: 16px; color: #f8fafc; font-size: 34px; }
-.section-subtitle { text-align: center; max-width: 850px; margin: 0 auto 45px; color: #94a3b8; font-size: 17px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 25px; }
-.card { 
-    background: #0f172a; 
-    border: 1px solid #1e293b;
-    padding: 30px; 
-    border-radius: 14px; 
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4); 
-    text-align: center; 
-    transition: 0.3s; 
-}
-.card:hover { 
-    transform: translateY(-5px); 
-    border-color: #2dd4bf;
-    box-shadow: 0 14px 35px rgba(20, 184, 166, 0.15);
-}
-.card h3 { color: #f1f5f9; margin-top: 0; }
-.card p { color: #94a3b8; font-size: 15px; }
-.card img { height: 80px; margin-bottom: 20px; object-fit: contain; border-radius: 6px; }
-
-/* PATENT ARCHITECTURE SPOTLIGHT */
-.patent-box {
-    background: linear-gradient(145deg, #0b1324, #0f1c33);
-    border: 1px solid #1e3a5f;
-    border-radius: 20px;
-    padding: 45px 35px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-}
-.pipeline-flow {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin: 30px 0 40px;
-}
-.pipeline-step {
-    background: #060b14;
-    border: 1px solid #2dd4bf;
-    color: #5eead4;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 700;
-}
-.pipeline-arrow { color: #38bdf8; font-weight: bold; }
-
-/* CATCHY IP LEASING & ASSET SHOWCASE SECTION */
-.lease-showcase {
-    background: linear-gradient(135deg, #091221 0%, #0d1d33 100%);
-    border: 1px solid #1e3a5f;
-    border-radius: 22px;
-    padding: 50px 40px;
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 40px;
-    align-items: center;
-    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
-}
-.lease-badge {
-    display: inline-block;
-    background: rgba(56, 189, 248, 0.15);
-    color: #38bdf8;
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    padding: 6px 14px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-}
-.lease-features {
-    list-style: none;
-    padding: 0;
-    margin: 22px 0 30px;
-}
-.lease-features li {
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-    color: #cbd5e1;
-    font-size: 15px;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-}
-.lease-features li strong { color: #5eead4; }
-.lease-poster-wrap {
-    text-align: center;
-    position: relative;
-}
-.lease-poster-wrap img {
-    width: 100%;
-    max-width: 390px;
-    border-radius: 16px;
-    border: 1px solid rgba(45, 212, 191, 0.45);
-    box-shadow: 0 20px 50px rgba(13, 148, 136, 0.25);
-    transition: 0.35s;
-}
-.lease-poster-wrap img:hover {
-    transform: scale(1.02);
-    box-shadow: 0 25px 60px rgba(56, 189, 248, 0.35);
-}
-
-/* VIDEO CONTAINER */
-.media-wrapper {
-    max-width: 960px;
-    margin: auto;
-    border-radius: 18px;
-    overflow: hidden;
-    border: 1px solid #1e293b;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
-    background: #000;
-}
-.video-container {
-    position: relative;
-    width: 100%;
-    max-width: 960px;
-    margin: auto;
-    padding-bottom: 56.25%;
-    height: 0;
-    overflow: hidden;
-    border-radius: 18px;
-    box-shadow: 0 15px 45px rgba(0,0,0,.5);
-}
-.video-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-}
-
-/* BLOG CARDS */
-.blog-card img { width: 100%; border-radius: 8px; margin-bottom: 15px; height: 180px; object-fit: cover; }
-.blog-card a { color: #60a5fa; text-decoration: none; font-weight: 700; font-size: 16px; transition: 0.2s; }
-.blog-card a:hover { color: #5eead4; }
-
-/* FOOTER */
-footer { 
-    background: #040810; 
-    padding: 60px 20px; 
-    text-align: center; 
-    border-top: 1px solid #1e293b; 
-    margin-top: 40px; 
-    color: #94a3b8;
-}
-footer a { margin: 0 10px; text-decoration: none; color: #38bdf8; font-weight: 600; }
-footer a:hover { color: #5eead4; }
-
-/* MODAL */
-.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.82); justify-content: center; align-items: center; z-index: 9999; }
-.modal-box { background: #0f172a; border: 1px solid #334155; color: #f8fafc; padding: 40px; border-radius: 14px; text-align: center; max-width: 420px; width: 90%; position: relative; }
-.close { position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; color: #94a3b8; }
-
-@media (max-width: 860px) {
-    .lease-showcase { grid-template-columns: 1fr; padding: 30px 20px; }
-}
-@media (max-width: 768px) {
-    .navbar { flex-direction: column; padding: 15px; }
-    .nav-links { margin-top: 15px; justify-content: center; flex-wrap: wrap; gap: 6px; }
-    .navbar a { margin-left: 10px; }
-    .hero-buttons { flex-direction: column; width: 100%; }
-    .btn { width: 100%; }
-}
-</style>
 
 <!-- SEO: social preview -->
 <meta property="og:type" content="website">
@@ -340,12 +66,16 @@ footer a:hover { color: #5eead4; }
 <meta property="og:title" content="Harmony Business AI | Harmony Intelligence for Business Analytics and Manufacturing Excellence">
 <meta property="og:description" content="Enterprise RAG-AI business intelligence and industrial analytics for profits and growth, manufacturing: predictive maintenance, cost reduction and multivariable root-cause diagnosis.">
 <meta property="og:url" content="https://harmony-business-ai.xyz/">
-<meta property="og:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta property="og:image" content="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=1200&q=80&auto=format&fit=crop">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Harmony Business Intelligence | Patented AI for Manufacturing">
 <meta name="twitter:description" content="AI-native business intelligence and industrial analytics for manufacturing and enterprise strategy.">
-<meta name="twitter:image" content="https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=1200&q=80&auto=format&fit=crop">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#060b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <!-- SEO: structured data -->
 <script type="application/ld+json">
@@ -392,138 +122,438 @@ footer a:hover { color: #5eead4; }
   ]
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": "https://harmony-business-ai.xyz/#website",
-  "name": "Harmony AI",
-  "alternateName": "Harmony Business Intelligence",
-  "url": "https://harmony-business-ai.xyz/",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://harmony-business-ai.xyz/blog/?search={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
+
+<style>
+/* GLOBAL DARK THEME STYLING */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #060b14;
+    color: #e2e8f0;
+    overflow-x: hidden;
+    line-height: 1.6;
 }
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Harmony AI",
-  "alternateName": "Harmony Business AI",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web",
-  "url": "https://harmony-business-ai.xyz/",
-  "description": "AI-native business intelligence platform for manufacturing and enterprise decision systems: predictive maintenance, cost reduction, supply-chain forecasting and multivariable root-cause analytics.",
-  "offers": {
-    "@type": "Offer",
-    "priceCurrency": "INR",
-    "price": "19999",
-    "availability": "https://schema.org/InStock"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Harmony AI",
-    "url": "https://harmony-business-ai.xyz/"
-  }
+
+/* NAVBAR */
+.navbar {
+    background: rgba(11, 18, 32, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(148,163,184,0.12);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.45);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
-</script>
-<link rel="alternate" type="application/rss+xml" title="Harmony AI Insights" href="/blog/feed.xml">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SiteNavigationElement",
-  "name": [
-    "Home",
-    "Try Live Now",
-    "Blog",
-    "Free Tools",
-    "Manufacturing AI Glossary",
-    "Support"
-  ],
-  "url": [
-    "https://harmony-business-ai.xyz/",
-    "https://harmony-business-ai.xyz/try-live",
-    "https://harmony-business-ai.xyz/blog/",
-    "https://harmony-business-ai.xyz/tools/",
-    "https://harmony-business-ai.xyz/tools/glossary/",
-    "https://harmony-business-ai.xyz/support"
-  ]
+.navbar img { height: 40px; display:block; }
+.nav-links { display: flex; align-items: center; flex-wrap: wrap; }
+.navbar a {
+    margin-left: 18px;
+    text-decoration: none;
+    color: #93c5fd;
+    font-weight: 600;
+    font-size: 13px;
+    transition: 0.25s;
 }
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is Harmony Business AI?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Harmony Business Intelligence is an AI-native platform that connects machine, quality, ERP and market data to diagnose manufacturing and business problems with a multivariable matrix framework, then ranks the causes by contribution to profit."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I try Harmony AI live?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Open the Try Live Now page and launch the hosted demo. It runs in your browser with no install, so you can run a manufacturing cost, predictive maintenance or market analysis immediately."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does Harmony AI work for manufacturing businesses?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. It is built for manufacturing and industrial enterprises, covering OEE, unplanned downtime, first-pass yield, energy, supply chain and product margin."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What problems does Harmony AI solve?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "It finds which combination of operating variables drives losses in cost, quality, throughput and delivery, and quantifies the improvement so it can be proven against a baseline."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there a free demo?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The live system and the free calculators on the Tools page can be used without payment. Enterprise analyses and IP leasing are available from the Support page."
-      }
-    }
-  ]
+.navbar a:hover { color: #38bdf8; }
+.navbar a.cta {
+    background: linear-gradient(135deg, #0d9488, #2563eb);
+    color: #ffffff !important;
+    padding: 9px 18px;
+    border-radius: 8px;
+    box-shadow: 0 0 18px rgba(20, 184, 166, 0.35);
 }
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "Harmony Business Intelligence - Adv-RAG Lifecycle and Matrix Solutions",
-  "description": "How Harmony Intelligence connects enterprise data capture, Advanced-RAG and a multivariable matrix framework into measurable manufacturing outcomes.",
-  "thumbnailUrl": "https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.png",
-  "uploadDate": "2026-01-15",
-  "contentUrl": "https://harmony-business-ai.xyz/assets/Harmony Business Intelligence.mp4",
-  "publisher": {
-    "@type": "Organization",
-    "name": "Harmony AI",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://harmony-business-ai.xyz/assets/Harmony.png"
-    }
-  }
+.navbar a.cta:hover {
+    box-shadow: 0 0 26px rgba(56, 189, 248, 0.6);
+    transform: translateY(-1px);
 }
-</script>
+
+/* HERO SECTION */
+.hero {
+    min-height: 92vh;
+    background:
+        radial-gradient(ellipse 900px 500px at 80% 10%, rgba(20, 184, 166, 0.22), transparent 60%),
+        radial-gradient(ellipse 700px 400px at 10% 80%, rgba(37, 99, 235, 0.18), transparent 60%),
+        linear-gradient(180deg, rgba(6, 11, 20, 0.55) 0%, rgba(6, 11, 20, 0.88) 60%, #060b14 100%),
+        url("https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=1800&q=80&auto=format&fit=crop") center / cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 90px 20px 60px;
+    border-bottom: 1px solid #1e293b;
+    position: relative;
+}
+.hero::after {
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(90deg, rgba(6,11,20,0.35), rgba(6,11,20,0.05), rgba(6,11,20,0.35));
+    pointer-events:none;
+}
+.hero > * { position: relative; z-index: 1; }
+.patent-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(20, 184, 166, 0.10);
+    border: 1px solid rgba(45, 212, 191, 0.45);
+    color: #5eead4;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    backdrop-filter: blur(6px);
+}
+.hero h1 { 
+    font-size: clamp(34px, 6.5vw, 60px); 
+    margin: 0 0 22px 0; 
+    background: linear-gradient(100deg, #ffffff 10%, #93c5fd 50%, #5eead4 90%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.12;
+    letter-spacing: -0.5px;
+    max-width: 1100px;
+}
+.hero p { max-width: 880px; font-size: 18px; color: #cbd5e1; margin-bottom: 12px; }
+.hero-buttons { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+.btn {
+    background: #2563eb; color: #ffffff; padding: 14px 28px;
+    border-radius: 8px; text-decoration: none; display: inline-block;
+    cursor: pointer; font-weight: 700; border: none; transition: 0.28s;
+    font-size: 15px;
+}
+.btn:hover { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35); }
+.btn-teal {
+    background: linear-gradient(135deg, #0d9488, #0284c7);
+    color: #ffffff;
+}
+.btn-teal:hover {
+    background: linear-gradient(135deg, #0f766e, #0369a1);
+    box-shadow: 0 10px 28px rgba(20, 184, 166, 0.4);
+}
+.btn-outline {
+    background: rgba(15,23,42,0.35);
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+    backdrop-filter: blur(4px);
+}
+.btn-outline:hover { background: rgba(56,189,248,0.12); color:#7dd3fc; }
+.btn-ghost {
+    background: rgba(30,41,59,0.7);
+    border: 1px solid #334155;
+    color: #e2e8f0;
+}
+.btn-ghost:hover { background: rgba(51,65,85,0.9); }
+
+/* TRUST BAR */
+.trust-bar {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: flex-start;
+    padding-left: 20px;
+    margin-top: 45px;
+}
+.trust-badge {
+    display: flex;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid #1e3a5f;
+    padding: 12px 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    backdrop-filter: blur(8px);
+}
+.trust-badge img { height:35px; margin-right: 15px; object-fit: contain; border-radius: 4px; }
+.trust-label { font-size: 11px; color: #5eead4; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1.2; }
+.trust-value { font-size: 15px; color: #f8fafc; font-weight: 700; margin-top:4px; }
+
+/* GRID & CARD SYSTEM */
+.section { max-width: 1240px; margin: auto; padding: 88px 24px; }
+.section h2 { text-align: center; margin: 0 0 16px 0; color: #f8fafc; font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.3px; }
+.section-subtitle { text-align: center; max-width: 860px; margin: 0 auto 48px; color: #94a3b8; font-size: 17px; line-height: 1.75; }
+.section-kicker { text-align:center; margin-bottom: 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px; }
+.card { 
+    background: linear-gradient(180deg, #0f172a 0%, #0c1425 100%); 
+    border: 1px solid #1e293b;
+    padding: 28px; 
+    border-radius: 16px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35); 
+    text-align: left; 
+    transition: 0.3s ease; 
+    overflow: hidden;
+}
+.card:hover { 
+    transform: translateY(-6px); 
+    border-color: rgba(45, 212, 191, 0.6);
+    box-shadow: 0 20px 45px rgba(20, 184, 166, 0.12);
+}
+.card h3 { color: #f1f5f9; margin: 0 0 10px 0; font-size: 20px; }
+.card p { color: #94a3b8; font-size: 15px; margin:0; line-height: 1.7; }
+.card-media {
+    width: calc(100% + 56px);
+    margin: -28px -28px 20px -28px;
+    height: 190px;
+    object-fit: cover;
+    display:block;
+    border-bottom: 1px solid #1e293b;
+    filter: saturate(0.9) brightness(0.92);
+    transition: transform 0.45s ease, filter 0.45s ease;
+}
+.card:hover .card-media { transform: scale(1.03); filter: saturate(1) brightness(1); }
+
+/* PATENT ARCHITECTURE SPOTLIGHT */
+.patent-box {
+    background: linear-gradient(145deg, #0b1324 0%, #101d33 100%);
+    border: 1px solid #1e3a5f;
+    border-radius: 24px;
+    padding: 50px 38px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+.patent-box::before {
+    content:"";
+    position:absolute; top:-120px; right:-120px; width:320px; height:320px;
+    background: radial-gradient(circle, rgba(20,184,166,0.25), transparent 70%);
+    pointer-events:none;
+}
+.pipeline-flow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 30px 0 40px;
+}
+.pipeline-step {
+    background: rgba(6, 11, 20, 0.8);
+    border: 1px solid rgba(45, 212, 191, 0.7);
+    color: #5eead4;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+.pipeline-arrow { color: #38bdf8; font-weight: 800; font-size: 18px; }
+
+/* CATCHY IP LEASING & ASSET SHOWCASE SECTION */
+.lease-showcase {
+    background:
+        radial-gradient(ellipse 500px 300px at 0% 100%, rgba(20,184,166,0.12), transparent 60%),
+        linear-gradient(135deg, #091221 0%, #0d1d33 100%);
+    border: 1px solid #1e3a5f;
+    border-radius: 24px;
+    padding: 52px 44px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.55);
+}
+.lease-badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+.lease-features {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 32px;
+}
+.lease-features li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    color: #cbd5e1;
+    font-size: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.7;
+}
+.lease-features li:last-child { border-bottom: none; }
+.lease-features li strong { color: #5eead4; }
+.lease-poster-wrap { text-align: center; position: relative; }
+.lease-poster-wrap img {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 18px;
+    border: 1px solid rgba(45, 212, 191, 0.35);
+    box-shadow: 0 24px 60px rgba(13, 148, 136, 0.28);
+    transition: 0.35s;
+    display:block;
+    margin: 0 auto;
+}
+.lease-poster-wrap img:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 30px 70px rgba(56, 189, 248, 0.30);
+}
+.lease-caption { margin-top: 14px; font-size: 13px; color: #94a3b8; }
+
+/* VIDEO CONTAINER */
+.media-wrapper {
+    max-width: 980px;
+    margin: auto;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #1e3a5f;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    background: #000;
+}
+.media-wrapper video { width:100%; display:block; max-height:560px; object-fit:cover; }
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    margin: auto;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 20px 55px rgba(0,0,0,.55);
+    border: 1px solid #1e293b;
+}
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* FEATURE BAND (architecture) */
+.feature-band {
+    background: linear-gradient(180deg, #0b1324 0%, #0a1120 100%);
+    border: 1px solid #1e293b;
+    border-radius: 24px;
+    padding: 10px 28px 40px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+.icon-card { text-align: center; padding: 32px 24px; }
+.icon-wrap {
+    width: 72px; height: 72px; margin: 0 auto 18px;
+    border-radius: 18px;
+    display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(135deg, rgba(20,184,166,0.18), rgba(37,99,235,0.18));
+    border: 1px solid rgba(94,234,212,0.25);
+    color: #5eead4;
+}
+.icon-wrap svg { width: 34px; height: 34px; display:block; }
+.icon-card h3 { margin-top: 0; }
+
+/* BLOG CARDS */
+.blog-card .card-media { height: 170px; margin-bottom: 18px; }
+.blog-card a { color: #e2e8f0; text-decoration: none; font-weight: 700; font-size: 17px; transition: 0.2s; display:block; line-height: 1.4; }
+.blog-card a:hover { color: #5eead4; }
+.blog-card .read-more { display:inline-block; margin-top: 14px; color: #38bdf8; font-size: 13px; font-weight: 700; letter-spacing: 0.3px; }
+
+/* TESTIMONIAL */
+.testimonial {
+    max-width: 920px;
+    margin: auto;
+    padding: 44px 40px;
+    text-align: center;
+    background: linear-gradient(180deg, #0f172a 0%, #0c1526 100%);
+    border: 1px solid #1e3a5f;
+    border-radius: 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+.testimonial img {
+    height: 170px;
+    width: 170px;
+    margin-bottom: 26px;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 3px solid rgba(45,212,191,0.35);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+.testimonial-quote { font-size: 20px; line-height: 1.75; color: #e2e8f0; margin: 0 0 18px 0; }
+.testimonial-author { color: #5eead4; font-weight: 700; margin:0; font-size: 15px; }
+.stars { color: #fbbf24; font-size: 20px; letter-spacing: 4px; margin-bottom: 16px; }
+
+/* FAQ */
+.faq-card { text-align: left; padding: 28px; }
+.faq-card h3 { font-size: 18px; margin-bottom: 10px; color: #f8fafc; }
+
+/* CTA BANNER */
+.cta-banner {
+    margin-top: 10px;
+    background:
+        radial-gradient(ellipse 600px 300px at 20% 50%, rgba(20,184,166,0.20), transparent 60%),
+        radial-gradient(ellipse 500px 260px at 80% 50%, rgba(37,99,235,0.22), transparent 60%),
+        linear-gradient(135deg, #0b1a2e 0%, #0f1f38 100%);
+    border-top: 1px solid #1e3a5f;
+    border-bottom: 1px solid #1e3a5f;
+    padding: 72px 24px;
+    text-align: center;
+}
+.cta-banner h2 { margin:0 0 14px 0; font-size: clamp(28px, 4vw, 40px); color:#f8fafc; }
+.cta-banner p { max-width: 760px; margin: 0 auto 28px; color:#94a3b8; font-size: 18px; }
+
+/* FOOTER */
+footer { 
+    background: #040810; 
+    padding: 56px 24px 36px; 
+    text-align: center; 
+    border-top: 1px solid #1e293b; 
+    color: #94a3b8;
+}
+.footer-brand { margin-bottom: 18px; }
+.footer-brand img { height: 38px; filter: brightness(1.1); }
+.footer-tag { font-size: 14px; color:#64748b; margin: 10px 0 0; }
+.footer-links { margin: 22px 0; display:flex; flex-wrap:wrap; justify-content:center; gap: 8px 6px; }
+footer a { margin: 0 10px; text-decoration: none; color: #7dd3fc; font-weight: 600; font-size: 14px; }
+footer a:hover { color: #5eead4; }
+.footer-copy { margin-top: 26px; font-size: 13px; color:#64748b; }
+
+/* MODAL */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.82); justify-content: center; align-items: center; z-index: 9999; }
+.modal-box { background: #0f172a; border: 1px solid #334155; color: #f8fafc; padding: 40px; border-radius: 16px; text-align: center; max-width: 440px; width: 90%; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
+.close { position: absolute; top: 10px; right: 20px; font-size: 30px; cursor: pointer; color: #94a3b8; line-height:1; }
+.close:hover { color:#f8fafc; }
+
+@media (max-width: 960px) {
+    .lease-showcase { grid-template-columns: 1fr; padding: 36px 24px; }
+    .lease-poster-wrap { order: -1; }
+}
+@media (max-width: 768px) {
+    .navbar { flex-direction: column; padding: 16px 18px; gap: 12px; }
+    .nav-links { justify-content: center; gap: 6px; }
+    .navbar a { margin-left: 10px; margin-right: 10px; }
+    .hero-buttons { flex-direction: column; width: 100%; max-width: 420px; }
+    .btn { width: 100%; text-align:center; }
+    .trust-bar { justify-content: center; padding-left:0; }
+    .section { padding: 64px 18px; }
+    .testimonial { padding: 32px 22px; }
+    .testimonial-quote { font-size: 17px; }
+}
+</style>
 </head>
 
 <body>
-
 <!-- Google Tag Manager (noscript) -->
 <noscript>
 <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KZLVGFML"
@@ -531,33 +561,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
 </noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<!-- NAVBAR (ALL TABS PRESERVED) -->
+<!-- ================= NAVBAR ================= -->
 <div class="navbar">
-    <img src="/assets/Harmony.png" alt="Harmony AI Logo">
+    <a href="/" aria-label="Harmony AI home"><img src="/assets/Harmony.png" alt="Harmony AI Logo"></a>
     <div class="nav-links">
         <a href="/">Home</a>
         <a href="/about">About</a>
-        <a href="/healwave">HealWave</a>
-        <a href="/try-live" style="color:#5eead4;font-weight:800;">Try Live Now</a>
         <a href="/blog/">Blog</a>
         <a href="/tools/">Free Tools</a>
         <a href="/support">Support</a>
         <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/refund">Refund</a>
-        <a class="cta" href="https://www.creem.io/payment/prod_85YAA2rTMIBJO0riSaTKQ" onclick="return gtag_report_conversion('https://www.creem.io/payment/prod_85YAA2rTMIBJO0riSaTKQ');">Lease Now</a>
+        <a href="/try-live" class="cta">Try Live Now</a>
     </div>
 </div>
 
-<!-- HERO SECTION -->
+<!-- ================= HERO ================= -->
 <div class="hero">
-    <div class="patent-pill">⚡ Patent Application Filed (India / Delhi) • Arjit’s Theory – The Art of Problem Solving™</div>
+    <div class="patent-pill">
+        <span aria-hidden="true">&#9670;</span> Patent-Pending Matrix IP Framework
+    </div>
     <h1>Harmony AI &mdash; Decision Intelligence for Modern Manufacturing and Business </h1>
     <p>Enterprise RAG-AI powered business intelligence, financial analysis, and industrial analytics and solutions for manufacturing and enterprises.</p>
-    <p>Designed under a world-first <strong>Multivariable Matrix Patent Framework</strong>, powered by Advanced-RAG and real-time operational data for quantified decision systems—available under <strong>Intellectual Property Leasing</strong>.</p>
+    <p>Designed under a world-first <strong>Multivariable Matrix Patent Framework</strong>, powered by Advanced-RAG and real-time operational data for quantified decision systems-available under <strong>Intellectual Property Leasing</strong>.</p>
     <div class="hero-buttons">
-        <a href="/blog/" class="btn">Explore Insights</a>
-        <a href="https://harmony-business-intelligence-basic.streamlit.app/" target="_blank" class="btn btn-teal">Try Live Now</a>
+        <a href="/blog/" class="btn btn-ghost">Explore Insights</a>
+        <a href="https://harmony-business-intelligence-basic.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-teal">Try Live Now</a>
         <a href="https://forms.gle/QD8pJLxskVw7Xcnz7"
            target="_blank"
            rel="noopener noreferrer"
@@ -568,15 +596,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
            });">
             Request Free Demo
         </a>
-        <a href="/support" class="btn" style="background: transparent; border: 1px solid #38bdf8; color: #38bdf8;">Contact</a>
+        <a href="/support" class="btn btn-outline">Contact</a>
     </div>
 
-    <div style="width: 100%; max-width: 1200px; display: flex; justify-content: flex-start; padding-left: 20px; margin-top: 45px;">
-        <div style="display: flex; align-items: center; background: rgba(15, 23, 42, 0.9); border: 1px solid #1e3a5f; padding: 12px 18px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
-            <img src="/assets/ads.jpg" alt="Verified Solution" style="height:35px; margin-right: 15px; object-fit: contain; border-radius: 4px;">
-            <div style="text-align: left;">
-                <div style="font-size: 11px; color: #5eead4; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; line-height: 1;">Verified Patent-Pending IP</div>
-                <div style="font-size: 15px; color: #f8fafc; font-weight: 700;">Optimized Matrix &amp; RAG Architecture</div>
+    <div class="trust-bar">
+        <div class="trust-badge">
+            <img src="/assets/ads.jpg" alt="Verified Solution">
+            <div>
+                <div class="trust-label">Verified Patent-Pending IP</div>
+                <div class="trust-value">Optimized Matrix &amp; RAG Architecture</div>
             </div>
         </div>
     </div>
@@ -584,216 +612,348 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe>
 
 <!-- ================= NEW SHARED ASSET 1: PATENTED TECHNOLOGY SHOWCASE MP4 ================= -->
 <div class="section" style="padding-bottom: 30px;">
-    <div style="text-align:center;">
-        <span class="lease-badge">Patented IP &amp; Adv-RAG Lifecycle</span>
-    </div>
-    <h2>Adv-RAG Lifecycle &amp; Theory of Matrix Solutions™</h2>
+    <div class="section-kicker"><span class="lease-badge">Patented IP &amp; Adv-RAG Lifecycle</span></div>
+    <h2>Adv-RAG Lifecycle &amp; Theory of Matrix SolutionsT</h2>
     <p class="section-subtitle">
-        Don’t just find the problem—understand the multivariable system creating it. Watch how our patent-filed architecture connects enterprise data capture, Adv-RAG enhancement, and matrix optimization into measurable outcomes.
+        Don't just find the problem-understand the multivariable system creating it. Watch how our patent-filed architecture connects enterprise data capture, Adv-RAG enhancement, and matrix optimization into measurable outcomes.
     </p>
 
     <div class="media-wrapper">
-        <video controls autoplay muted loop playsinline poster="/assets/Harmony Business Intelligence.png" style="width:100%; display:block; max-height:560px; object-fit:cover;">
+        <video controls autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1600&q=80&auto=format&fit=crop">
             <source src="/assets/Harmony Business Intelligence.mp4" type="video/mp4">
-            Your browser does not support the HTML5 video tag.
+            Your browser does not support the video tag.
         </video>
     </div>
+
+    <p style="text-align:center; margin-top: 22px; color: #94a3b8; font-size: 15px;">
+        <strong style="color:#5eead4;">THE PROCESS:</strong> Data Ingestion &rarr; Adv-RAG Knowledge Extraction &rarr; Multivariable Matrix Diagnosis &rarr; Quantified Strategic Action.
+    </p>
 </div>
 
-<!-- ================= PATENT-BASED SOLUTIONS SPOTLIGHT ================= -->
-<div class="section">
+<!-- ================= CORE PATENT PILLARS ================= -->
+<div class="section" style="padding-top: 50px;">
     <div class="patent-box">
-        <div style="text-align:center;">
-            <span class="patent-pill" style="margin-bottom:12px;">Core Intellectual Property • Inventor: Arjit Chand</span>
-            <h2 style="margin-top:0;">Arjit’s Theory – The Art of Problem Solving™</h2>
-            <p class="section-subtitle" style="margin-bottom: 20px;">
-                Unlike generic GPT systems that give linear, prompt-only guesses, Harmony investigates complex organizational challenges through a structured multivariable matrix—moving from reactive symptom-fixing to quantified problem eradication.
-            </p>
-        </div>
+        <h2 style="margin-bottom: 8px;">Arjit?s Theory ? The Art of Problem Solving?</h2>
+        <p style="text-align:center; color:#94a3b8; max-width: 900px; margin: 0 auto 35px; font-size: 17px; line-height:1.75;">
+            Manufacturing reality is rarely linear. Our patented framework captures non-linear, real-time enterprise intelligence and transforms it into prioritized, high-impact actions.
+        </p>
 
         <div class="pipeline-flow">
-            <span class="pipeline-step">1. Enterprise Data &amp; Signals</span>
-            <span class="pipeline-arrow">→</span>
-            <span class="pipeline-step">2. Variable Mapping</span>
-            <span class="pipeline-arrow">→</span>
-            <span class="pipeline-step">3. Matrix Relationship Analysis</span>
-            <span class="pipeline-arrow">→</span>
-            <span class="pipeline-step">4. Contribution &amp; Impact Quantification</span>
-            <span class="pipeline-arrow">→</span>
-            <span class="pipeline-step">5. Optimization &amp; Prevention</span>
+            <div class="pipeline-step">Non-Linear Multivariable Matrix</div>
+            <div class="pipeline-arrow">&rarr;</div>
+            <div class="pipeline-step">Real-Time Adv-RAG + IOT Data</div>
+            <div class="pipeline-arrow">&rarr;</div>
+            <div class="pipeline-step">Severity Quantification</div>
+            <div class="pipeline-arrow">&rarr;</div>
+            <div class="pipeline-step">Strategic 1-Click Roadmap</div>
         </div>
 
         <div class="grid">
-            <div class="card" style="background:#080e1a;">
+            <div class="card">
+                <img class="card-media" src="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=900&q=80&auto=format&fit=crop" alt="Abstract 3D mathematical network representing multivariable matrix">
                 <h3>Multivariable Matrix vs. Linear</h3>
-                <p>Analyzes simultaneous interactions across process, human, financial, supply-chain, and technical variables rather than assuming a single isolated root cause.</p>
+                <p>Legacy methods isolate variables. Our matrix evaluates real-world interdependencies to expose the true structure of a problem.</p>
             </div>
-            <div class="card" style="background:#080e1a;">
+            <div class="card">
+                <img class="card-media" src="https://images.unsplash.com/photo-1644088379091-d574269d422f?w=900&q=80&auto=format&fit=crop" alt="3D data analytics visualization showing quantified insights">
                 <h3>Quantified Recommendations</h3>
-                <p>Replaces vague advice with exact variable significance, contribution percentages, risk assessments, and measurable ROI intervention pathways.</p>
+                <p>Every recommendation is ranked by impact potential, confidence, and strategic urgency so teams can act on what matters first.</p>
             </div>
-            <div class="card" style="background:#080e1a;">
+            <div class="card">
+                <img class="card-media" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=80&auto=format&fit=crop" alt="Advanced manufacturing line with industrial automation">
                 <h3>Beyond Six Sigma, TOC &amp; FMEA</h3>
-                <p>Acts as a unified diagnostic intelligence layer upstream of optimization—combining Lean/Six Sigma rigor with Advanced-RAG over Excel, logs, and ERP records.</p>
+                <p>We complement proven methods by adding a real-time AI diagnostic layer that continuously senses shifting bottlenecks and risks.</p>
             </div>
-            <div class="card" style="background:#080e1a;">
+            <div class="card">
+                <img class="card-media" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80&auto=format&fit=crop" alt="Futuristic circuit board representing AI optimization loop">
                 <h3>Problem Eradication Loop</h3>
-                <p>Extends root cause analysis into corrective validation and continuous prevention so recurring operational bottlenecks are permanently eliminated.</p>
+                <p>A continuous Adv-RAG diagnostic cycle that drives precise, lasting interventions instead of recurring symptom-level firefighting.</p>
             </div>
         </div>
     </div>
 </div>
 
-<!-- ================= PRODUCT DEMO YOUTUBE VIDEO (PRESERVED) ================= -->
-<div class="section" style="padding-top: 20px;">
+<!-- ================= YOUTUBE WALKTHROUGH (PRESERVED) ================= -->
+<div class="section">
     <h2>Watch Harmony Business AI in Action</h2>
-    <p class="section-subtitle">
-        Discover how Harmony Business AI analyzes complex manufacturing, business, and operational challenges using our patented Regenerative AI framework to generate first-time-in-the-world Contribution analysis, Impact assessment, Variable significance, and Decision-focused recommendations.
-    </p>
-
+    <p class="section-subtitle">See how Harmony turns operational complexity into clear, quantified business decisions.</p>
     <div class="video-container">
         <iframe
-            src="https://www.youtube.com/embed/fsBZMrDHD6s?rel=0"
-            title="Harmony Business AI Product Demonstration"
+            src="https://www.youtube.com/embed/DMq8WLA2aA4?rel=0&modestbranding=1"
+            title="Harmony Business AI walkthrough"
             frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen>
         </iframe>
     </div>
-
-    <div style="text-align:center;margin-top:25px;">
-        <a href="https://youtu.be/fsBZMrDHD6s"
-           target="_blank"
-           class="btn">
-            ▶ Watch on YouTube
-        </a>
-    </div>
 </div>
 
-<!-- ================= CATCHY MID/BELOW IP LEASING SECTION + NEW SHARED IMAGE ================= -->
+<!-- ================= NEW SHARED ASSET 2: CATCHY IP LEASING / MATRIX POSTER ================= -->
 <div class="section">
     <div class="lease-showcase">
-        <div>
-            <span class="lease-badge">Enterprise IP &amp; Technology Licensing</span>
-            <h2 style="text-align:left; margin: 0 0 16px 0; font-size: 34px; line-height: 1.2;">
-                Lease the Patented Matrix Intelligence Technology Today
-            </h2>
-            <p style="color:#cbd5e1; font-size: 16px;">
-                Deploy our patent-pending multivariable problem-solving architecture directly inside your enterprise workflows, manufacturing plants, or analytics stack under flexible Intellectual Property Leasing.
+        <div class="lease-content">
+            <span class="lease-badge">For Enterprises, Consultants &amp; AI Integrators</span>
+            <h2 style="text-align:left; margin: 6px 0 18px; font-size: clamp(28px, 4vw, 38px);">Lease the Patented Matrix Intelligence Technology Today</h2>
+            <p style="font-size: 17px; color: #cbd5e1; margin-bottom: 8px; line-height:1.75;">
+                Stop selling static reports. Start delivering <strong style="color:#ffffff;">quantified, real-time solutions.</strong> Integrate Harmony's Matrix Framework directly into your consulting stack or enterprise workflows.
             </p>
+
             <ul class="lease-features">
-                <li><span>✦</span> <div><strong>Impact Assessment:</strong> Pinpoint exact operational and financial downstream effects before deploying capital.</div></li>
-                <li><span>✦</span> <div><strong>Quantified Measurements:</strong> Measure variable contribution and improvement potential with mathematical clarity.</div></li>
-                <li><span>✦</span> <div><strong>Discussion-Based Variable Inputs:</strong> Interactive executive parameter tuning across live operational constraints.</div></li>
-                <li><span>✦</span> <div><strong>Matrix Solutions:</strong> Cross-functional root cause intelligence spanning Finance, Supply Chain, and Manufacturing.</div></li>
+                <li><span style="color:#5eead4; font-weight:800;">&#10003;</span> <div><strong>Real-Time Root Cause:</strong> Move beyond surface symptoms to see the exact variables driving your losses.</div></li>
+                <li><span style="color:#5eead4; font-weight:800;">&#10003;</span> <div><strong>Quantified Roadmaps:</strong> Give clients 1-click action plans scored by ROI and feasibility.</div></li>
+                <li><span style="color:#5eead4; font-weight:800;">&#10003;</span> <div><strong>Enterprise-Ready IP:</strong> A patent-filed, defensible analytical engine available for strategic leasing.</div></li>
             </ul>
-            <div style="display:flex; flex-wrap:wrap; gap:14px;">
-                <a class="btn btn-teal" href="https://www.creem.io/payment/prod_85YAA2rTMIBJO0riSaTKQ" onclick="return gtag_report_conversion('https://www.creem.io/payment/prod_85YAA2rTMIBJO0riSaTKQ');">
-                    Lease the Technology Now
+
+            <div style="display:flex; gap:15px; flex-wrap:wrap;">
+                <a href="mailto:info@harmony-business-ai.xyz?subject=Inquiry%20Regarding%20Matrix%20IP%20Leasing"
+                   class="btn btn-teal"
+                   onclick="return gtag_report_conversion('mailto:info@harmony-business-ai.xyz?subject=Inquiry%20Regarding%20Matrix%20IP%20Leasing');">
+                    Inquire About IP Leasing
                 </a>
-                <a class="btn" style="background:#1e293b; border:1px solid #334155;" href="https://forms.gle/QD8pJLxskVw7Xcnz7" target="_blank" rel="noopener noreferrer">
-                    Schedule IP Briefing
-                </a>
+                <a href="/support" class="btn btn-outline">Talk to an Expert</a>
             </div>
         </div>
 
         <div class="lease-poster-wrap">
-            <a href="https://www.creem.io/payment/prod_85YAA2rTMIBJO0riSaTKQ" onclick="return gtag_report_conversion('https://www.creem.io/payment/prod_85YAA2rTMIBJO0riSaTKQ');">
-                <img src="/assets/Harmony Business Intelligence.png" alt="Lease the Technology - Harmony Business Intelligence Matrix Solutions">
-            </a>
+            <img src="/assets/Harmony Business Intelligence.png" alt="Harmony Matrix Analysis Poster - From diagnosis to quantified solutions">
+            <p class="lease-caption">The Harmony Matrix: From Diagnosis to Quantified Solutions.</p>
         </div>
     </div>
 </div>
 
-<!-- ================= BUSINESS SOLUTIONS (PRESERVED) ================= -->
+<!-- ================= BUSINESS SOLUTIONS (PRESERVED + 3D VISUALS) ================= -->
 <div class="section">
     <h2>Business Solutions</h2>
+    <p class="section-subtitle">Purpose-built intelligence for finance, markets, operations, and executive decision-making.</p>
     <div class="grid">
-        <div class="card"><img src="/assets/finance.png" alt="Financial Intelligence"><h3>Financial Intelligence</h3><p>Enterprise forecasting and profitability analysis systems.</p></div>
-        <div class="card"><img src="/assets/Market.png" alt="Market Intelligence"><h3>Market Intelligence</h3><p>Competitor mapping and growth opportunity identification.</p></div>
-        <div class="card"><img src="/assets/rag.png" alt="Industrial Transformation"><h3>Industrial Transformation</h3><p>Manufacturing analytics and patented root cause intelligence.</p></div>
-        <div class="card"><img src="/assets/Front page Solution app.jpg" alt="Decision Intelligence"><h3>Decision Intelligence</h3><p>Executive dashboards for AI-led strategic planning.</p></div>
+        <div class="card">
+            <img class="card-media" src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=900&q=80&auto=format&fit=crop" alt="3D financial analytics visualization">
+            <h3>Financial Intelligence</h3>
+            <p>Enterprise forecasting and profitability analysis systems.</p>
+        </div>
+        <div class="card">
+            <img class="card-media" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&q=80&auto=format&fit=crop" alt="Market intelligence trading and growth charts">
+            <h3>Market Intelligence</h3>
+            <p>Competitor mapping and growth opportunity identification.</p>
+        </div>
+        <div class="card">
+            <img class="card-media" src="https://images.unsplash.com/photo-1717386255773-a456c611dc4e?w=900&q=80&auto=format&fit=crop" alt="Robotic manufacturing automation in smart factory">
+            <h3>Industrial Transformation</h3>
+            <p>Manufacturing analytics and patented root cause intelligence.</p>
+        </div>
+        <div class="card">
+            <img class="card-media" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&q=80&auto=format&fit=crop" alt="Executive decision intelligence cyber-technology visual">
+            <h3>Decision Intelligence</h3>
+            <p>Executive dashboards for AI-led strategic planning.</p>
+        </div>
     </div>
 </div>
 
 <!-- ================= REGENERATIVE AI ARCHITECTURE (PRESERVED) ================= -->
-<div class="section" style="background: #0b1324; border: 1px solid #1e293b; border-radius: 24px;">
-    <h2>Regenerative AI Architecture</h2>
-    <div class="grid">
-        <div class="card"><h3>AI Engine</h3><p>Self-improving enterprise core designed for complex industrial data.</p></div>
-        <div class="card"><h3>Patented RC™</h3><p>Advanced Root Cause Intelligence identifying systemic inefficiencies and quantified solutions first in the world.</p></div>
-        <div class="card"><h3>Industrial AI Layer</h3><p>Scenario simulation for manufacturing and product optimization.</p></div>
-        <div class="card"><h3>Enterprise Market Intel</h3><p>Demand forecasting and competitor landscape mapping.</p></div>
+<div class="section" style="padding-top: 20px;">
+    <div class="feature-band">
+        <div class="section" style="padding: 60px 10px 10px; max-width: 1200px;">
+            <h2>Regenerative AI Architecture</h2>
+            <p class="section-subtitle">A self-improving enterprise core that connects data, diagnosis, and action in one continuous loop.</p>
+            <div class="grid">
+                <div class="card icon-card">
+                    <div class="icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/><circle cx="12" cy="12" r="4"/></svg>
+                    </div>
+                    <h3>AI Engine</h3>
+                    <p>Self-improving enterprise core designed for complex industrial data.</p>
+                </div>
+                <div class="card icon-card">
+                    <div class="icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+                    </div>
+                    <h3>Patented RCT</h3>
+                    <p>Advanced Root Cause Intelligence identifying systemic inefficiencies and quantified solutions first in the world.</p>
+                </div>
+                <div class="card icon-card">
+                    <div class="icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+                    </div>
+                    <h3>Industrial AI Layer</h3>
+                    <p>Scenario simulation for manufacturing and product optimization.</p>
+                </div>
+                <div class="card icon-card">
+                    <div class="icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                    </div>
+                    <h3>Enterprise Market Intel</h3>
+                    <p>Demand forecasting and competitor landscape mapping.</p>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
 <!-- ================= HARMONY AI INSIGHTS / BLOG (PRESERVED) ================= -->
 <div class="section">
     <h2>Harmony AI Insights</h2>
+    <p class="section-subtitle">Practical perspectives on AI, manufacturing performance, and enterprise decision intelligence.</p>
     <div class="grid">
-        <div class="card blog-card"><img src="/assets/harmony15.png" alt="What is Business AI"><a href="/blog/what-is-business-ai-2026">What is Business AI</a></div>
-        <div class="card blog-card"><img src="/assets/office.png" alt="Industrial AI Solutions"><a href="/blog/ai-solutions-manufacturing">Industrial AI Solutions</a></div>
-        <div class="card blog-card"><img src="/assets/rag.png" alt="AI vs Traditional BI"><a href="/blog/ai-vs-traditional-bi">AI vs Traditional BI</a></div>
-        <div class="card blog-card"><img src="/assets/Market.png" alt="Market & Financial Analysis"><a href="/blog/ai-business-analysis-platform-india">Market &amp; Financial Analysis</a></div>
-        <div class="card blog-card"><img src="/assets/finance.png" alt="AI Demand Forecasting"><a href="/blog/ai-demand-forecasting-supply-chain">AI Demand Forecasting</a></div>
-        <div class="card blog-card"><img src="/assets/Harmony.png" alt="Best BI Platforms in India"><a href="/blog/best-bi-platforms-india">Best BI Platforms in India</a></div>
+        <div class="card blog-card">
+            <img class="card-media" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=80&auto=format&fit=crop" alt="AI neural network visualization">
+            <a href="/blog/what-is-business-ai-2026">What is Business AI</a>
+            <span class="read-more">Read insight &rarr;</span>
+        </div>
+        <div class="card blog-card">
+            <img class="card-media" src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?w=900&q=80&auto=format&fit=crop" alt="Industrial manufacturing automation">
+            <a href="/blog/ai-solutions-manufacturing">Industrial AI Solutions</a>
+            <span class="read-more">Read insight &rarr;</span>
+        </div>
+        <div class="card blog-card">
+            <img class="card-media" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80&auto=format&fit=crop" alt="Business intelligence analytics dashboard">
+            <a href="/blog/ai-vs-traditional-bi">AI vs Traditional BI</a>
+            <span class="read-more">Read insight &rarr;</span>
+        </div>
+        <div class="card blog-card">
+            <img class="card-media" src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=900&q=80&auto=format&fit=crop" alt="Market and financial data analysis charts">
+            <a href="/blog/ai-business-analysis-platform-india">Market &amp; Financial Analysis</a>
+            <span class="read-more">Read insight &rarr;</span>
+        </div>
+        <div class="card blog-card">
+            <img class="card-media" src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=900&q=80&auto=format&fit=crop" alt="Supply chain and logistics forecasting">
+            <a href="/blog/ai-demand-forecasting-supply-chain">AI Demand Forecasting</a>
+            <span class="read-more">Read insight &rarr;</span>
+        </div>
+        <div class="card blog-card">
+            <img class="card-media" src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=900&q=80&auto=format&fit=crop" alt="Modern business intelligence platform workspace">
+            <a href="/blog/best-bi-platforms-india">Best BI Platforms in India</a>
+            <span class="read-more">Read insight &rarr;</span>
+        </div>
     </div>
 </div>
 
 <!-- ================= TESTIMONIAL (PRESERVED) ================= -->
-<div class="section">
-    <div class="card" style="max-width: 800px; margin: auto; padding: 40px;">
-        <img src="/assets/Munjal.jpeg" alt="Senior Leadership, Hero Group" style="height:180px; width: auto; margin-bottom: 25px; border-radius: 8px;">
-        <p style="font-size: 18px; line-height: 1.6; color: #e2e8f0;">★★★★★ Harmony AI delivered exceptional depth of analysis and professional execution. The structural insights provided a new dimension to our decision-making process.</p>
-        <p style="color: #5eead4;"><strong>— Senior Leadership, Hero Group</strong></p>
+<div class="section" style="padding-top: 30px;">
+    <div class="testimonial">
+        <img src="/assets/Munjal.jpeg" alt="Senior Leadership, Hero Group">
+        <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-quote">"Harmony AI delivered exceptional depth of analysis and professional execution. The structural insights provided a new dimension to our decision-making process."</p>
+        <p class="testimonial-author">- Senior Leadership, Hero Group</p>
     </div>
 </div>
-
 
 <!-- ================= FAQ ================= -->
 <div class="section" id="faq">
     <h2>Frequently Asked Questions</h2>
     <p class="section-subtitle">Manufacturing business AI, the live demo, and how to start.</p>
     <div class="grid">
-    <div class="card" style="text-align:left;padding:24px;"><h3 style="margin-top:0;color:#f1f5f9;">What is Harmony Business AI?</h3><p style="color:#94a3b8;">Harmony Business Intelligence is an AI-native platform that connects machine, quality, ERP and market data to diagnose manufacturing and business problems with a multivariable matrix framework, then ranks the causes by contribution to profit.</p></div>
-    <div class="card" style="text-align:left;padding:24px;"><h3 style="margin-top:0;color:#f1f5f9;">How do I try Harmony AI live?</h3><p style="color:#94a3b8;">Open the Try Live Now page and launch the hosted demo. It runs in your browser with no install, so you can run a manufacturing cost, predictive maintenance or market analysis immediately.</p></div>
-    <div class="card" style="text-align:left;padding:24px;"><h3 style="margin-top:0;color:#f1f5f9;">Does Harmony AI work for manufacturing businesses?</h3><p style="color:#94a3b8;">Yes. It is built for manufacturing and industrial enterprises, covering OEE, unplanned downtime, first-pass yield, energy, supply chain and product margin.</p></div>
-    <div class="card" style="text-align:left;padding:24px;"><h3 style="margin-top:0;color:#f1f5f9;">What problems does Harmony AI solve?</h3><p style="color:#94a3b8;">It finds which combination of operating variables drives losses in cost, quality, throughput and delivery, and quantifies the improvement so it can be proven against a baseline.</p></div>
-    <div class="card" style="text-align:left;padding:24px;"><h3 style="margin-top:0;color:#f1f5f9;">Is there a free demo?</h3><p style="color:#94a3b8;">Yes. The live system and the free calculators on the Tools page can be used without payment. Enterprise analyses and IP leasing are available from the Support page.</p></div>
-    </div>
-</div>
-
-<!-- ================= FOOTER (PRESERVED) ================= -->
-<footer>
-    <img src="/assets/Harmony.png" height="40" alt="Harmony AI Logo">
-    <p>© 2026 Harmony Systems Worldwide, Inc. | Patent based IP Framework: Arjit’s Theory – The Art of Problem Solving™</p>
-    <p>contact@harmony-business-ai.xyz | +91-9560300666</p>
-    <div style="margin-top: 20px;">
-        <a href="/">Home</a> | <a href="/about">About</a> | <a href="/blog/">Blog</a> | <a href="/privacy">Privacy</a> | <a href="/terms">Terms</a> | <a href="/refund">Refund</a>
-    </div>
-</footer>
-
-<!-- ================= DEMO MODAL (PRESERVED) ================= -->
-<div id="demoModal" class="modal">
-    <div class="modal-box">
-        <span class="close" onclick="closeModal()">×</span>
-        <h2>Harmony AI Demo</h2>
-        <p style="color:#94a3b8;">Try our demo application or the live system.</p>
-        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
-            <a href="https://wa.link/hetal3" target="_blank" class="btn">WhatsApp Demo Request</a>
-            <a href="https://harmony-business-intelligence-basic.streamlit.app/" target="_blank" class="btn btn-teal">Try Live System</a>
+        <div class="card faq-card">
+            <h3>What is Harmony Business AI?</h3>
+            <p>Harmony Business Intelligence is an AI-native platform that gives manufacturing and business teams live analysis of costs, margins, downtime and growth opportunities.</p>
+        </div>
+        <div class="card faq-card">
+            <h3>How do I try Harmony AI live?</h3>
+            <p>Click <a href="https://harmony-business-intelligence-basic.streamlit.app/" target="_blank" rel="noopener" style="color:#5eead4;">Try Live Now</a> on this page. The hosted demo opens in a new tab with no install.</p>
+        </div>
+        <div class="card faq-card">
+            <h3>Does Harmony AI work for manufacturing businesses?</h3>
+            <p>Yes. It is built for manufacturing: plant cost analysis, predictive maintenance, OEE improvement and supply-chain forecasting.</p>
+        </div>
+        <div class="card faq-card">
+            <h3>What problems does Harmony AI solve?</h3>
+            <p>It finds which variable is driving a cost, margin or downtime problem and quantifies the fix, so teams act on the real cause instead of symptoms.</p>
         </div>
     </div>
 </div>
 
-<script>
-    function openModal(){ document.getElementById("demoModal").style.display="flex"; }
-    function closeModal(){ document.getElementById("demoModal").style.display="none"; }
-    window.onclick=function(e){ if(e.target==document.getElementById("demoModal")) closeModal(); }
+<!-- ================= CTA BANNER ================= -->
+<div class="cta-banner">
+    <h2>Ready to see your real root cause?</h2>
+    <p>Move from static reporting to quantified, multivariable decisions. Explore the live system or talk to us about enterprise IP leasing.</p>
+    <div class="hero-buttons" style="margin-top:0;">
+        <a href="https://harmony-business-intelligence-basic.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-teal">Try Live Now</a>
+        <a href="mailto:info@harmony-business-ai.xyz?subject=Inquiry%20Regarding%20Harmony%20AI" class="btn btn-outline" onclick="return gtag_report_conversion('mailto:info@harmony-business-ai.xyz?subject=Inquiry%20Regarding%20Harmony%20AI');">Contact Harmony AI</a>
+    </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <div class="footer-brand">
+        <img src="/assets/Harmony.png" alt="Harmony AI Logo">
+        <p class="footer-tag">Decision Intelligence for Modern Manufacturing and Business</p>
+    </div>
+    <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="/tools/">Free Tools</a>
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/refund">Refund</a>
+    </div>
+    <div class="footer-copy">? 2026 Harmony AI. All rights reserved.</div>
+</footer>
+
+<div class="modal" id="infoModal">
+    <div class="modal-box">
+        <span class="close" id="modalCloseBtn" aria-label="Close">&times;</span>
+        <h2>Get in Touch</h2>
+        <p style="color: #94a3b8; margin-bottom: 5px;">Enterprise Solutions &amp; Support</p>
+        <p style="font-size: 18px; margin-top: 15px;"><strong style="color:#f8fafc;">?? +91-9818368339</strong></p>
+        <p style="font-size: 16px;"><strong style="color:#f8fafc;">?? info@harmony-business-ai.xyz</strong></p>
+    </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function openModal() { document.getElementById('infoModal').style.display = 'flex'; }
+function closeModal() { document.getElementById('infoModal').style.display = 'none'; }
+
+document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+document.getElementById('infoModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+});
 </script>
 
 <!-- Harmony Chatbot -->
 <script src="/assets/harmony-chatbot.js" defer></script>
+
+<!-- Cookie Consent + Consent Mode v2 (gated GA/Ads) -->
+<div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#0f172a;border-top:1px solid #1e3a5f;padding:16px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:Inter,Arial,sans-serif;font-size:14px;color:#cbd5e1;">
+  <span>We use cookies for analytics and to improve Harmony AI. See our <a href="/privacy" style="color:#5eead4;">Privacy Policy</a>.</span>
+  <span style="display:flex;gap:8px;flex-shrink:0;">
+    <button onclick="harmonyCookieDecline()" style="padding:8px 18px;background:transparent;color:#94a3b8;border:1px solid #334155;border-radius:6px;cursor:pointer;font-size:13px;">Decline</button>
+    <button onclick="harmonyCookieAccept()" style="padding:8px 18px;background:#0d9488;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;">Accept</button>
+  </span>
+</div>
+<script>
+(function(){
+  var GTM_ID = 'GTM-KZLVGFML';
+  function loadGTM(){
+    if(window.__harmonyGtmLoaded) return;
+    window.__harmonyGtmLoaded = true;
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+    var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+    j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer',GTM_ID);
+  }
+  window.harmonyCookieAccept = function(){
+    localStorage.setItem('harmony_cookie_consent','accepted');
+    document.getElementById('cookie-banner').style.display='none';
+    gtag('consent','update',{'analytics_storage':'granted','ad_storage':'granted','ad_user_data':'granted','ad_personalization':'granted'});
+    loadGTM();
+  };
+  window.harmonyCookieDecline = function(){
+    localStorage.setItem('harmony_cookie_consent','declined');
+    document.getElementById('cookie-banner').style.display='none';
+    gtag('consent','update',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});
+  };
+  var consent = localStorage.getItem('harmony_cookie_consent');
+  if(consent === 'accepted'){ loadGTM(); }
+  else if(consent !== 'declined'){
+    gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied'});
+    var b=document.getElementById('cookie-banner'); if(b) b.style.display='flex';
+  }
+})();
+</script>
 </body>
 </html>
