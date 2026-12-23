@@ -26,7 +26,7 @@
   "@type": "WebPage",
   "name": "HealWave — Environmental Engagement | Harmony AI",
   "url": "https://harmony-business-ai.xyz/healwave",
-  "description": "HealWave is Harmony AI's environmental engagement initiative: practical programmes that help manufacturers cut waste, energy use and emissions.",
+  "description": "HealWave environmental engagement framework featuring a 2024–2026 global natural hazard monitor by country and city.",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Harmony AI",
@@ -267,18 +267,6 @@ ul { margin-top: 10px; }
   font-size: 0.85rem;
   box-shadow: 0 4px 0 #d7effc, 0 8px 14px rgba(14, 116, 144, 0.12);
 }
-.backlinks-bar {
-  margin-top: 26px;
-  padding: 18px;
-  background: #ffffff;
-  border: 1px solid #bae6fd;
-  border-radius: 12px;
-  box-shadow: 0 8px 18px rgba(14, 116, 144, 0.08);
-}
-.backlinks-bar h3 { margin: 0 0 10px; color: #0c4a6e; font-size: 1rem; }
-.backlinks-bar .links { display: flex; flex-wrap: wrap; gap: 10px 16px; }
-.backlinks-bar .links a { color: #0369a1; font-weight: 600; text-decoration: none; }
-.backlinks-bar .links a:hover { text-decoration: underline; }
 @media (max-width: 600px) {
   .alive-orb.orb1 { width: 70px; height: 70px; }
   .alive-orb.orb2 { width: 50px; height: 50px; }
@@ -289,7 +277,7 @@ ul { margin-top: 10px; }
   .container { padding: 24px; }
 }
 
-/* === Added: Global 3D globe monitor (no existing lines changed) === */
+/* === Added: Global environmental event monitor === */
 .globe-monitor {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
@@ -346,6 +334,7 @@ ul { margin-top: 10px; }
 .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .legend-dot.severe { background: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.15); }
 .legend-dot.moderate { background: #f59e0b; box-shadow: 0 0 0 4px rgba(245,158,11,0.15); margin-left: 8px; }
+.legend-dot.advisory { background: #38bdf8; box-shadow: 0 0 0 4px rgba(56,189,248,0.15); margin-left: 8px; }
 .details-head h3 { margin: 0; color: #0c4a6e; font-size: 1.05rem; }
 .details-sub { margin: 4px 0 0; color: #475569; font-size: 0.9rem; }
 .event-card { margin-top: 12px; padding: 14px; background: #ffffff; border: 1px solid #bae6fd; border-radius: 12px; box-shadow: 0 6px 14px rgba(14,116,144,0.08); min-height: 150px; }
@@ -458,63 +447,53 @@ Within the broader context of climate investments, this represents a focused and
 
 
 
-<div class="visual-3d-section" aria-label="Global environmental monitor">
-  <h2>Live Global Environmental Monitor</h2>
-  <p>Monitor notable natural calamities and climate-stress events across countries and cities (2024–2026). Rotate the globe, scroll to explore, and select a location for verified event context.</p>
+<div class="visual-3d-section" aria-label="Global environmental event monitor">
+  <h2>Global Environmental Event Monitor</h2>
+  <p>Review documented natural hazard and climate-stress events by country and city across 2024–2026. Rotate the globe, scroll to adjust scale, and select a location to inspect event details and severity.</p>
 
   <div class="globe-monitor">
     <div class="globe-panel">
       <div class="globe-toolbar">
         <div class="year-filters" aria-label="Filter by year">
-          <button class="year-btn active" data-year="all" type="button">2024–2026</button>
+          <button class="year-btn active" data-year="all" type="button">All Years</button>
           <button class="year-btn" data-year="2024" type="button">2024</button>
           <button class="year-btn" data-year="2025" type="button">2025</button>
           <button class="year-btn" data-year="2026" type="button">2026</button>
         </div>
-        <div class="globe-hint">Drag to rotate • Scroll to zoom</div>
+        <div class="globe-hint">Drag to rotate · Scroll to zoom</div>
       </div>
-      <div id="globe3d" class="globe-canvas" role="img" aria-label="Interactive 3D globe showing natural calamity locations"></div>
+      <div id="globe3d" class="globe-canvas" role="img" aria-label="Interactive 3D globe showing recorded natural hazard locations"></div>
       <div class="globe-legend">
-        <span class="legend-dot severe"></span><span>Severe/High impact</span>
-        <span class="legend-dot moderate"></span><span>Moderate/ongoing</span>
+        <span class="legend-dot severe"></span><span>Severe impact</span>
+        <span class="legend-dot moderate"></span><span>High impact</span>
+        <span class="legend-dot advisory"></span><span>Moderate / Advisory</span>
       </div>
     </div>
 
     <div class="globe-details">
       <div class="details-head">
-        <h3>Location Details</h3>
-        <p class="details-sub">Selected event snapshot (2024–2026)</p>
+        <h3>Event Brief</h3>
+        <p class="details-sub">Selected location · 2024–2026</p>
       </div>
       <div id="eventDetails" class="event-card">
-        <div class="event-meta"><span class="pill">2024</span><span class="pill muted">Global</span></div>
-        <h4 id="eventTitle">Select a country/city on the globe</h4>
-        <p id="eventType" class="event-type">Natural calamity / climate-stress event</p>
-        <p id="eventImpact" class="event-impact">Use the globe or the list below to view recent event context and resilience focus areas.</p>
+        <div class="event-meta"><span class="pill">2024–2026</span><span class="pill muted">Event index</span></div>
+        <h4 id="eventTitle">Select a location</h4>
+        <p id="eventType" class="event-type">Hazard classification</p>
+        <p id="eventImpact" class="event-impact">Select a marker on the globe or an entry in the event index to review reported impact and severity.</p>
         <p id="eventDate" class="event-date"></p>
       </div>
 
       <div class="details-head list-head">
-        <h3>Recent Events (2024–2026)</h3>
-        <p class="details-sub">Scrollable, clickable locations</p>
+        <h3>Event Index</h3>
+        <p class="details-sub">Scrollable · filter by year above</p>
       </div>
-      <div id="eventList" class="event-list" aria-label="Scrollable list of recent natural calamities"></div>
+      <div id="eventList" class="event-list" aria-label="Scrollable index of recorded natural hazard events"></div>
     </div>
   </div>
 
-  <p class="data-note">Event snapshots are curated for situational awareness and preparedness planning. For operational decisions, verify with official local authorities and meteorological/geological agencies.</p>
+  <p class="data-note">Event summaries are compiled from publicly reported occurrences for situational awareness and resilience planning. This view is not a real-time feed; for operational decisions, consult official meteorological, geological, and civil-protection authorities.</p>
 </div>
 
-<div class="backlinks-bar" aria-label="Related resources">
-  <h3>Related Resources</h3>
-  <div class="links">
-    <a href="https://www.harmony-business-ai.xyz/">Home</a>
-    <a href="https://www.harmony-business-ai.xyz/about">About</a>
-    <a href="https://www.harmony-business-ai.xyz/try-live">Live Platform</a>
-    <a href="https://www.harmony-business-ai.xyz/blog/">Insights</a>
-    <a href="https://www.harmony-business-ai.xyz/tools/">Tools</a>
-    <a href="https://www.harmony-business-ai.xyz/support">Contact</a>
-    <a href="https://www.harmony-business-ai.xyz/privacy">Privacy Policy</a>
-  </div>
 </div>
 
 <div class="contact">
@@ -539,7 +518,7 @@ Within the broader context of climate investments, this represents a focused and
 <!-- Globe monitor data + renderer -->
 <script>
 (function () {
-  var events = [{"year": 2024, "country": "Spain", "city": "Valencia", "type": "DANA Flash Floods", "lat": 39.47, "lon": -0.38, "impact": "Record rainfall triggered urban flooding, infrastructure damage, and large-scale emergency response.", "date": "Oct 2024", "severity": "High"}, {"year": 2024, "country": "India", "city": "Wayanad", "type": "Extreme-Rainfall Landslides", "lat": 11.61, "lon": 76.08, "impact": "Slope failures following intense monsoon rainfall caused widespread loss and displacement.", "date": "Jul 2024", "severity": "High"}, {"year": 2024, "country": "Brazil", "city": "Porto Alegre", "type": "Severe River Flooding", "lat": -30.03, "lon": -51.23, "impact": "Prolonged flooding disrupted communities, transport corridors, and public services.", "date": "May 2024", "severity": "High"}, {"year": 2024, "country": "Vietnam", "city": "Hanoi", "type": "Typhoon Yagi Impacts", "lat": 21.03, "lon": 105.85, "impact": "Destructive winds and flooding affected northern provinces and urban infrastructure.", "date": "Sep 2024", "severity": "High"}, {"year": 2025, "country": "United States", "city": "Los Angeles", "type": "Southern California Wildfires", "lat": 34.05, "lon": -118.24, "impact": "Wind-driven fires destroyed thousands of structures and forced mass evacuations.", "date": "Jan 2025", "severity": "High"}, {"year": 2025, "country": "Myanmar", "city": "Mandalay", "type": "M7.7 Earthquake", "lat": 21.96, "lon": 96.09, "impact": "Major seismic event across Mandalay, Sagaing and Naypyitaw causing extensive structural damage.", "date": "Mar 2025", "severity": "Severe"}, {"year": 2025, "country": "United States", "city": "Kerrville, Texas", "type": "Central Texas Flash Floods", "lat": 30.05, "lon": -99.14, "impact": "Rapid river rises caused deadly flash flooding and extensive rescue operations.", "date": "Jul 2025", "severity": "High"}, {"year": 2025, "country": "Pakistan", "city": "Lahore", "type": "Punjab Monsoon Floods", "lat": 31.55, "lon": 74.35, "impact": "Record monsoon rainfall flooded urban and agricultural areas across Punjab province.", "date": "Aug 2025", "severity": "High"}, {"year": 2026, "country": "Nepal", "city": "Rasuwagadhi", "type": "Glacial-Collapse Flash Floods", "lat": 28.27, "lon": 85.38, "impact": "Transboundary flood along the Nepal–Tibet border caused severe loss of life and settlement damage.", "date": "Aug 2026", "severity": "Severe"}, {"year": 2026, "country": "Türkiye", "city": "Istanbul", "type": "Urban Flash Floods", "lat": 41.01, "lon": 28.98, "impact": "The city's heaviest rainfall in over 80 years flooded districts and prompted widespread damage reports.", "date": "Oct 2026", "severity": "High"}, {"year": 2026, "country": "India", "city": "Kakinada", "type": "Cyclonic Storm Murasu", "lat": 16.94, "lon": 82.25, "impact": "Bay of Bengal cyclonic storm prompted coastal evacuations and heavy rain along Andhra Pradesh.", "date": "Nov 2026", "severity": "High"}, {"year": 2026, "country": "Romania", "city": "Bucharest", "type": "Summer Heatwave", "lat": 44.43, "lon": 26.1, "impact": "Extreme temperatures across Eastern Europe raised urban health, energy and water-system stress.", "date": "Jun–Aug 2026", "severity": "High"}];
+  var events = [{"year": 2024, "country": "Spain", "city": "Valencia", "type": "DANA Flash Floods", "lat": 39.47, "lon": -0.38, "impact": "Exceptional rainfall produced widespread urban flooding, infrastructure damage, and coordinated emergency response.", "date": "Oct 2024", "severity": "High"}, {"year": 2024, "country": "India", "city": "Wayanad", "type": "Extreme-Rainfall Landslides", "lat": 11.61, "lon": 76.08, "impact": "Intense monsoon rainfall triggered slope failures, resulting in significant loss and population displacement.", "date": "Jul 2024", "severity": "High"}, {"year": 2024, "country": "Brazil", "city": "Porto Alegre", "type": "Severe River Flooding", "lat": -30.03, "lon": -51.23, "impact": "Sustained river flooding disrupted residential areas, transport corridors, and essential public services.", "date": "May 2024", "severity": "High"}, {"year": 2024, "country": "Vietnam", "city": "Hanoi", "type": "Typhoon Yagi Impacts", "lat": 21.03, "lon": 105.85, "impact": "Severe winds and associated flooding affected northern provinces and urban infrastructure.", "date": "Sep 2024", "severity": "High"}, {"year": 2025, "country": "United States", "city": "Los Angeles", "type": "Southern California Wildfires", "lat": 34.05, "lon": -118.24, "impact": "Wind-driven wildfires destroyed thousands of structures and necessitated large-scale evacuations.", "date": "Jan 2025", "severity": "High"}, {"year": 2025, "country": "Myanmar", "city": "Mandalay", "type": "M7.7 Earthquake", "lat": 21.96, "lon": 96.09, "impact": "M7.7 seismic event affecting Mandalay, Sagaing, and Naypyitaw with extensive structural damage.", "date": "Mar 2025", "severity": "Severe"}, {"year": 2025, "country": "United States", "city": "Kerrville, Texas", "type": "Central Texas Flash Floods", "lat": 30.05, "lon": -99.14, "impact": "Rapid river rises resulted in fatal flash flooding and extensive search-and-rescue operations.", "date": "Jul 2025", "severity": "High"}, {"year": 2025, "country": "Pakistan", "city": "Lahore", "type": "Punjab Monsoon Floods", "lat": 31.55, "lon": 74.35, "impact": "Record monsoon rainfall inundated urban and agricultural areas across Punjab province.", "date": "Aug 2025", "severity": "High"}, {"year": 2026, "country": "Nepal", "city": "Rasuwagadhi", "type": "Glacial-Collapse Flash Floods", "lat": 28.27, "lon": 85.38, "impact": "Transboundary glacial-collapse flood along the Nepal–Tibet border caused severe loss of life and settlement damage.", "date": "Aug 2026", "severity": "Severe"}, {"year": 2026, "country": "Türkiye", "city": "Istanbul", "type": "Urban Flash Floods", "lat": 41.01, "lon": 28.98, "impact": "The city's heaviest rainfall in more than 80 years flooded multiple districts and generated widespread damage reports.", "date": "Oct 2026", "severity": "High"}, {"year": 2026, "country": "India", "city": "Kakinada", "type": "Cyclonic Storm Murasu", "lat": 16.94, "lon": 82.25, "impact": "Bay of Bengal cyclonic storm necessitated coastal evacuations and produced heavy rainfall across Andhra Pradesh.", "date": "Nov 2026", "severity": "High"}, {"year": 2026, "country": "Romania", "city": "Bucharest", "type": "Summer Heatwave", "lat": 44.43, "lon": 26.1, "impact": "Prolonged extreme heat across Eastern Europe increased urban health, energy, and water-system stress.", "date": "Jun–Aug 2026", "severity": "High"}];
   var container = document.getElementById('globe3d');
   var listEl = document.getElementById('eventList');
   var details = {
@@ -557,7 +536,7 @@ Within the broader context of climate investments, this represents a focused and
     return events.filter(function (e) { return state.year === 'all' ? true : String(e.year) === String(state.year); });
   }
 
-  function severityClass(s) { return (s || '').toLowerCase().indexOf('severe') >= 0 || (s || '').toLowerCase().indexOf('high') >= 0 ? 'severe' : 'moderate'; }
+  function severityClass(s) { var v = (s || '').toLowerCase(); return v.indexOf('severe') >= 0 ? 'severe' : (v.indexOf('high') >= 0 ? 'moderate' : 'advisory'); }
 
   function renderDetails(ev) {
     if (!ev) return;
@@ -565,7 +544,7 @@ Within the broader context of climate investments, this represents a focused and
     details.title.textContent = ev.city + ', ' + ev.country;
     details.type.textContent = ev.type;
     details.impact.textContent = ev.impact;
-    details.date.textContent = 'Date: ' + ev.date + ' • Source context: curated 2024–2026 event snapshot';
+    details.date.textContent = 'Reported: ' + ev.date + ' · Curated 2024–2026 event record';
     details.meta.innerHTML = '<span class="pill">' + ev.year + '</span>' +
       '<span class="pill ' + severityClass(ev.severity) + '">' + ev.severity + ' impact</span>' +
       '<span class="pill muted">' + ev.country + '</span>';
@@ -589,7 +568,7 @@ Within the broader context of climate investments, this represents a focused and
       listEl.appendChild(btn);
     });
     if (!items.length) {
-      listEl.innerHTML = '<div class="event-item"><div class="place">No events for this filter.</div></div>';
+      listEl.innerHTML = '<div class="event-item"><div class="place">No records available for the selected year.</div></div>';
     }
     if (state.selected && !items.some(function (e) { return e.id === state.selected.id; })) {
       state.selected = items[0] || null;
@@ -615,7 +594,7 @@ Within the broader context of climate investments, this represents a focused and
   function showFallback(msg) {
     container.innerHTML = '<div style="padding:18px;color:#0f172a;font-size:0.95rem;line-height:1.6;">' +
       '<strong>Interactive globe unavailable.</strong><br>' + msg +
-      '<br><br>Please use the event list to explore locations by year.</div>';
+      '<br><br>Use the event index to review recorded locations by year.</div>';
   }
 
   var threeLoaded = false, renderer, scene, camera, globeGroup, sphere, raycaster, mouse, animId;
@@ -632,7 +611,7 @@ Within the broader context of climate investments, this represents a focused and
   }
 
   function buildGlobe() {
-    if (typeof THREE === 'undefined' || !THREE.WebGLRenderer) { showFallback('Your browser could not load the 3D renderer.'); return; }
+    if (typeof THREE === 'undefined' || !THREE.WebGLRenderer) { showFallback('The 3D renderer could not be loaded in this browser.'); return; }
     var width = container.clientWidth || 600;
     var height = container.clientHeight || 420;
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -698,7 +677,7 @@ Within the broader context of climate investments, this represents a focused and
     state.markers = [];
   }
 
-  function markerColor(ev) { return severityClass(ev.severity) === 'severe' ? 0xef4444 : 0xf59e0b; }
+  function markerColor(ev) { var c = severityClass(ev.severity); return c === 'severe' ? 0xef4444 : (c === 'moderate' ? 0xf59e0b : 0x38bdf8); }
 
   function rebuildMarkers() {
     if (!globeGroup) return;
@@ -809,8 +788,8 @@ Within the broader context of climate investments, this represents a focused and
     var script = document.createElement('script');
     script.src = 'https://unpkg.com/three@0.146.0/build/three.min.js';
     script.async = true;
-    script.onload = function () { threeLoaded = true; try { buildGlobe(); } catch (e) { showFallback('3D globe could not be initialized.'); } };
-    script.onerror = function () { showFallback('The 3D globe library could not be loaded.'); };
+    script.onload = function () { threeLoaded = true; try { buildGlobe(); } catch (e) { showFallback('The interactive globe could not be initialized.'); } };
+    script.onerror = function () { showFallback('The 3D rendering library could not be loaded.'); };
     document.head.appendChild(script);
   }
 
