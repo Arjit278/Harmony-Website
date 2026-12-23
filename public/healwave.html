@@ -740,8 +740,8 @@ Within the broader context of climate investments, this represents a focused and
     // convert lat/lon to rotation target
     var lat = ev.lat * Math.PI / 180;
     var lon = ev.lon * Math.PI / 180;
-    targetRotX = lat * 0.5;
-    targetRotY = -lon - Math.PI / 2;
+    targetRotX = Math.max(-1.2, Math.min(1.2, lat));
+    targetRotY = Math.PI / 2 - lon;
     autoRotate = false;
     clearTimeout(resumeTimer);
     resumeTimer = setTimeout(function () { autoRotate = true; }, 4000);
