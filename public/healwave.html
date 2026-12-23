@@ -368,6 +368,88 @@ ul { margin-top: 10px; }
   .globe-canvas { height: 320px; }
   .globe-toolbar { align-items: flex-start; }
 }
+
+/* === Added: country/city/ocean labels and country focus === */
+.legend-dot.country { background: #0ea5e9; border-radius: 2px; box-shadow: 0 0 0 4px rgba(14,165,233,0.15); margin-left: 8px; }
+.globe-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.globe-label {
+  position: absolute;
+  top: 0; left: 0;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  will-change: transform, opacity;
+  font-size: 0.72rem;
+  line-height: 1;
+  user-select: none;
+}
+.globe-label.country {
+  pointer-events: auto;
+  cursor: pointer;
+  background: rgba(255,255,255,0.92);
+  border: 1px solid #7dd3fc;
+  color: #075985;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(14,116,144,0.16);
+}
+.globe-label.country:hover, .globe-label.country.active { background: #0284c7; color: #fff; border-color: #0369a1; }
+.globe-label.city {
+  color: #0f172a;
+  font-weight: 700;
+  background: rgba(255,255,255,0.82);
+  border: 1px solid #cbd5e1;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.globe-label.city:hover { background: #fff; border-color: #0284c7; }
+.globe-label.ocean {
+  color: #075985;
+  font-style: italic;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.66rem;
+  font-weight: 700;
+  opacity: 0.55;
+  text-shadow: 0 1px 3px rgba(255,255,255,0.9);
+}
+.country-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.country-chip {
+  border: 1px solid #bae6fd;
+  background: #f8fafc;
+  color: #075985;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.country-chip:hover { background: #e0f2fe; border-color: #7dd3fc; }
+.country-chip.active { background: #0284c7; border-color: #0284c7; color: #fff; }
+.country-focus {
+  margin-top: 14px;
+  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid #7dd3fc;
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgba(14,116,144,0.08);
+}
+.country-focus-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.country-focus-head h3 { margin: 0; color: #0c4a6e; font-size: 1rem; }
+.clear-btn { border: 1px solid #bae6fd; background: #fff; color: #0369a1; font-weight: 700; font-size: 0.76rem; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+.clear-btn:hover { background: #e0f2fe; }
+.country-focus-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.focus-item { text-align: left; border: 1px solid #bae6fd; background: #fff; border-radius: 10px; padding: 10px 12px; cursor: pointer; box-shadow: 0 2px 0 #e0f2fe; }
+.focus-item:hover { border-color: #0284c7; }
+.focus-item.active { border-color: #0284c7; box-shadow: 0 0 0 2px rgba(2,132,199,0.15), 0 6px 12px rgba(14,116,144,0.10); }
+.focus-item .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.focus-item .place { font-weight: 700; color: #0f172a; font-size: 0.9rem; }
+.focus-item .yr { font-size: 0.75rem; color: #0369a1; font-weight: 700; white-space: nowrap; }
+.focus-item .etype { margin-top: 4px; color: #475569; font-size: 0.8rem; }
+.focus-item .impact { margin-top: 4px; color: #334155; font-size: 0.8rem; line-height: 1.45; }
 </style>
 </head>
 
@@ -449,7 +531,7 @@ Within the broader context of climate investments, this represents a focused and
 
 <div class="visual-3d-section" aria-label="Global environmental event monitor">
   <h2>Global Environmental Event Monitor</h2>
-  <p>Review documented natural hazard and climate-stress events by country and city across 2024–2026. Rotate the globe, scroll to adjust scale, and select a location to inspect event details and severity.</p>
+  <p>Review documented natural hazard and climate-stress events by country and city across 2024–2026. Rotate the globe, scroll to adjust scale, and select a country marker or city point to inspect the most recent recorded calamities.</p>
 
   <div class="globe-monitor">
     <div class="globe-panel">
@@ -460,40 +542,52 @@ Within the broader context of climate investments, this represents a focused and
           <button class="year-btn" data-year="2025" type="button">2025</button>
           <button class="year-btn" data-year="2026" type="button">2026</button>
         </div>
-        <div class="globe-hint">Drag to rotate · Scroll to zoom</div>
+        <div class="globe-hint">Drag to rotate · Scroll to zoom · Click a country</div>
       </div>
-      <div id="globe3d" class="globe-canvas" role="img" aria-label="Interactive 3D globe showing recorded natural hazard locations"></div>
+      <div id="globe3d" class="globe-canvas" role="img" aria-label="Interactive 3D globe showing countries, cities, oceans, and recorded natural hazard locations">
+        <div id="globeLabels" class="globe-labels"></div>
+      </div>
       <div class="globe-legend">
         <span class="legend-dot severe"></span><span>Severe impact</span>
         <span class="legend-dot moderate"></span><span>High impact</span>
-        <span class="legend-dot advisory"></span><span>Moderate / Advisory</span>
+        <span class="legend-dot country"></span><span>Country anchor</span>
       </div>
+      <div class="country-chips" id="countryChips" aria-label="Select a country"></div>
     </div>
 
     <div class="globe-details">
       <div class="details-head">
         <h3>Event Brief</h3>
-        <p class="details-sub">Selected location · 2024–2026</p>
+        <p class="details-sub" id="briefSub">Selected location · 2024–2026</p>
       </div>
       <div id="eventDetails" class="event-card">
-        <div class="event-meta"><span class="pill">2024–2026</span><span class="pill muted">Event index</span></div>
+        <div class="event-meta" id="eventMeta"><span class="pill">2024–2026</span><span class="pill muted">Event index</span></div>
         <h4 id="eventTitle">Select a location</h4>
         <p id="eventType" class="event-type">Hazard classification</p>
         <p id="eventImpact" class="event-impact">Select a marker on the globe or an entry in the event index to review reported impact and severity.</p>
         <p id="eventDate" class="event-date"></p>
       </div>
 
+      <div id="countryFocus" class="country-focus" hidden>
+        <div class="country-focus-head">
+          <div>
+            <h3 id="countryFocusTitle">Country Focus</h3>
+            <p class="details-sub" id="countryFocusSub">Most recent recorded year</p>
+          </div>
+          <button id="clearCountry" class="clear-btn" type="button">Clear</button>
+        </div>
+        <div id="countryFocusList" class="country-focus-list"></div>
+      </div>
+
       <div class="details-head list-head">
-        <h3>Event Index</h3>
-        <p class="details-sub">Scrollable · filter by year above</p>
+        <h3 id="listHeading">Event Index</h3>
+        <p class="details-sub" id="listSub">Scrollable · filter by year above</p>
       </div>
       <div id="eventList" class="event-list" aria-label="Scrollable index of recorded natural hazard events"></div>
     </div>
   </div>
 
   <p class="data-note">Event summaries are compiled from publicly reported occurrences for situational awareness and resilience planning. This view is not a real-time feed; for operational decisions, consult official meteorological, geological, and civil-protection authorities.</p>
-</div>
-
 </div>
 
 <div class="contact">
@@ -515,28 +609,61 @@ Within the broader context of climate investments, this represents a focused and
 </div>
 
 
+
 <!-- Globe monitor data + renderer -->
 <script>
 (function () {
-  var events = [{"year": 2024, "country": "Spain", "city": "Valencia", "type": "DANA Flash Floods", "lat": 39.47, "lon": -0.38, "impact": "Exceptional rainfall produced widespread urban flooding, infrastructure damage, and coordinated emergency response.", "date": "Oct 2024", "severity": "High"}, {"year": 2024, "country": "India", "city": "Wayanad", "type": "Extreme-Rainfall Landslides", "lat": 11.61, "lon": 76.08, "impact": "Intense monsoon rainfall triggered slope failures, resulting in significant loss and population displacement.", "date": "Jul 2024", "severity": "High"}, {"year": 2024, "country": "Brazil", "city": "Porto Alegre", "type": "Severe River Flooding", "lat": -30.03, "lon": -51.23, "impact": "Sustained river flooding disrupted residential areas, transport corridors, and essential public services.", "date": "May 2024", "severity": "High"}, {"year": 2024, "country": "Vietnam", "city": "Hanoi", "type": "Typhoon Yagi Impacts", "lat": 21.03, "lon": 105.85, "impact": "Severe winds and associated flooding affected northern provinces and urban infrastructure.", "date": "Sep 2024", "severity": "High"}, {"year": 2025, "country": "United States", "city": "Los Angeles", "type": "Southern California Wildfires", "lat": 34.05, "lon": -118.24, "impact": "Wind-driven wildfires destroyed thousands of structures and necessitated large-scale evacuations.", "date": "Jan 2025", "severity": "High"}, {"year": 2025, "country": "Myanmar", "city": "Mandalay", "type": "M7.7 Earthquake", "lat": 21.96, "lon": 96.09, "impact": "M7.7 seismic event affecting Mandalay, Sagaing, and Naypyitaw with extensive structural damage.", "date": "Mar 2025", "severity": "Severe"}, {"year": 2025, "country": "United States", "city": "Kerrville, Texas", "type": "Central Texas Flash Floods", "lat": 30.05, "lon": -99.14, "impact": "Rapid river rises resulted in fatal flash flooding and extensive search-and-rescue operations.", "date": "Jul 2025", "severity": "High"}, {"year": 2025, "country": "Pakistan", "city": "Lahore", "type": "Punjab Monsoon Floods", "lat": 31.55, "lon": 74.35, "impact": "Record monsoon rainfall inundated urban and agricultural areas across Punjab province.", "date": "Aug 2025", "severity": "High"}, {"year": 2026, "country": "Nepal", "city": "Rasuwagadhi", "type": "Glacial-Collapse Flash Floods", "lat": 28.27, "lon": 85.38, "impact": "Transboundary glacial-collapse flood along the Nepal–Tibet border caused severe loss of life and settlement damage.", "date": "Aug 2026", "severity": "Severe"}, {"year": 2026, "country": "Türkiye", "city": "Istanbul", "type": "Urban Flash Floods", "lat": 41.01, "lon": 28.98, "impact": "The city's heaviest rainfall in more than 80 years flooded multiple districts and generated widespread damage reports.", "date": "Oct 2026", "severity": "High"}, {"year": 2026, "country": "India", "city": "Kakinada", "type": "Cyclonic Storm Murasu", "lat": 16.94, "lon": 82.25, "impact": "Bay of Bengal cyclonic storm necessitated coastal evacuations and produced heavy rainfall across Andhra Pradesh.", "date": "Nov 2026", "severity": "High"}, {"year": 2026, "country": "Romania", "city": "Bucharest", "type": "Summer Heatwave", "lat": 44.43, "lon": 26.1, "impact": "Prolonged extreme heat across Eastern Europe increased urban health, energy, and water-system stress.", "date": "Jun–Aug 2026", "severity": "High"}];
+  var events = [{"year": 2024, "country": "Spain", "city": "Valencia", "type": "DANA Flash Floods", "lat": 39.47, "lon": -0.38, "impact": "Exceptional rainfall produced widespread urban flooding, infrastructure damage, and coordinated emergency response.", "date": "Oct 2024", "severity": "High"}, {"year": 2024, "country": "India", "city": "Wayanad", "type": "Extreme-Rainfall Landslides", "lat": 11.61, "lon": 76.08, "impact": "Intense monsoon rainfall triggered slope failures, resulting in significant loss and population displacement.", "date": "Jul 2024", "severity": "High"}, {"year": 2024, "country": "Brazil", "city": "Porto Alegre", "type": "Severe River Flooding", "lat": -30.03, "lon": -51.23, "impact": "Sustained river flooding disrupted residential areas, transport corridors, and essential public services.", "date": "May 2024", "severity": "High"}, {"year": 2024, "country": "Vietnam", "city": "Hanoi", "type": "Typhoon Yagi Impacts", "lat": 21.03, "lon": 105.85, "impact": "Severe winds and associated flooding affected northern provinces and urban infrastructure.", "date": "Sep 2024", "severity": "High"}, {"year": 2024, "country": "Japan", "city": "Wajima", "type": "Noto Peninsula Earthquake", "lat": 37.39, "lon": 136.9, "impact": "M7.5 earthquake on the Noto Peninsula caused extensive structural damage, landslides, and disruption to coastal communities.", "date": "Jan 2024", "severity": "Severe"}, {"year": 2025, "country": "United States", "city": "Los Angeles", "type": "Southern California Wildfires", "lat": 34.05, "lon": -118.24, "impact": "Wind-driven wildfires destroyed thousands of structures and necessitated large-scale evacuations.", "date": "Jan 2025", "severity": "High"}, {"year": 2025, "country": "Myanmar", "city": "Mandalay", "type": "M7.7 Earthquake", "lat": 21.96, "lon": 96.09, "impact": "M7.7 seismic event affecting Mandalay, Sagaing, and Naypyitaw with extensive structural damage.", "date": "Mar 2025", "severity": "Severe"}, {"year": 2025, "country": "United States", "city": "Kerrville, Texas", "type": "Central Texas Flash Floods", "lat": 30.05, "lon": -99.14, "impact": "Rapid river rises resulted in fatal flash flooding and extensive search-and-rescue operations.", "date": "Jul 2025", "severity": "High"}, {"year": 2025, "country": "Pakistan", "city": "Lahore", "type": "Punjab Monsoon Floods", "lat": 31.55, "lon": 74.35, "impact": "Record monsoon rainfall inundated urban and agricultural areas across Punjab province.", "date": "Aug 2025", "severity": "High"}, {"year": 2025, "country": "Japan", "city": "Miyazaki", "type": "Southern Japan Floods & Landslides", "lat": 31.91, "lon": 131.42, "impact": "Persistent heavy rainfall across southern Japan caused flooding, landslides, and widespread evacuation orders.", "date": "Aug 2025", "severity": "High"}, {"year": 2026, "country": "Nepal", "city": "Rasuwagadhi", "type": "Glacial-Collapse Flash Floods", "lat": 28.27, "lon": 85.38, "impact": "Transboundary glacial-collapse flood along the Nepal–Tibet border caused severe loss of life and settlement damage.", "date": "Aug 2026", "severity": "Severe"}, {"year": 2026, "country": "Türkiye", "city": "Istanbul", "type": "Urban Flash Floods", "lat": 41.01, "lon": 28.98, "impact": "The city's heaviest rainfall in more than 80 years flooded multiple districts and generated widespread damage reports.", "date": "Oct 2026", "severity": "High"}, {"year": 2026, "country": "India", "city": "Kakinada", "type": "Cyclonic Storm Murasu", "lat": 16.94, "lon": 82.25, "impact": "Bay of Bengal cyclonic storm necessitated coastal evacuations and produced heavy rainfall across Andhra Pradesh.", "date": "Nov 2026", "severity": "High"}, {"year": 2026, "country": "Romania", "city": "Bucharest", "type": "Summer Heatwave", "lat": 44.43, "lon": 26.1, "impact": "Prolonged extreme heat across Eastern Europe increased urban health, energy, and water-system stress.", "date": "Jun–Aug 2026", "severity": "High"}, {"year": 2026, "country": "Japan", "city": "Kumamoto", "type": "Kumamoto Earthquake", "lat": 32.79, "lon": 130.74, "impact": "M7.1 earthquake struck Kumamoto Prefecture, causing structural damage, landslides, and prolonged recovery operations.", "date": "Jul 2026", "severity": "Severe"}, {"year": 2026, "country": "Japan", "city": "Miura, Kanagawa", "type": "Typhoon Dujuan", "lat": 35.14, "lon": 139.62, "impact": "Torrential rainfall and landslides near Tokyo caused fatalities, transport disruption, and coastal damage.", "date": "Sep 2026", "severity": "High"}];
+  var countries = [{"name": "Japan", "lat": 36.2, "lon": 138.25}, {"name": "Spain", "lat": 40.46, "lon": -3.75}, {"name": "India", "lat": 22.35, "lon": 78.96}, {"name": "Brazil", "lat": -14.24, "lon": -51.93}, {"name": "Vietnam", "lat": 14.06, "lon": 108.28}, {"name": "United States", "lat": 39.83, "lon": -98.58}, {"name": "Pakistan", "lat": 30.38, "lon": 69.35}, {"name": "Nepal", "lat": 28.39, "lon": 84.12}, {"name": "Türkiye", "lat": 38.96, "lon": 35.24}, {"name": "Romania", "lat": 45.94, "lon": 24.97}, {"name": "Myanmar", "lat": 21.91, "lon": 95.96}];
+  var oceans = [{"name": "Pacific Ocean", "lat": 5, "lon": -155}, {"name": "Atlantic Ocean", "lat": 12, "lon": -35}, {"name": "Indian Ocean", "lat": -18, "lon": 78}, {"name": "Arctic Ocean", "lat": 80, "lon": 10}, {"name": "Southern Ocean", "lat": -62, "lon": 25}];
+
   var container = document.getElementById('globe3d');
+  var labelLayer = document.getElementById('globeLabels');
   var listEl = document.getElementById('eventList');
+  var chipEl = document.getElementById('countryChips');
+  var focusBox = document.getElementById('countryFocus');
+  var focusTitle = document.getElementById('countryFocusTitle');
+  var focusSub = document.getElementById('countryFocusSub');
+  var focusList = document.getElementById('countryFocusList');
+  var clearCountryBtn = document.getElementById('clearCountry');
+  var listHeading = document.getElementById('listHeading');
+  var listSub = document.getElementById('listSub');
+  var briefSub = document.getElementById('briefSub');
   var details = {
     title: document.getElementById('eventTitle'),
     type: document.getElementById('eventType'),
     impact: document.getElementById('eventImpact'),
     date: document.getElementById('eventDate'),
-    meta: document.querySelector('.event-meta')
+    meta: document.getElementById('eventMeta')
   };
   if (!container || !listEl) return;
 
-  var state = { year: 'all', selected: null, markers: [], points: [] };
+  events.forEach(function (ev, i) { ev.id = String(ev.year) + '-' + i + '-' + ev.city.replace(/[^a-z0-9]+/gi,'-').toLowerCase(); });
 
-  function filteredEvents() {
-    return events.filter(function (e) { return state.year === 'all' ? true : String(e.year) === String(state.year); });
+  var state = { year: 'all', country: null, selected: null, markers: [], labels: [] };
+
+  function severityClass(s) {
+    var v = (s || '').toLowerCase();
+    return v.indexOf('severe') >= 0 ? 'severe' : (v.indexOf('high') >= 0 ? 'moderate' : 'advisory');
   }
-
-  function severityClass(s) { var v = (s || '').toLowerCase(); return v.indexOf('severe') >= 0 ? 'severe' : (v.indexOf('high') >= 0 ? 'moderate' : 'advisory'); }
+  function severityColor(c) { return c === 'severe' ? 0xef4444 : (c === 'moderate' ? 0xf59e0b : 0x38bdf8); }
+  function matchingYear(e) { return state.year === 'all' ? true : String(e.year) === String(state.year); }
+  function matchingCountry(e) { return !state.country || e.country === state.country; }
+  function filteredEvents() { return events.filter(function (e) { return matchingYear(e) && matchingCountry(e); }); }
+  function countryEvents(name, year) {
+    return events.filter(function (e) {
+      if (e.country !== name) return false;
+      if (year && year !== 'all') return String(e.year) === String(year);
+      return true;
+    });
+  }
+  function latestYearFor(name) {
+    return countryEvents(name, 'all').reduce(function (m, e) { return Math.max(m, e.year); }, 0);
+  }
+  function pickRecentYear(name) {
+    if (state.year !== 'all') return String(state.year);
+    return String(latestYearFor(name) || '');
+  }
 
   function renderDetails(ev) {
     if (!ev) return;
@@ -548,66 +675,147 @@ Within the broader context of climate investments, this represents a focused and
     details.meta.innerHTML = '<span class="pill">' + ev.year + '</span>' +
       '<span class="pill ' + severityClass(ev.severity) + '">' + ev.severity + ' impact</span>' +
       '<span class="pill muted">' + ev.country + '</span>';
-    Array.prototype.forEach.call(listEl.querySelectorAll('.event-item'), function (el) {
-      el.classList.toggle('active', el.getAttribute('data-id') === ev.id);
-    });
+    briefSub.textContent = (state.country ? state.country + ' · ' : '') + 'Selected location · 2024–2026';
+    syncActiveRows();
     highlightMarker(ev.id);
+  }
+
+  function syncActiveRows() {
+    Array.prototype.forEach.call(document.querySelectorAll('.event-item, .focus-item'), function (el) {
+      el.classList.toggle('active', el.getAttribute('data-id') === (state.selected ? state.selected.id : ''));
+    });
+  }
+
+  function makeEventButton(ev, cls) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = cls;
+    btn.setAttribute('data-id', ev.id);
+    if (state.selected && state.selected.id === ev.id) btn.classList.add('active');
+    if (cls === 'focus-item') {
+      btn.innerHTML = '<div class="top"><span class="place">' + ev.city + ', ' + ev.country + '</span><span class="yr">' + ev.year + ' · ' + ev.date + '</span></div>' +
+        '<div class="etype">' + ev.type + ' (' + ev.severity + ' impact)</div>' +
+        '<div class="impact">' + ev.impact + '</div>';
+    } else {
+      btn.innerHTML = '<div class="top"><span class="place">' + ev.city + ', ' + ev.country + '</span><span class="yr">' + ev.year + '</span></div>' +
+        '<div class="etype">' + ev.type + '</div>';
+    }
+    btn.addEventListener('click', function () { renderDetails(ev); focusOnEvent(ev); });
+    return btn;
+  }
+
+  function renderFocus() {
+    if (!state.country) { focusBox.hidden = true; return; }
+    focusBox.hidden = false;
+    var yr = pickRecentYear(state.country);
+    var recents = yr ? countryEvents(state.country, yr) : [];
+    focusTitle.textContent = state.country + ' — Recent Natural Calamities';
+    focusSub.textContent = state.year === 'all'
+      ? 'Most recent recorded year: ' + yr + ' · ' + recents.length + ' event' + (recents.length === 1 ? '' : 's')
+      : 'Selected year ' + yr + ' · ' + recents.length + ' event' + (recents.length === 1 ? '' : 's');
+    focusList.innerHTML = '';
+    if (recents.length) {
+      recents.slice().sort(function (a, b) { return b.year - a.year; }).forEach(function (ev) {
+        focusList.appendChild(makeEventButton(ev, 'focus-item'));
+      });
+    } else {
+      focusList.innerHTML = '<div class="focus-item" style="cursor:default;"><div class="place">No recorded events for ' + state.country + ' in ' + state.year + '.</div></div>';
+    }
+    syncActiveRows();
   }
 
   function renderList() {
     var items = filteredEvents();
+    listHeading.textContent = state.country ? 'Event Index — ' + state.country : 'Event Index';
+    listSub.textContent = state.country
+      ? 'Filtered to ' + state.country + ' · ' + (state.year === 'all' ? 'all years' : state.year)
+      : 'Scrollable · filter by year above';
     listEl.innerHTML = '';
-    items.forEach(function (ev) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'event-item' + (state.selected && state.selected.id === ev.id ? ' active' : '');
-      btn.setAttribute('data-id', ev.id);
-      btn.innerHTML = '<div class="top"><span class="place">' + ev.city + ', ' + ev.country + '</span><span class="yr">' + ev.year + '</span></div>' +
-        '<div class="etype">' + ev.type + '</div>';
-      btn.addEventListener('click', function () { renderDetails(ev); focusOnEvent(ev); });
-      listEl.appendChild(btn);
-    });
+    items.forEach(function (ev) { listEl.appendChild(makeEventButton(ev, 'event-item')); });
     if (!items.length) {
-      listEl.innerHTML = '<div class="event-item"><div class="place">No records available for the selected year.</div></div>';
+      listEl.innerHTML = '<div class="event-item"><div class="place">No records available for the selected filter.</div></div>';
     }
     if (state.selected && !items.some(function (e) { return e.id === state.selected.id; })) {
       state.selected = items[0] || null;
     }
-    if (state.selected) renderDetails(state.selected); else if (items[0]) renderDetails(items[0]);
+    if (state.selected) renderDetails(state.selected);
+    else if (items[0]) renderDetails(items[0]);
   }
 
-  // Assign stable IDs
-  events.forEach(function (ev, i) { ev.id = String(ev.year) + '-' + i + '-' + ev.city.replace(/[^a-z0-9]+/gi,'-').toLowerCase(); });
+  function renderChips() {
+    chipEl.innerHTML = '';
+    countries.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'country-chip' + (state.country === c.name ? ' active' : '');
+      b.textContent = c.name + ' (' + latestYearFor(c.name) + ')';
+      b.addEventListener('click', function () { selectCountry(c.name, true); });
+      chipEl.appendChild(b);
+    });
+  }
 
-  // Year filters
+  function selectCountry(name, toggle) {
+    state.country = (toggle && state.country === name) ? null : name;
+    if (state.country) {
+      var yr = pickRecentYear(state.country);
+      var recents = yr ? countryEvents(state.country, yr) : [];
+      var anchor = countries.find(function (c) { return c.name === state.country; });
+      if (anchor) focusOnLatLon(anchor.lat, anchor.lon);
+      if (recents.length) state.selected = recents[0];
+    }
+    renderChips();
+    renderFocus();
+    renderList();
+    rebuildMarkers();
+    rebuildLabels();
+  }
+
+  function clearCountry() {
+    state.country = null;
+    renderChips();
+    renderFocus();
+    renderList();
+    rebuildMarkers();
+    rebuildLabels();
+  }
+  clearCountryBtn.addEventListener('click', clearCountry);
+
   Array.prototype.forEach.call(document.querySelectorAll('.year-btn'), function (btn) {
     btn.addEventListener('click', function () {
       Array.prototype.forEach.call(document.querySelectorAll('.year-btn'), function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
       state.year = btn.getAttribute('data-year');
+      if (state.country) {
+        var recents = countryEvents(state.country, pickRecentYear(state.country));
+        state.selected = recents[0] || null;
+      }
+      renderFocus();
       renderList();
       rebuildMarkers();
+      rebuildLabels();
     });
   });
 
-  // Fallback if WebGL/Three unavailable
   function showFallback(msg) {
-    container.innerHTML = '<div style="padding:18px;color:#0f172a;font-size:0.95rem;line-height:1.6;">' +
+    labelLayer.innerHTML = '';
+    container.insertAdjacentHTML('beforeend',
+      '<div style="padding:18px;color:#0f172a;font-size:0.95rem;line-height:1.6;">' +
       '<strong>Interactive globe unavailable.</strong><br>' + msg +
-      '<br><br>Use the event index to review recorded locations by year.</div>';
+      '<br><br>Use the country chips and event index to review recorded locations by year.</div>');
   }
 
-  var threeLoaded = false, renderer, scene, camera, globeGroup, sphere, raycaster, mouse, animId;
+  var renderer, scene, camera, globeGroup, sphere, raycaster, mouse;
   var isDragging = false, lastX = 0, lastY = 0, autoRotate = true, resumeTimer = null;
-  var targetRotX = 0.2, targetRotY = 0.8;
+  var targetRotX = 0.25, targetRotY = 0.9;
 
   function latLonToVector3(lat, lon, radius) {
     var phi = (90 - lat) * (Math.PI / 180);
     var theta = (lon + 180) * (Math.PI / 180);
-    var x = -(radius * Math.sin(phi) * Math.cos(theta));
-    var z = (radius * Math.sin(phi) * Math.sin(theta));
-    var y = (radius * Math.cos(phi));
-    return new THREE.Vector3(x, y, z);
+    return new THREE.Vector3(
+      -(radius * Math.sin(phi) * Math.cos(theta)),
+      (radius * Math.cos(phi)),
+      (radius * Math.sin(phi) * Math.sin(theta))
+    );
   }
 
   function buildGlobe() {
@@ -617,15 +825,14 @@ Within the broader context of climate investments, this represents a focused and
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
+    renderer.domElement.style.position = 'absolute';
+    renderer.domElement.style.inset = '0';
+    container.insertBefore(renderer.domElement, labelLayer);
 
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
     camera.position.z = 3.1;
-
-    var ambient = new THREE.AmbientLight(0xffffff, 0.9);
-    scene.add(ambient);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
     var dir = new THREE.DirectionalLight(0xffffff, 0.7);
     dir.position.set(5, 3, 5);
     scene.add(dir);
@@ -633,43 +840,38 @@ Within the broader context of climate investments, this represents a focused and
     globeGroup = new THREE.Group();
     scene.add(globeGroup);
 
-    var geometry = new THREE.SphereGeometry(1, 48, 48);
-    var textureLoader = new THREE.TextureLoader();
-    var mat = new THREE.MeshPhongMaterial({ color: 0x7fc8f0, shininess: 12, specular: 0x9fd9ff });
-    sphere = new THREE.Mesh(geometry, mat);
+    sphere = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 48, 48),
+      new THREE.MeshPhongMaterial({ color: 0x7fc8f0, shininess: 12, specular: 0x9fd9ff })
+    );
     globeGroup.add(sphere);
-
-    // Load earth texture (best-effort)
-    textureLoader.load('https://unpkg.com/three-globe@2.31.1/example/img/earth-blue-marble.jpg',
+    new THREE.TextureLoader().load(
+      'https://unpkg.com/three-globe@2.31.1/example/img/earth-blue-marble.jpg',
       function (tex) { sphere.material.map = tex; sphere.material.color = new THREE.Color(0xffffff); sphere.material.needsUpdate = true; },
       undefined,
       function () { /* keep blue fallback */ }
     );
 
-    // Atmosphere glow
-    var glowGeo = new THREE.SphereGeometry(1.03, 48, 48);
-    var glowMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.12 });
-    globeGroup.add(new THREE.Mesh(glowGeo, glowMat));
-
-    // Graticule-ish rings for 3D feel
+    globeGroup.add(new THREE.Mesh(
+      new THREE.SphereGeometry(1.03, 48, 48),
+      new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.12 })
+    ));
     var ringMat = new THREE.LineBasicMaterial({ color: 0xd7effc, transparent: true, opacity: 0.5 });
     [0, 0.4, -0.4, 0.75, -0.75].forEach(function (y) {
       var r = Math.sqrt(Math.max(0, 1 - y*y));
-      var curve = new THREE.EllipseCurve(0, 0, r, r, 0, Math.PI * 2, false, 0);
-      var pts = curve.getPoints(80).map(function(p){ return new THREE.Vector3(p.x, y, p.y); });
-      var g = new THREE.BufferGeometry().setFromPoints(pts);
-      globeGroup.add(new THREE.Line(g, ringMat));
+      var pts = new THREE.EllipseCurve(0, 0, r, r, 0, Math.PI * 2, false, 0)
+        .getPoints(80).map(function (p) { return new THREE.Vector3(p.x, y, p.y); });
+      globeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), ringMat));
     });
 
     raycaster = new THREE.Raycaster();
     mouse = new THREE.Vector2();
-
-    rebuildMarkers();
-    bindInteractions();
     globeGroup.rotation.x = targetRotX;
     globeGroup.rotation.y = targetRotY;
+    rebuildMarkers();
+    rebuildLabels();
+    bindInteractions();
     animate();
-    renderList();
   }
 
   function clearMarkers() {
@@ -677,29 +879,42 @@ Within the broader context of climate investments, this represents a focused and
     state.markers = [];
   }
 
-  function markerColor(ev) { var c = severityClass(ev.severity); return c === 'severe' ? 0xef4444 : (c === 'moderate' ? 0xf59e0b : 0x38bdf8); }
+  function addMarker(dot, stem, data) {
+    dot.userData = data;
+    globeGroup.add(dot);
+    state.markers.push(dot);
+    if (stem) {
+      stem.userData = { isStem: true };
+      globeGroup.add(stem);
+      state.markers.push(stem);
+    }
+  }
 
   function rebuildMarkers() {
     if (!globeGroup) return;
     clearMarkers();
-    var items = filteredEvents();
-    items.forEach(function (ev) {
-      var pos = latLonToVector3(ev.lat, ev.lon, 1.02);
-      var geo = new THREE.SphereGeometry(0.022, 14, 14);
-      var mat = new THREE.MeshBasicMaterial({ color: markerColor(ev) });
-      var dot = new THREE.Mesh(geo, mat);
+    // Country anchors (square pins)
+    countries.forEach(function (c) {
+      var pos = latLonToVector3(c.lat, c.lon, 1.02);
+      var active = state.country === c.name;
+      var pin = new THREE.Mesh(
+        new THREE.BoxGeometry(0.016, 0.016, 0.016),
+        new THREE.MeshBasicMaterial({ color: active ? 0x0369a1 : 0x0ea5e9 })
+      );
+      pin.position.copy(pos);
+      addMarker(pin, null, { country: c.name, isCountry: true });
+    });
+    // Event city markers
+    filteredEvents().forEach(function (ev) {
+      var pos = latLonToVector3(ev.lat, ev.lon, 1.025);
+      var color = severityColor(severityClass(ev.severity));
+      var dot = new THREE.Mesh(new THREE.SphereGeometry(0.022, 14, 14), new THREE.MeshBasicMaterial({ color: color }));
       dot.position.copy(pos);
-      dot.userData = { eventId: ev.id };
-      globeGroup.add(dot);
-      state.markers.push(dot);
-
-      // stem
-      var stemGeo = new THREE.BufferGeometry().setFromPoints([pos.clone().multiplyScalar(0.985), pos.clone().multiplyScalar(1.02)]);
-      var stemMat = new THREE.LineBasicMaterial({ color: markerColor(ev), transparent: true, opacity: 0.85 });
-      var stem = new THREE.Line(stemGeo, stemMat);
-      stem.userData = { eventId: ev.id, isStem: true };
-      globeGroup.add(stem);
-      state.markers.push(stem);
+      var stem = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([pos.clone().multiplyScalar(0.985), pos]),
+        new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: 0.85 })
+      );
+      addMarker(dot, stem, { eventId: ev.id });
     });
     highlightMarker(state.selected ? state.selected.id : null);
   }
@@ -707,59 +922,103 @@ Within the broader context of climate investments, this represents a focused and
   function highlightMarker(id) {
     state.markers.forEach(function (m) {
       if (!m.userData || !m.userData.eventId || m.userData.isStem) return;
-      var active = id && m.userData.eventId === id;
-      m.scale.setScalar(active ? 1.9 : 1);
-      m.material.opacity = 1;
-      m.material.transparent = false;
+      m.scale.setScalar(id && m.userData.eventId === id ? 1.9 : 1);
     });
   }
 
-  function focusOnEvent(ev) {
-    if (!ev || !globeGroup) return;
-    // convert lat/lon to rotation target
-    var lat = ev.lat * Math.PI / 180;
-    var lon = ev.lon * Math.PI / 180;
-    targetRotX = Math.max(-1.2, Math.min(1.2, lat));
-    targetRotY = Math.PI / 2 - lon;
+  function focusOnLatLon(lat, lon) {
+    var la = lat * Math.PI / 180;
+    var lo = lon * Math.PI / 180;
+    targetRotX = Math.max(-1.2, Math.min(1.2, la));
+    targetRotY = Math.PI / 2 - lo;
     autoRotate = false;
     clearTimeout(resumeTimer);
-    resumeTimer = setTimeout(function () { autoRotate = true; }, 4000);
+    resumeTimer = setTimeout(function () { autoRotate = true; }, 4500);
+  }
+  function focusOnEvent(ev) { if (ev) focusOnLatLon(ev.lat, ev.lon); }
+
+  function rebuildLabels() {
+    labelLayer.innerHTML = '';
+    state.labels = [];
+    function addLabel(text, lat, lon, type, data) {
+      var el = document.createElement(type === 'ocean' ? 'span' : 'button');
+      if (type !== 'ocean') el.type = 'button';
+      el.className = 'globe-label ' + type;
+      el.textContent = text;
+      if (type === 'country' && state.country === data.name) el.classList.add('active');
+      if (type !== 'ocean') {
+        el.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (type === 'country') selectCountry(data.name, false);
+          else { renderDetails(data); focusOnEvent(data); }
+        });
+      }
+      labelLayer.appendChild(el);
+      state.labels.push({ el: el, pos: latLonToVector3(lat, lon, 1.035) });
+    }
+    oceans.forEach(function (o) { addLabel(o.name, o.lat, o.lon, 'ocean', null); });
+    countries.forEach(function (c) { addLabel(c.name, c.lat, c.lon, 'country', c); });
+    filteredEvents().forEach(function (ev) { addLabel(ev.city, ev.lat, ev.lon, 'city', ev); });
+  }
+
+  function updateLabels() {
+    if (!globeGroup || !camera || !state.labels.length) return;
+    var w = container.clientWidth, h = container.clientHeight;
+    var v = new THREE.Vector3();
+    state.labels.forEach(function (item) {
+      v.copy(item.pos).applyEuler(globeGroup.rotation);
+      var facing = v.z / Math.max(0.001, v.length());
+      if (facing < 0.18) {
+        item.el.style.opacity = '0';
+        item.el.style.pointerEvents = 'none';
+        return;
+      }
+      v.project(camera);
+      item.el.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * w).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * h).toFixed(1) + 'px) translate(-50%, -50%)';
+      item.el.style.opacity = String(Math.min(1, (facing - 0.18) * 3.2));
+      item.el.style.pointerEvents = item.el.classList.contains('ocean') ? 'none' : 'auto';
+    });
   }
 
   function bindInteractions() {
     container.addEventListener('pointerdown', function (e) {
-      isDragging = true; lastX = e.clientX; lastY = e.clientY; autoRotate = false; container.setPointerCapture(e.pointerId);
+      if (e.target.closest('.globe-label')) return;
+      isDragging = true; lastX = e.clientX; lastY = e.clientY; autoRotate = false;
+      try { container.setPointerCapture(e.pointerId); } catch (err) {}
     });
     container.addEventListener('pointermove', function (e) {
       if (!isDragging) return;
-      var dx = e.clientX - lastX;
-      var dy = e.clientY - lastY;
+      var dx = e.clientX - lastX, dy = e.clientY - lastY;
       lastX = e.clientX; lastY = e.clientY;
       targetRotY += dx * 0.005;
-      targetRotX += dy * 0.005;
-      targetRotX = Math.max(-1.2, Math.min(1.2, targetRotX));
+      targetRotX = Math.max(-1.2, Math.min(1.2, targetRotX + dy * 0.005));
     });
-    function endDrag() { isDragging = false; clearTimeout(resumeTimer); resumeTimer = setTimeout(function(){ autoRotate = true; }, 3000); }
+    function endDrag() { isDragging = false; clearTimeout(resumeTimer); resumeTimer = setTimeout(function () { autoRotate = true; }, 3000); }
     container.addEventListener('pointerup', endDrag);
-    container.addEventListener('pointerleave', function(){ if(isDragging) endDrag(); });
-
+    container.addEventListener('pointerleave', function () { if (isDragging) endDrag(); });
     container.addEventListener('wheel', function (e) {
       e.preventDefault();
-      camera.position.z += (e.deltaY > 0 ? 0.15 : -0.15);
-      camera.position.z = Math.max(2.1, Math.min(4.2, camera.position.z));
+      camera.position.z = Math.max(2.1, Math.min(4.2, camera.position.z + (e.deltaY > 0 ? 0.15 : -0.15)));
     }, { passive: false });
 
     container.addEventListener('click', function (e) {
-      if (!raycaster || !camera) return;
+      if (!raycaster || !camera || e.target.closest('.globe-label')) return;
       var rect = renderer.domElement.getBoundingClientRect();
       mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(mouse, camera);
-      var hits = raycaster.intersectObjects(state.markers.filter(function(m){return !m.userData.isStem;}));
-      if (hits && hits.length) {
-        var id = hits[0].object.userData.eventId;
-        var ev = events.find(function (x) { return x.id === id; });
-        if (ev) { renderDetails(ev); focusOnEvent(ev); }
+      var hits = raycaster.intersectObjects(state.markers.filter(function (m) { return !m.userData.isStem; }));
+      if (!hits || !hits.length) return;
+      var data = hits[0].object.userData;
+      if (data.isCountry) { selectCountry(data.country, false); return; }
+      var ev = events.find(function (x) { return x.id === data.eventId; });
+      if (ev) {
+        if (state.country && ev.country !== state.country) { state.country = null; renderChips(); renderFocus(); }
+        renderDetails(ev);
+        focusOnEvent(ev);
+        renderList();
+        rebuildMarkers();
+        rebuildLabels();
       }
     });
 
@@ -771,24 +1030,24 @@ Within the broader context of climate investments, this represents a focused and
   }
 
   function animate() {
-    animId = requestAnimationFrame(animate);
+    requestAnimationFrame(animate);
     if (globeGroup) {
-      if (autoRotate && !isDragging) targetRotY += 0.0018;
+      if (autoRotate && !isDragging) targetRotY += 0.0016;
       globeGroup.rotation.y += (targetRotY - globeGroup.rotation.y) * 0.08;
       globeGroup.rotation.x += (targetRotX - globeGroup.rotation.x) * 0.08;
     }
     if (renderer && scene && camera) renderer.render(scene, camera);
+    updateLabels();
   }
 
   function init() {
-    // ensure an initial selection
-    state.selected = events[0];
+    renderChips();
+    renderFocus();
     renderList();
-    // load three.js
     var script = document.createElement('script');
     script.src = 'https://unpkg.com/three@0.146.0/build/three.min.js';
     script.async = true;
-    script.onload = function () { threeLoaded = true; try { buildGlobe(); } catch (e) { showFallback('The interactive globe could not be initialized.'); } };
+    script.onload = function () { try { buildGlobe(); } catch (e) { showFallback('The interactive globe could not be initialized.'); } };
     script.onerror = function () { showFallback('The 3D rendering library could not be loaded.'); };
     document.head.appendChild(script);
   }
