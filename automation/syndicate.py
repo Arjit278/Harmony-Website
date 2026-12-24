@@ -25,7 +25,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SITE = "https://harmony-business-ai.xyz"
+SITE = "https://harmony-business-intelligence.xyz"
 
 
 def load_env() -> dict:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Full SEO + backlink audit for harmony-business-ai.xyz.
+"""Full SEO + backlink audit for harmony-business-intelligence.xyz.
 
 Produces a scorecard (Markdown + JSON) covering:
 

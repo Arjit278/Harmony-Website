@@ -7,7 +7,7 @@ Prerequisites (create an app at https://www.linkedin.com/developers/apps):
   - put these in the project .env:
         LINKEDIN_CLIENT_ID=...
         LINKEDIN_CLIENT_SECRET=...
-        LINKEDIN_REDIRECT_URI=https://www.harmony-business-ai.xyz/callback
+        LINKEDIN_REDIRECT_URI=https://www.harmony-business-intelligence.xyz/callback
 
 Usage:
   python automation/linkedin_auth.py            # prints the consent URL

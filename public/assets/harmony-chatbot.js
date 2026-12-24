@@ -6,7 +6,7 @@
   if (window.__harmonyChatbotLoaded) return;
   window.__harmonyChatbotLoaded = true;
 
-  var ORIGIN = "https://harmony-business-ai.xyz";
+  var ORIGIN = "https://harmony-business-intelligence.xyz";
   var LS_KEY = "harmony_chat_visitor_v1";
   var LS_LEADS = "harmony_chat_leads_v1";
   var LS_HINT = "harmony_chat_contact_hint_v1";
@@ -262,7 +262,7 @@
       answer: function () {
         return {
           text:
-            "**Harmony Systems Worldwide, Inc.** is based in **Gurugram, India**.\n\n- **Founder:** Arjit Chand\n- **Email:** info@harmony-business-ai.xyz\n- **Phone:** +91-9818368339 / +91-9560300666\n- **WhatsApp:** +91-9818368339\n\nIP is filed under IPI India for Arjit's Theory – The Art of Problem Solving™.",
+            "**Harmony Systems Worldwide, Inc.** is based in **Gurugram, India**.\n\n- **Founder:** Arjit Chand\n- **Email:** info@harmony-business-intelligence.xyz\n- **Phone:** +91-9818368339 / +91-9560300666\n- **WhatsApp:** +91-9818368339\n\nIP is filed under IPI India for Arjit's Theory – The Art of Problem Solving™.",
           chips: ["Open support page", "Pricing plans", "Request demo"],
           links: [
             { label: "About", href: "/about" },
@@ -293,7 +293,7 @@
       answer: function () {
         return {
           text:
-            "**Refund policy:** requests accepted **within 5 days** of purchase on official sales channels only.\n\n- Renewals are non-refundable\n- Misuse/policy violations void eligibility\n- Approved refunds process in **5–10 business days**\n- Contact: contact@harmony-business-ai.xyz",
+            "**Refund policy:** requests accepted **within 5 days** of purchase on official sales channels only.\n\n- Renewals are non-refundable\n- Misuse/policy violations void eligibility\n- Approved refunds process in **5–10 business days**\n- Contact: contact@harmony-business-intelligence.xyz",
           chips: ["Pricing plans", "Contact support"],
           links: [
             { label: "Full Refund Policy", href: "/refund" },
@@ -357,7 +357,7 @@
       answer: function () {
         return {
           text:
-            "Reach the Harmony team:\n\n- **Email:** info@harmony-business-ai.xyz · contact@harmony-business-ai.xyz\n- **Call:** +91-9560300666 · +91-9818368339\n- **WhatsApp:** +91-9818368339\n\nI can also save your number or email so the team can follow up.",
+            "Reach the Harmony team:\n\n- **Email:** info@harmony-business-intelligence.xyz · contact@harmony-business-intelligence.xyz\n- **Call:** +91-9560300666 · +91-9818368339\n- **WhatsApp:** +91-9818368339\n\nI can also save your number or email so the team can follow up.",
           chips: ["Save my email", "Save my phone", "Request free demo"],
           links: [
             { label: "Support Center", href: "/support" },
@@ -627,7 +627,7 @@
             label: contact.type === "email" ? "Email sales" : "WhatsApp now",
             href:
               contact.type === "email"
-                ? "mailto:info@harmony-business-ai.xyz?subject=" +
+                ? "mailto:info@harmony-business-intelligence.xyz?subject=" +
                   encodeURIComponent("Follow-up from website chat (visitor " + visitor.id + ")")
                 : "https://wa.me/919818368339?text=" +
                   encodeURIComponent("Hi Harmony, visitor " + visitor.id + " asked for a follow-up from your website chat."),
@@ -912,7 +912,7 @@
               label: c.type === "email" ? "Email us now" : "WhatsApp now",
               href:
                 c.type === "email"
-                  ? "mailto:info@harmony-business-ai.xyz?subject=" +
+                  ? "mailto:info@harmony-business-intelligence.xyz?subject=" +
                     encodeURIComponent("Website chat follow-up " + visitor.id)
                   : "https://wa.me/919818368339?text=" +
                     encodeURIComponent("Hi, visitor " + visitor.id + " from your website chat."),

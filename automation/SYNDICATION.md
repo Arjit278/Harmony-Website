@@ -24,12 +24,12 @@ X/Twitter is pay-per-use; add it later if you fund the API.
 
 1. Create an app: https://www.linkedin.com/developers/apps
 2. Add product **Share on LinkedIn** (grants `w_member_social`).
-3. Under **Auth**, add redirect URI `https://www.harmony-business-ai.xyz/callback`.
+3. Under **Auth**, add redirect URI `https://www.harmony-business-intelligence.xyz/callback`.
 4. Put in `.env`:
    ```
    LINKEDIN_CLIENT_ID=...
    LINKEDIN_CLIENT_SECRET=...
-   LINKEDIN_REDIRECT_URI=https://www.harmony-business-ai.xyz/callback
+   LINKEDIN_REDIRECT_URI=https://www.harmony-business-intelligence.xyz/callback
    ```
 5. Run `python automation/linkedin_auth.py`, open the printed URL, approve.
 6. Run `python automation/linkedin_auth.py --code <CODE>`.
@@ -42,7 +42,7 @@ Profile → Settings → Extensions → **Generate API key** → add `DEVTO_API_
 
 ## No-code LinkedIn alternative (RSS)
 
-The site now publishes `https://harmony-business-ai.xyz/blog/feed.xml`.
+The site now publishes `https://harmony-business-intelligence.xyz/blog/feed.xml`.
 If you prefer not to manage a token, connect that RSS feed in Zapier / Make /
 IFTTT to a "New LinkedIn post" action. Both routes can coexist.
 

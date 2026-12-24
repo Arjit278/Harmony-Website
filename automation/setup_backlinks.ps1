@@ -1,4 +1,4 @@
-# One-click backlink setup for harmony-business-ai.xyz
+# One-click backlink setup for harmony-business-intelligence.xyz
 #
 # Run it from a normal PowerShell window or double-click SETUP_BACKLINKS.bat.
 # It asks only for the channels you want, checks every token against the live

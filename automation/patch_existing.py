@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BLOG = ROOT / "public" / "blog"
-SITE = "https://harmony-business-ai.xyz"
+SITE = "https://harmony-business-intelligence.xyz"
 OG_IMAGE = f"{SITE}/assets/Harmony Business Intelligence.png"
 
 HASHTAGS = ("#ManufacturingAI #IndustrialAI #SmartManufacturing #Industry40 "
@@ -34,13 +34,13 @@ def fix(text: str, slug: str) -> tuple[str, list[str]]:
     # 1. canonical / placeholder domains
     new = re.sub(r"https://(?:www\.)?yourdomain\.com", SITE, text)
     new = new.replace("https://harmony-business-ai.xyx", SITE)
-    new = new.replace("https://www.harmony-business-ai.xyz", SITE)
+    new = new.replace("https://www.harmony-business-intelligence.xyz", SITE)
     if new != text:
         changes.append("canonical/domain")
     text = new
 
     # 2. malformed e-mail domains
-    new = text.replace("harmony-business-ai.xyz.com", "harmony-business-ai.xyz")
+    new = text.replace("harmony-business-intelligence.xyz.com", "harmony-business-intelligence.xyz")
     if new != text:
         changes.append("email")
     text = new

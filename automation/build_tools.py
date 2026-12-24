@@ -9,7 +9,7 @@ from pathlib import Path
 from urls import normalize_urls
 
 TOOLS = Path(__file__).resolve().parent.parent / "public" / "tools"
-SITE = "https://harmony-business-ai.xyz"
+SITE = "https://harmony-business-intelligence.xyz"
 OG = f"{SITE}/assets/Harmony Business Intelligence.png"
 
 NAV = """<div class="navbar">

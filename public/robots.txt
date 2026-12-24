@@ -2,5 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /callback
 
-Sitemap: https://harmony-business-ai.xyz/sitemap.xml
-Sitemap: https://harmony-business-ai.xyz/blog/sitemap.xml
+Sitemap: https://harmony-business-intelligence.xyz/sitemap.xml
+Sitemap: https://harmony-business-intelligence.xyz/blog/sitemap.xml

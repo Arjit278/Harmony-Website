@@ -7,11 +7,11 @@
     "categories": ["Manufacturing", "Business Intelligence", "Artificial Intelligence", "Analytics", "SaaS", "Operations"],
     "tags": ["manufacturing ai", "predictive maintenance", "oee", "business intelligence", "industry 4.0", "supply chain"],
     "key_urls": {
-      "home": "https://harmony-business-ai.xyz/",
-      "tools": "https://harmony-business-ai.xyz/tools/",
-      "blog": "https://harmony-business-ai.xyz/blog/",
-      "about": "https://harmony-business-ai.xyz/about",
-      "oee_calculator": "https://harmony-business-ai.xyz/tools/oee-calculator"
+      "home": "https://harmony-business-intelligence.xyz/",
+      "tools": "https://harmony-business-intelligence.xyz/tools/",
+      "blog": "https://harmony-business-intelligence.xyz/blog/",
+      "about": "https://harmony-business-intelligence.xyz/about",
+      "oee_calculator": "https://harmony-business-intelligence.xyz/tools/oee-calculator"
     }
   },
   "targets": [

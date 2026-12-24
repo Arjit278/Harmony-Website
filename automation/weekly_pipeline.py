@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-command SEO pipeline for harmony-business-ai.xyz.
+"""One-command SEO pipeline for harmony-business-intelligence.xyz.
 
 A single run does, in this order:
 

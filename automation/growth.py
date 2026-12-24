@@ -368,7 +368,7 @@ def write_report(export: dict) -> Path:
             "This is the one manual step, once a month (2 minutes):",
             "",
             "1. Open https://search.google.com/search-console",
-            "2. Select harmony-business-ai.xyz -> Search results",
+            "2. Select harmony-business-intelligence.xyz -> Search results",
             "3. Date range: **Last 28 days**, then **Export -> CSV**",
             "4. Save the file into `automation/data/gsc/` (name it like `2026-12.csv`)",
             "5. Re-run `RUN_HARMONY_SEO.bat growth`",

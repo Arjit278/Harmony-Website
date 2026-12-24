@@ -6,7 +6,7 @@ that in Search Console. This module makes the other engines pick up new pages
 within hours rather than weeks.
 
 The key file must stay published at:
-  https://harmony-business-ai.xyz/<KEY>.txt   (contents = KEY)
+  https://harmony-business-intelligence.xyz/<KEY>.txt   (contents = KEY)
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import urllib.request
 from pathlib import Path
 
 KEY = "8f3c2b1a9d4e6f708192a3b4c5d6e7f8"
-HOST = "harmony-business-ai.xyz"
+HOST = "harmony-business-intelligence.xyz"
 SITE = f"https://{HOST}"
 KEY_LOCATION = f"{SITE}/{KEY}.txt"
 ENDPOINT = "https://api.indexnow.org/indexnow"
