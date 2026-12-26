@@ -39,7 +39,7 @@ gtag('config','G-GXFS7WLC4G');
   "description": "How AI quality control works in manufacturing — defect detection, in-line inspection and the multivariable diagnosis that stops defects from recurring, with an ROI checklist.",
   "image": "https://harmony-business-intelligence.xyz/assets/Harmony Business Intelligence.png",
   "datePublished": "2026-12-05",
-  "dateModified": "2026-12-05",
+  "dateModified": "2026-12-26",
   "author": {
     "@type": "Person",
     "name": "Arjit Chand"
@@ -100,6 +100,38 @@ a{color:#2563eb;}
 .related{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:18px 22px;margin-top:30px;}
 footer{margin-top:60px;border-top:1px solid #ddd;padding-top:20px;font-size:14px;color:#334155;}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many labelled images do we need before a vision model is usable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no universal number, but a practical floor is 100 examples per defect class you intend to claim, plus a few thousand good parts to characterise false alarms. Rare defects below that threshold should be handled by rule-based or manual inspection until enough examples accumulate. Report confidence intervals on recall rather than a single accuracy figure, and keep a held-out golden set captured across shifts so your measurement reflects real variation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should we run inference at the edge or in the cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Decide on volume and latency, not preference. If takt time is a few seconds and you inspect millions of units a year, edge inference usually wins on marginal cost and avoids network dependency. Cloud is reasonable for low-volume lines, multi-plant model management, or early pilots where you have not yet committed capital. Model the crossover with your own unit volumes and per-image price, and include support contracts, lighting retrofits and retraining labour in both options."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we know the model is still working six months after go-live?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monitor against a fixed golden set weekly and track precision, recall per defect class, and false alarms per thousand units. Add drift triggers tied to lighting changes, new suppliers, seasonal part variation and operator turnover. Log every human override with a reason code — overrides are your cheapest early warning and your next training set. Assign a named owner for the model and schedule retraining as an operating cost, otherwise performance erodes without anyone noticing until escapes appear at the customer."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -147,6 +179,16 @@ footer{margin-top:60px;border-top:1px solid #ddd;padding-top:20px;font-size:14px
 
 <a class="cta" href="/">Try Harmony AI</a>
 <a class="cta" href="https://harmony-business-intelligence-basic.streamlit.app/" target="_blank" rel="noopener">Try Live System</a>
+
+
+<!-- seo:expanded -->
+<h2>Specifying camera, lighting and defect classes</h2>
+<p>Most failed vision projects are optical problems wearing an AI label. Before writing a model specification, fix the image: resolution must resolve the smallest rejectable defect across at least 3–5 pixels, and lighting must be stable enough that the same part photographed twice yields near-identical histograms. Write the defect taxonomy with quality engineering, not with the vendor — include a 'borderline' class for parts your inspectors disagree on, because forcing those into pass/fail teaches the model noise.</p><ul><li>Define the smallest rejectable defect in millimetres and derive minimum pixel coverage; a 0.2 mm scratch at 5 px needs roughly 25 µm/pixel, which sets lens and sensor cost.</li><li>Specify lighting as a controlled variable: fixed angle, fixed intensity, and a documented re-calibration interval tied to your PM schedule.</li><li>Cap the taxonomy at 8–12 classes for a first deployment; each extra class multiplies labelled examples and confusion risk.</li><li>Hold out a golden set of 300–500 images captured across shifts and operators, and never train on it.</li><li>Agree the acceptance metric in writing: recall on safety-critical defects first, precision second, throughput last.</li></ul>
+<h2>Pilot design: sample size, line time and false alarms</h2>
+<p>A pilot that runs for two weeks on one shift proves nothing about a plant. Size it around defect frequency, not calendar time. If a line produces 4,000 units per shift and your worst defect runs at 0.3%, you see roughly 12 true defects per shift — enough to estimate recall within a few weeks, but not enough to trust a single good day. Run the pilot in shadow mode: the model scores every part, the line still ships on human judgement, and you log both.</p><ul><li>Target at least 100 examples of each defect class you intend to claim detection on; below that, report confidence intervals rather than point accuracy.</li><li>Measure false-alarm rate per thousand units, then convert it: at 2 false alarms per 1,000 and 4,000 units per shift, that is 8 manual re-inspections per shift — price the operator time before scaling.</li><li>Track inference latency against takt time; if a part arrives every 3 seconds, the full capture-score-decide loop must finish well inside it with margin for retries.</li><li>Log every override with a reason code so the pilot produces a labelled dataset, not just a verdict.</li></ul>
+<h2>Scaling economics: edge versus cloud and payback math</h2>
+<p>The architecture decision is a cost decision. Cloud inference is cheap to start and expensive per unit; edge hardware is a capital hit with low marginal cost. The crossover is roughly where annual inspection volume times per-image cloud price exceeds the amortised edge box plus maintenance. Model both at your real volumes rather than accepting a vendor's reference plant.</p><ul><li>Worked example: 4,000 units per shift, 3 shifts, 300 days gives 3.6 million inspections a year. At a hypothetical $0.002 per image cloud inference, that is about $7,200 annually per camera — compare against an edge device and its support contract over a three-year life.</li><li>Include the hidden line items: labelling labour for the first taxonomy, lighting retrofit, network changes, and the engineer time to own retraining.</li><li>Build payback from three streams only — scrap avoided, inspection labour redeployed, and escapes prevented — and state the escape assumption explicitly, since it dominates the case.</li><li>Set a drift trigger: if weekly precision on the golden set drops more than a defined threshold, retraining is scheduled, not debated.</li><li>Budget retraining as an operating cost from day one; a model without an owner degrades quietly.</li></ul>
+<p class="meta">Expanded 26 December 2026 with practical guidance.</p>
 
 <section class="hashtags" aria-label="Topics">
 #AIQualityControl #MachineVision #DefectDetection #ManufacturingAI #QualityAnalytics #SixSigma #SmartManufacturing #HarmonyAI
